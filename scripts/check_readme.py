@@ -413,16 +413,28 @@ def main():
     # The page is drawn per viewport band, so the README references four canvases of
     # every panel but a browser fetches exactly one of them, plus one colour scheme.
     # Summing all of them would fail a page nobody actually downloads. The worst real
-    # case is the widest band, which is the largest file, in one scheme.
-    per_band = {}
+    # case is whichever band and scheme sum largest (usually xs, the tallest).
+    # The hero and signoff art is drawn per scheme but not per band (`hero-dark.svg`),
+    # and a reader's <picture> fetches one scheme of it, so it counts once, toward that
+    # scheme's band total.
+    per_band, per_scheme, fixed = {}, {}, 0
     for p in local:
         if not os.path.isfile(p):
             continue
-        m = re.search(r"-(xs|sm|md|lg)-(dark|light)\.svg$", p.replace(os.sep, "/"))
-        key = (m.group(1), m.group(2)) if m else ("*", "*")
-        per_band[key] = per_band.get(key, 0) + os.path.getsize(p)
-    fixed = per_band.pop(("*", "*"), 0)
-    worst = max(per_band.values()) if per_band else 0
+        size = os.path.getsize(p)
+        name = p.replace(os.sep, "/")
+        m = re.search(r"-(xs|sm|md|lg)-(dark|light)\.svg$", name)
+        s = re.search(r"-(dark|light)\.svg$", name)
+        if m:
+            per_band[m.groups()] = per_band.get(m.groups(), 0) + size
+        elif s:
+            per_scheme[s.group(1)] = per_scheme.get(s.group(1), 0) + size
+        else:
+            fixed += size
+    if per_band:
+        worst = max(v + per_scheme.get(scheme, 0) for (_band, scheme), v in per_band.items())
+    else:
+        worst = max(per_scheme.values()) if per_scheme else 0
     weight = fixed + worst
     if weight > PAGE_WEIGHT_BUDGET:
         fail("R13", "the heaviest single load is %d KB, budget is %d KB"
