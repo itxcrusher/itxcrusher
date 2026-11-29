@@ -29,7 +29,7 @@ jobs:
           - [ ] Does the snake render? Is the Generated stamp under two weeks old?
           - [ ] Click every link in the README.
           - [ ] Run the demo from a fresh clone; it must still print CAMPAIGN AUDIT: PASSED.
-          - [ ] Are both upstream PRs still open? Does every stack line still have a public artifact?
+          - [ ] Does the Upstream line in themes/page.py still match each upstream PR's state? Does every stack line still have a public artifact?
           - [ ] Do the showcased repo descriptions still match what those repos contain?"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

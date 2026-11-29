@@ -70,10 +70,11 @@ STACK = [
     ("ai", ["bounded agents", "MCP", "LLM workflows", "computer vision"]),
     ("languages", ["Python", "Bash", "HCL", "YAML"]),
 ]
-UPSTREAM = ("Upstream, open: [skip_cache for get_lineage](https://github.com/acryldata/mcp-server-datahub/pull/190) "
-            "in acryldata/mcp-server-datahub, and a "
-            "[repair-boundary skill](https://github.com/datahub-project/datahub-skills/pull/125) "
-            "in datahub-project/datahub-skills.")
+UPSTREAM = ("Upstream: a [lineage search-flags override](https://github.com/acryldata/mcp-server-datahub/pull/190) "
+            "that lets code running the lineage tools skip the lineage search cache, "
+            "merged into acryldata/mcp-server-datahub, and a "
+            "[repair-boundary skill](https://github.com/datahub-project/datahub-skills/pull/125), "
+            "open in datahub-project/datahub-skills.")
 SNAKE_ALT = ("Contribution snake: an animation eating this account's GitHub contribution squares, "
              "regenerated daily from the output branch in today's theme colours.")
 FOOTER = [
@@ -365,7 +366,7 @@ def link_strip(data):
         items.append((r["name"], r["url"]))
     for label, url in (data.get("dbt_links") or []):
         items.append(("dbt " + label, url))
-    items.append(("skip_cache PR", "https://github.com/acryldata/mcp-server-datahub/pull/190"))
+    items.append(("search-flags PR", "https://github.com/acryldata/mcp-server-datahub/pull/190"))
     items.append(("repair-boundary PR", "https://github.com/datahub-project/datahub-skills/pull/125"))
     return items
 
