@@ -182,10 +182,15 @@ jobs:
           run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           # '// empty' matters: jq prints the string "null" for a missing field, which
           # would make the -n test true and send `gh issue comment null`.
+          # --author: the search matches title words, so without it anyone's issue
+          # sharing those words could take the comment instead of the bot's own issue.
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --author app/github-actions \
             --search "$title in:title" --json number -q '.[0].number // empty')
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "Failed again: $run_url"
+            # --repo on every gh call: this job has no checkout, so gh cannot infer the
+            # repository from a git remote.
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "Failed again: $run_url"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
               --body "$(printf '%s\n\n%s\n\n%s\n' \
