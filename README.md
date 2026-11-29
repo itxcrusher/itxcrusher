@@ -1,11 +1,11 @@
-<!-- theme: aurora | mode: daily | date: 2026-11-29 -->
+<!-- theme: matrix | mode: override | date: 2026-11-29 -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/aurora/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/art/aurora/hero-light.svg">
-  <img src="./assets/art/aurora/hero-light.svg" width="100%" alt="Muhammad Hassaan Javed, GitHub handle @itxcrusher. Aurora theme." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/matrix/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/art/matrix/hero-light.svg">
+  <img src="./assets/art/matrix/hero-light.svg" width="100%" alt="Muhammad Hassaan Javed, GitHub handle @itxcrusher. Matrix theme." />
 </picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/pages/aurora/top-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/pages/aurora/top-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/pages/aurora/top-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/pages/aurora/top-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/pages/aurora/top-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/pages/aurora/top-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/pages/aurora/top-lg-dark.svg"><img src="./assets/pages/aurora/top-lg-light.svg" width="100%" alt="Opening statement: this account builds infrastructure and bounded automation for other people's production systems, most of it in private repositories, followed by a runnable check that the work is real. The same words are in the plain-text copy at the foot of the page." /></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/pages/matrix/top-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/pages/matrix/top-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/pages/matrix/top-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/pages/matrix/top-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/pages/matrix/top-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/pages/matrix/top-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/pages/matrix/top-lg-dark.svg"><img src="./assets/pages/matrix/top-lg-light.svg" width="100%" alt="Opening statement: this account builds infrastructure and bounded automation for other people's production systems, most of it in private repositories, followed by a runnable check that the work is real. The same words are in the plain-text copy at the foot of the page." /></picture>
 
 <details><summary><sub>copy the commands</sub></summary>
 
@@ -19,20 +19,20 @@ PYTHONPATH=src python -S -m lineage_agent.cli demo
 
 <!-- PUBLIC_SURFACE:START -->
 
-## <picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/today/work-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/today/work-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/today/work-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/today/work-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/today/work-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/today/work-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/today/work-lg-dark.svg"><img src="./assets/today/work-lg-light.svg" width="100%" alt="what is public and the stack" /></picture>
+## <picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/today/work-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/today/work-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/today/work-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/today/work-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/today/work-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/today/work-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/today/work-lg-dark.svg"><img src="./assets/today/work-lg-light.svg" width="100%" alt="public and stack" /></picture>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/itxcrusher/itxcrusher/output/snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/itxcrusher/itxcrusher/output/snake-light.svg"><img src="https://raw.githubusercontent.com/itxcrusher/itxcrusher/output/snake-light.svg" width="100%" alt="Contribution snake: an animation eating this account's GitHub contribution squares, regenerated daily from the output branch in today's theme colours." /></picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/aurora/signoff-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/art/aurora/signoff-light.svg">
-  <img src="./assets/art/aurora/signoff-light.svg" width="100%" alt="Closing line at the end of the page: northern lights" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/matrix/signoff-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/art/matrix/signoff-light.svg">
+  <img src="./assets/art/matrix/signoff-light.svg" width="100%" alt="Closing line at the end of the page: there is no spoon" />
 </picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/pages/aurora/close-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/pages/aurora/close-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/pages/aurora/close-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/pages/aurora/close-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/pages/aurora/close-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/pages/aurora/close-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/pages/aurora/close-lg-dark.svg"><img src="./assets/pages/aurora/close-lg-light.svg" width="100%" alt="Contact lines: how to reach Muhammad Hassaan Javed, by the agency site, the personal site, or directly by email. The same words are in the plain-text copy at the foot of the page." /></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/pages/matrix/close-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/pages/matrix/close-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/pages/matrix/close-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/pages/matrix/close-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/pages/matrix/close-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/pages/matrix/close-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/pages/matrix/close-lg-dark.svg"><img src="./assets/pages/matrix/close-lg-light.svg" width="100%" alt="Contact lines: how to reach Muhammad Hassaan Javed, by the agency site, the personal site, or directly by email. The same words are in the plain-text copy at the foot of the page." /></picture>
 
 <p align="center"><sub>
-  <a href="https://muhammadhassaanjaved.com">muhammadhassaanjaved.com</a> + <a href="https://infraforge.agency">infraforge.agency</a> + <a href="https://github.com/itxcrusher?tab=repositories&type=source&sort=pushed">repositories</a> + <a href="https://itxcrusher.github.io/ripple-proof/">walkthrough</a> + <a href="https://github.com/itxcrusher/ripple-proof">ripple-proof</a> + <a href="https://github.com/itxcrusher/vision-ai-poc">vision-ai-poc</a> + <a href="https://github.com/itxcrusher/kind-cluster-recovery">kind-cluster-recovery</a> + <a href="https://github.com/itxcrusher/k8s-gitops-platform">k8s-gitops-platform</a> + <a href="https://github.com/itxcrusher/wordpress-fargate-deployment">wordpress-fargate-deployment</a> + <a href="https://github.com/itxcrusher/azure-devops-demo">azure-devops-demo</a> + <a href="https://github.com/itxcrusher/ripple-proof-dbt-analytics/pull/6">dbt analytics</a> + <a href="https://github.com/itxcrusher/ripple-proof-dbt-finance/pull/6">dbt finance</a> + <a href="https://github.com/itxcrusher/ripple-proof-dbt-growth/pull/5">dbt growth</a> + <a href="https://github.com/itxcrusher/ripple-proof-dbt-operations/pull/5">dbt operations</a> + <a href="https://github.com/acryldata/mcp-server-datahub/pull/190">skip_cache PR</a> + <a href="https://github.com/datahub-project/datahub-skills/pull/125">repair-boundary PR</a>
+  <a href="https://muhammadhassaanjaved.com">muhammadhassaanjaved.com</a> | <a href="https://infraforge.agency">infraforge.agency</a> | <a href="https://github.com/itxcrusher?tab=repositories&type=source&sort=pushed">repositories</a> | <a href="https://itxcrusher.github.io/ripple-proof/">walkthrough</a> | <a href="https://github.com/itxcrusher/ripple-proof">ripple-proof</a> | <a href="https://github.com/itxcrusher/vision-ai-poc">vision-ai-poc</a> | <a href="https://github.com/itxcrusher/kind-cluster-recovery">kind-cluster-recovery</a> | <a href="https://github.com/itxcrusher/k8s-gitops-platform">k8s-gitops-platform</a> | <a href="https://github.com/itxcrusher/wordpress-fargate-deployment">wordpress-fargate-deployment</a> | <a href="https://github.com/itxcrusher/azure-devops-demo">azure-devops-demo</a> | <a href="https://github.com/itxcrusher/ripple-proof-dbt-analytics/pull/6">dbt analytics</a> | <a href="https://github.com/itxcrusher/ripple-proof-dbt-finance/pull/6">dbt finance</a> | <a href="https://github.com/itxcrusher/ripple-proof-dbt-growth/pull/5">dbt growth</a> | <a href="https://github.com/itxcrusher/ripple-proof-dbt-operations/pull/5">dbt operations</a> | <a href="https://github.com/acryldata/mcp-server-datahub/pull/190">search-flags PR</a> | <a href="https://github.com/datahub-project/datahub-skills/pull/125">repair-boundary PR</a>
 </sub></p>
 
 <details><summary><sub>the whole page as plain text</sub></summary>
@@ -47,7 +47,7 @@ If infrastructure feels exciting, something is probably wrong. The goal is syste
 
 Expect `CAMPAIGN AUDIT: PASSED`, 11 of 11 checks. The [walkthrough](https://itxcrusher.github.io/ripple-proof/) keeps one run that fails its dbt build on purpose rather than dropping it.
 
-24 original public repositories. Most of the work is not here: over the last 12 months, 12,153 of 14,133 contributions were in private repositories (client delivery, product builds, and security research).
+24 original public repositories. Most of the work is not here: over the last 12 months, 12,162 of 14,145 contributions were in private repositories (client delivery, product builds, and security research).
 
 - **[ripple-proof](https://github.com/itxcrusher/ripple-proof)** - Bounded PostgreSQL column-rename agent: turns DataHub lineage evidence into validated dbt repairs across repositories, refuses ambiguous or stale evidence, and stops at human-reviewed pull requests. Python. Updated 2026-10-29.
 - **[vision-ai-poc](https://github.com/itxcrusher/vision-ai-poc)** - Real-time people detection, per-zone counting and dwell tracking with YOLOv8, ByteTrack and OpenCV. Runs as a local GUI demo or headless against RTSP cameras with server-fetched zones and privacy masking. Python. Updated 2026-08-26.
@@ -67,7 +67,7 @@ Everything in the operating stack below has a public artifact in this account. W
 - **ai** - bounded agents, MCP, LLM workflows, computer vision
 - **languages** - Python, Bash, HCL, YAML
 
-Upstream, open: [skip_cache for get_lineage](https://github.com/acryldata/mcp-server-datahub/pull/190) in acryldata/mcp-server-datahub, and a [repair-boundary skill](https://github.com/datahub-project/datahub-skills/pull/125) in datahub-project/datahub-skills.
+Upstream: a [lineage search-flags override](https://github.com/acryldata/mcp-server-datahub/pull/190) that lets code running the lineage tools skip the lineage search cache, merged into acryldata/mcp-server-datahub, and a [repair-boundary skill](https://github.com/datahub-project/datahub-skills/pull/125), open in datahub-project/datahub-skills.
 
 Muhammad Hassaan Javed (@itxcrusher). Infrastructure recovery and platform work: [infraforge.agency](https://infraforge.agency). Personal site: [muhammadhassaanjaved.com](https://muhammadhassaanjaved.com)
 
@@ -79,4 +79,4 @@ _Generated 2026-11-29 from the GitHub API._
 
 <!-- PUBLIC_SURFACE:END -->
 
-<sub>Today this page wears <b>Aurora</b>, one of 47 looks it rotates through daily. <a href="assets/pages/README.md">See them all</a>.</sub>
+<sub>Today this page wears <b>Matrix</b>, one of 47 looks it rotates through daily. <a href="assets/pages/README.md">See them all</a>.</sub>
