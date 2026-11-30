@@ -1,4 +1,4 @@
-<!-- theme: matrix | mode: override | date: 2026-11-29 -->
+<!-- theme: matrix | mode: daily | date: 2026-11-30 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/art/matrix/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/art/matrix/hero-light.svg">
@@ -47,7 +47,7 @@ If infrastructure feels exciting, something is probably wrong. The goal is syste
 
 Expect `CAMPAIGN AUDIT: PASSED`, 11 of 11 checks. The [walkthrough](https://itxcrusher.github.io/ripple-proof/) keeps one run that fails its dbt build on purpose rather than dropping it.
 
-24 original public repositories. Most of the work is not here: over the last 12 months, 12,162 of 14,145 contributions were in private repositories (client delivery, product builds, and security research).
+24 original public repositories. Most of the work is not here: over the last 12 months, 12,201 of 14,186 contributions were in private repositories (client delivery, product builds, and security research).
 
 - **[ripple-proof](https://github.com/itxcrusher/ripple-proof)** - Bounded PostgreSQL column-rename agent: turns DataHub lineage evidence into validated dbt repairs across repositories, refuses ambiguous or stale evidence, and stops at human-reviewed pull requests. Python. Updated 2026-10-29.
 - **[vision-ai-poc](https://github.com/itxcrusher/vision-ai-poc)** - Real-time people detection, per-zone counting and dwell tracking with YOLOv8, ByteTrack and OpenCV. Runs as a local GUI demo or headless against RTSP cameras with server-fetched zones and privacy masking. Python. Updated 2026-08-26.
@@ -73,7 +73,7 @@ Muhammad Hassaan Javed (@itxcrusher). Infrastructure recovery and platform work:
 
 Direct: <muhammadhassaanjaved99@gmail.com>
 
-_Generated 2026-11-29 from the GitHub API._
+_Generated 2026-11-30 from the GitHub API._
 
 </details>
 

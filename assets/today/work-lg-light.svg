@@ -1,7 +1,7 @@
 <svg width="900" height="1685" viewBox="0 0 900 1685" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
 <!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
 <title id="t">public and stack</title>
-<desc>24 original public repositories. Most of the work is not here: over the last 12 months, 12,162 of 14,145 contributions were in private repositories (client delivery, product builds, and security research).</desc>
+<desc>24 original public repositories. Most of the work is not here: over the last 12 months, 12,201 of 14,186 contributions were in private repositories (client delivery, product builds, and security research).</desc>
 <style>@keyframes k1{from{transform:translateY(0)}to{transform:translateY(1685px)}}.a2{animation:k1 4.5s linear infinite}@keyframes k3{from{transform:translateY(0)}to{transform:translateY(1685px)}}.a4{animation:k3 6.5s linear infinite}@keyframes k5{from{transform:translateY(0)}to{transform:translateY(1685px)}}.a6{animation:k5 9s linear infinite}</style>
 <defs><clipPath id="c23"><rect x="0" y="0" width="900" height="1685" rx="0"/></clipPath></defs>
 <rect x="0" y="0" width="900" height="1685" fill="#f1f7f2"/>
@@ -102,7 +102,7 @@
 <rect x="345.726" y="1525.68" width="54.052" height="30.5" rx="1.72" fill="none" stroke="#085f30" stroke-opacity="0.5" stroke-width="1.2"/>
 <text x="44" y="69.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="33" font-weight="700" fill="#085f30">public</text>
 <text x="44" y="105.16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">24 original public repositories. Most of the work is not here: over the last 12 months,</text>
-<text x="44" y="128.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">12,162 of 14,145 contributions were in private repositories (client delivery, product</text>
+<text x="44" y="128.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">12,201 of 14,186 contributions were in private repositories (client delivery, product</text>
 <text x="44" y="151.56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">builds, and security research).</text>
 <text x="63.15" y="204.01" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" fill="#3e6a4e">drwxr-xr-x </text>
 <text x="165.758" y="206.46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#085f30">ripple-proof</text>
@@ -141,7 +141,7 @@
 <text x="63.15" y="1077.32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" fill="#3e6a4e">HCL, updated 2025-05-16</text>
 <text x="44" y="1122.57" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">Evidence trail for ripple-proof runs across four public sibling dbt repositories:</text>
 <text x="44" y="1145.77" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">analytics, finance, growth, operations. All open and review-only.</text>
-<text x="44" y="1174.67" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">Generated 2026-11-29 from the GitHub API.</text>
+<text x="44" y="1174.67" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">Generated 2026-11-30 from the GitHub API.</text>
 <text x="44" y="1245.27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="33" font-weight="700" fill="#085f30">stack</text>
 <text x="44" y="1281.33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">Everything in the operating stack below has a public artifact in this account. Work</text>
 <text x="44" y="1304.53" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#3e6a4e">that does not is in private repositories and is not listed here.</text>

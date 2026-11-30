@@ -1,7 +1,7 @@
 <svg width="280" height="2735" viewBox="0 0 280 2735" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
 <!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
 <title id="t">public and stack</title>
-<desc>24 original public repositories. Most of the work is not here: over the last 12 months, 12,162 of 14,145 contributions were in private repositories (client delivery, product builds, and security research).</desc>
+<desc>24 original public repositories. Most of the work is not here: over the last 12 months, 12,201 of 14,186 contributions were in private repositories (client delivery, product builds, and security research).</desc>
 <style>@keyframes k1{from{transform:translateY(0)}to{transform:translateY(2735px)}}.a2{animation:k1 4.5s linear infinite}@keyframes k3{from{transform:translateY(0)}to{transform:translateY(2735px)}}.a4{animation:k3 6.5s linear infinite}@keyframes k5{from{transform:translateY(0)}to{transform:translateY(2735px)}}.a6{animation:k5 9s linear infinite}</style>
 <defs><clipPath id="c23"><rect x="0" y="0" width="280" height="2735" rx="0"/></clipPath><filter id="gl24" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur"/><feFlood flood-color="#00ff66" flood-opacity="0.8" result="c"/><feComposite in="c" in2="blur" operator="in" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="gl25" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur"/><feFlood flood-color="#00ff66" flood-opacity="0.8" result="c"/><feComposite in="c" in2="blur" operator="in" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect x="0" y="0" width="280" height="2735" fill="#000000"/>
@@ -104,8 +104,8 @@
 <text x="18" y="89.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">24 original public</text>
 <text x="18" y="109.66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">repositories. Most of the</text>
 <text x="18" y="129.96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">work is not here: over the</text>
-<text x="18" y="150.26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">last 12 months, 12,162 of</text>
-<text x="18" y="170.56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">14,145 contributions were in</text>
+<text x="18" y="150.26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">last 12 months, 12,201 of</text>
+<text x="18" y="170.56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">14,186 contributions were in</text>
 <text x="18" y="190.86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">private repositories (client</text>
 <text x="18" y="211.16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">delivery, product builds, and</text>
 <text x="18" y="231.46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">security research).</text>
@@ -183,7 +183,7 @@
 <text x="18" y="1794.94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">repositories: analytics,</text>
 <text x="18" y="1815.24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">finance, growth, operations.</text>
 <text x="18" y="1835.54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">All open and review-only.</text>
-<text x="18" y="1860.64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">Generated 2026-11-29 from the</text>
+<text x="18" y="1860.64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">Generated 2026-11-30 from the</text>
 <text x="18" y="1880.94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">GitHub API.</text>
 <text x="18" y="1940.84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#00ff66" filter="url(#gl25)">stack</text>
 <text x="18" y="1971.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#3f8f5c">Everything in the operating</text>
