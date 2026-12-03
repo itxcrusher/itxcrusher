@@ -193,10 +193,9 @@ jobs:
             gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "Failed again: $run_url"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
-              --body "$(printf '%s\n\n%s\n\n%s\n' \
+              --body "$(printf '%s\n\n%s\n' \
                 'The profile workflow failed. The README may now be stale.' \
-                "Run: $run_url" \
-                'Checklist is in the workspace: docs/channels/github/repo-control-plane/profile-review.md')"
+                "Run: $run_url")"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
