@@ -10,11 +10,11 @@ Python 3.11+ stdlib only. No installs, no lockfile, no local toolchain.
 """
 import argparse
 import datetime
+import http.client
 import json
 import os
 import re
 import sys
-import urllib.error
 import urllib.request
 
 UA = {"User-Agent": "itxcrusher-profile-generator"}
@@ -154,25 +154,55 @@ def dbt_evidence(user, token):
     Hardcoding the PR numbers and the word "open" would put a fact in two systems,
     which is the exact thing this generated block exists to prevent. The day one is
     merged, the profile should say so by itself.
+
+    Each sibling's newest ripple-proof run is read whatever its state, so the page can
+    say which are open, which merged and which were closed without merging. Reading
+    only open ones, as this used to, made a PR closed unmerged read as "merged" and
+    dropped its repository from a sentence that still said four. A run is a pull
+    request this account opened from a `ripple-proof/` branch, the prefix ripple-proof
+    gives every branch it pushes, so a maintenance PR by the same account, or anyone
+    else's PR, is never taken for the evidence.
+
+    Returns [(name, url, state)], state "open", "merged" or "closed". A sibling with no
+    run is left out, and the sentence counts what is listed. If any sibling cannot be
+    read at all (a network, HTTP or decoding failure of any kind), the list is empty and
+    the page leaves the sentence out for the day, rather than list three under "four"
+    or call three of four "all open". Both cases put a warning on the Actions run.
     """
-    links = []
-    states = []
+    def is_run(p):
+        return (((p.get("user") or {}).get("login") or "").lower() == user.lower()
+                and ((p.get("head") or {}).get("ref") or "").startswith("ripple-proof/"))
+
+    def warn(msg):
+        print("warning: " + msg, file=sys.stderr)
+        print("::warning::" + msg)
+
+    out = []
     for name in DBT_REPOS:
         repo = user + "/ripple-proof-dbt-" + name
+        run = None
         try:
-            prs = json.loads(get(
-                "https://api.github.com/repos/" + repo
-                + "/pulls?state=open&per_page=1", token))
-        except urllib.error.HTTPError as e:
-            print("warning: could not read PRs for " + repo + ": " + str(e),
-                  file=sys.stderr)
+            # Newest first, a page at a time, so a run behind other people's PRs is still
+            # found. Five pages of 100 is far past anything these repositories hold.
+            for page in range(1, 6):
+                prs = json.loads(get(
+                    "https://api.github.com/repos/" + repo
+                    + "/pulls?state=all&sort=created&direction=desc&per_page=100&page="
+                    + str(page), token))
+                run = next((p for p in prs if is_run(p)), None)
+                if run or len(prs) < 100:
+                    break
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            warn("could not read PRs for " + repo + " (" + type(e).__name__ + ": " + str(e)
+                 + "): the dbt evidence sentence is left out today")
+            return []
+        if run is None:
+            warn(repo + " has no ripple-proof pull request by " + user
+                 + ": left out of the dbt evidence sentence")
             continue
-        if not prs:
-            states.append(False)
-            continue
-        states.append(True)
-        links.append("[" + name + "](" + prs[0]["html_url"] + ")")
-    return links, (bool(states) and all(states))
+        state = "open" if run["state"] == "open" else ("merged" if run.get("merged_at") else "closed")
+        out.append((name, run["html_url"], state))
+    return out
 
 
 def _epoch(iso):
@@ -190,7 +220,7 @@ def collect(user, token, today):
     private, approx = contribution_split(user, token, total)
     all_public = repos(user, token)
     picked = showcased(all_public)
-    links, all_open = dbt_evidence(user, token)
+    dbt = dbt_evidence(user, token)
     rows = []
     for r in picked:
         rows.append({
@@ -205,8 +235,7 @@ def collect(user, token, today):
         "n": len(all_public), "total": total, "private": private, "approx": approx,
         "freshest_days": min([days_since(r["pushed_at"]) for r in picked] or [9999]),
         "picked": rows,
-        "dbt_links": [(re.search(r"\[(\w+)\]", l).group(1), re.search(r"\((.*?)\)", l).group(1)) for l in links],
-        "all_open": all_open, "today": today,
+        "dbt_links": dbt, "today": today,
     }
 
 
@@ -258,12 +287,12 @@ def render(user, token, today):
             + "/ripple-proof), or browse [all source repositories](" + REPOS_TAB + ").")
         lines.append("")
 
-    links, all_open = dbt_evidence(user, token)
-    if links:
-        state = "All open and review-only." if all_open else "Some have since been merged."
-        lines.append(
-            "Evidence trail for ripple-proof runs across four public sibling dbt "
-            "repositories: " + ", ".join(links) + ". " + state)
+    # One wording for every path that prints this sentence: the page module owns it.
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from themes.page import dbt_sentence
+    sentence = dbt_sentence(dbt_evidence(user, token), markdown=True)
+    if sentence:
+        lines.append(sentence)
         lines.append("")
 
     lines.append("_Generated " + today + " from the GitHub API._")

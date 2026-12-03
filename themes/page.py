@@ -298,11 +298,9 @@ def render_block(data, text, today, slug):
             "[all source repositories](%s)." % (USER, REPOS_TAB))
         lines.append("")
 
-    links = data.get("dbt_links") or []
-    if links:
-        state = "All open and review-only." if data.get("all_open") else "Some have since been merged."
-        lines.append("Evidence trail for ripple-proof runs across four public sibling dbt repositories: "
-                     + ", ".join("[%s](%s)" % (a, b) for a, b in links) + ". " + state)
+    sentence = dbt_sentence(data.get("dbt_links") or [], markdown=True)
+    if sentence:
+        lines.append(sentence)
         lines.append("")
     lines.append("_Generated %s from the GitHub API._" % today)
     return "\n".join(lines) + "\n"
@@ -328,12 +326,7 @@ def art_content(data, today):
     else:
         stats = ("%d original public repositories, out of %s contributions in the last 12 "
                  "months." % (n, format(total, ",")))
-    links = data.get("dbt_links") or []
-    evidence = ""
-    if links:
-        state = "All open and review-only." if data.get("all_open") else "Some have since been merged."
-        evidence = ("Evidence trail for ripple-proof runs across four public sibling dbt "
-                    "repositories: " + ", ".join(a for a, _ in links) + ". " + state)
+    evidence = dbt_sentence(data.get("dbt_links") or [], markdown=False)
     return {
         "name": NAME, "handle": HANDLE, "email": EMAIL, "intro": INTRO,
         "cta_title": CTA_TITLE,
@@ -345,6 +338,31 @@ def art_content(data, today):
         "upstream": _plain(UPSTREAM),
         "stats": stats, "evidence": evidence,
     }
+
+
+def dbt_sentence(links, markdown):
+    """The evidence-trail sentence, built from what each sibling pull request is now.
+
+    links is [(name, url, state)] from profile_surface.dbt_evidence, state "open",
+    "merged" or "closed". The count is what is listed, never a fixed "four". While every
+    one is open the sentence reads as it always has. Once any is not, each name carries
+    its own state, so a pull request closed without merging is never called merged.
+    A data file from before the states were recorded holds (name, url) pairs, whose
+    state is unknown, so the sentence is left out rather than guessed.
+    """
+    if not links or any(len(item) < 3 for item in links):
+        return ""
+    words = {1: "one", 2: "two", 3: "three", 4: "four"}
+    n = words.get(len(links), str(len(links)))
+    noun = "repository" if len(links) == 1 else "repositories"
+    head = "Evidence trail for ripple-proof runs across %s public sibling dbt %s: " % (n, noun)
+
+    def name(label, url):
+        return "[%s](%s)" % (label, url) if markdown else label
+    if all(state == "open" for _l, _u, state in links):
+        return head + ", ".join(name(l, u) for l, u, _s in links) + ". All open and review-only."
+    said = {"open": "open", "merged": "merged", "closed": "closed without merging"}
+    return head + ", ".join("%s (%s)" % (name(l, u), said[s]) for l, u, s in links) + "."
 
 
 def _plain(s):
@@ -364,7 +382,7 @@ def link_strip(data):
     items.append(("walkthrough", "https://itxcrusher.github.io/ripple-proof/"))
     for r in data.get("picked") or []:
         items.append((r["name"], r["url"]))
-    for label, url in (data.get("dbt_links") or []):
+    for label, url, *_state in (data.get("dbt_links") or []):
         items.append(("dbt " + label, url))
     items.append(("search-flags PR", "https://github.com/acryldata/mcp-server-datahub/pull/190"))
     items.append(("repair-boundary PR", "https://github.com/datahub-project/datahub-skills/pull/125"))
@@ -491,10 +509,9 @@ def fixture_data(today=None):
              "desc": "End-to-end Terraform and GitHub Actions pipeline that deploys a containerized service to Azure, with six reusable Terraform modules",
              "lang": "HCL", "date": "2025-05-16", "home": ""},
         ],
-        "dbt_links": [("analytics", "https://github.com/itxcrusher/ripple-proof-dbt-analytics/pull/6"),
-                      ("finance", "https://github.com/itxcrusher/ripple-proof-dbt-finance/pull/6"),
-                      ("growth", "https://github.com/itxcrusher/ripple-proof-dbt-growth/pull/5"),
-                      ("operations", "https://github.com/itxcrusher/ripple-proof-dbt-operations/pull/5")],
-        "all_open": True,
+        "dbt_links": [("analytics", "https://github.com/itxcrusher/ripple-proof-dbt-analytics/pull/6", "open"),
+                      ("finance", "https://github.com/itxcrusher/ripple-proof-dbt-finance/pull/6", "open"),
+                      ("growth", "https://github.com/itxcrusher/ripple-proof-dbt-growth/pull/5", "open"),
+                      ("operations", "https://github.com/itxcrusher/ripple-proof-dbt-operations/pull/5", "open")],
         "today": today or datetime.date.today().isoformat(),
     }
