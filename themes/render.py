@@ -6,7 +6,7 @@ Sizes are fixed so the README layout never shifts when the theme rotates:
   sign-off  900 x 64
 """
 from . import motifs as M
-from .svg import (Canvas, fit, width, f, fo, so, mix, lighten, darken, contrast, MIN_FONT)
+from .svg import (Canvas, end_of, fit, width, f, fo, so, mix, lighten, darken, contrast, MIN_FONT)
 
 HERO_H, HEAD_H, SIGN_H = 240, 80, 64
 NAME = "Muhammad Hassaan Javed"
@@ -97,7 +97,7 @@ def type_block(c, p, theme, box):
         c.text(x, 170, HANDLE, 42, acc, "mono", 700)
         # The console answers with the handle and stops. The cursor follows it rather
         # than a third line, so the session reads as finished instead of truncated.
-        hw = width(HANDLE, "mono", 700, 42)
+        hw = end_of(HANDLE, "mono", 700, 42)
         M.cursor(c, p, x + hw + 12, 138, 18, 38, acc)
         return
 
@@ -141,7 +141,7 @@ def type_block(c, p, theme, box):
         c.text(x, y_tag, TAGLINE, MIN_FONT, tag_col, h.get("tag_font", "mono"), 400, anchor,
                h.get("tag_ls", 0))
     if h.get("cursor"):
-        hw = width(HANDLE, "mono", 700, h.get("handle_size", 42))
+        hw = end_of(HANDLE, "mono", 700, h.get("handle_size", 42))
         cx = x + hw + 10 if anchor == "start" else x + hw / 2 + 10
         M.cursor(c, p, cx, y_handle - 32, 16, 38, acc)
 

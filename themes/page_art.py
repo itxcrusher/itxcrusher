@@ -15,7 +15,8 @@ gathered into one markdown strip beneath the art. Under that sits a collapsed co
 the whole page as plain text, which is what keeps the facts alive when images do not
 load, and what R3 checks.
 """
-from themes.fullpage import Flow
+from themes.fullpage import Flow, break_lines
+from themes.svg import width
 from themes.textpanel import BANDS
 
 PAGES_DIR = "assets/pages"
@@ -39,20 +40,44 @@ def _close(theme, variant, band, content):
     same hierarchy as everything above it."""
     fl = Flow(theme, variant, band, edge_pos="bottom")
     fl.space(fl.base * 0.7)
-    fl.run([(content["name"], fl.p["ink"], 700, None),
-            ("  " + content["handle"], fl.p["acc"], 700, "mono")], fl.s["body"])
+    name, handle, size = content["name"], content["handle"], fl.s["body"]
+    # One line where it fits, which is every band but the phone one. On a phone the
+    # name and the handle together are wider than the column, so the handle takes the
+    # next line rather than running off the canvas.
+    if (width(name, fl.font, 700, size) + width("  " + handle, "mono", 700, size)
+            <= fl.inner):
+        fl.run([(name, fl.p["ink"], 700, None),
+                ("  " + handle, fl.p["acc"], 700, "mono")], size)
+    else:
+        fl.lines(name, size, fl.p["ink"], 700)
+        fl.run([(handle, fl.p["acc"], 700, "mono")], size)
     fl.space(fl.base * 0.55)
     rows = [("agency", "infraforge.agency"),
             ("site", "muhammadhassaanjaved.com"),
             ("direct", content["email"])]
+    micro = fl.s["micro"]
     label_w = max(width_of(fl, lab) for lab, _ in rows) + fl.base * 0.9
+    # Labels in a column beside the values while every row fits that way. When one does
+    # not (on a phone the email alone is wider than the column), every row stacks its
+    # value under its label, so the three rows still line up with each other, and a value
+    # still too wide breaks where an address breaks, before the @.
+    beside = all(label_w + width(val, "mono", 500, micro) <= fl.inner for _lab, val in rows)
     for lab, val in rows:
-        y = fl.y + fl.s["micro"]
-        fl.fg.append(lambda c, lab=lab, y=y: c.text(fl.x, y, lab, fl.s["micro"],
+        y = fl.y + micro
+        fl.fg.append(lambda c, lab=lab, y=y: c.text(fl.x, y, lab, micro,
                                                     fl.p["muted"], fl.font, 500))
-        fl.fg.append(lambda c, val=val, y=y: c.text(fl.x + label_w, y, val, fl.s["micro"],
-                                                    fl.p["ink"], "mono", 500))
-        fl.y = y + fl.s["micro"] * 0.75
+        if beside:
+            fl.fg.append(lambda c, val=val, y=y: c.text(fl.x + label_w, y, val, micro,
+                                                        fl.p["ink"], "mono", 500))
+            fl.y = y + micro * 0.75
+            continue
+        fl.y = y + micro * 0.3
+        for piece in break_lines(val, "mono", 500, micro, fl.inner):
+            y = fl.y + micro
+            fl.fg.append(lambda c, piece=piece, y=y: c.text(fl.x, y, piece, micro,
+                                                            fl.p["ink"], "mono", 500))
+            fl.y = y + micro * 0.3
+        fl.y += micro * 0.45
     fl.space(fl.base * 0.4)
     return fl.render("Contact: how to reach %s" % content["name"],
                      desc=" ".join(content["footer"]))

@@ -26,8 +26,10 @@ has to sit behind text that was measured before the card's height was known, so 
 queue closures into `bg` and `fg` lists rather than drawing immediately. When the flow
 is finished the height is known, the Canvas is made, and the two lists run in order.
 """
+import re
+
 from themes import motifs as M
-from themes.svg import Canvas, contrast, f, mix, so, width
+from themes.svg import Canvas, contrast, end_of, f, mix, so, width
 from themes.textpanel import BAND_BY_KEY
 
 # Type scale as multiples of the band's base size. Deliberately a short fixed set: the
@@ -38,22 +40,111 @@ SCALE = {"micro": 0.85, "body": 1.0, "lead": 1.2, "sub": 1.45, "head": 1.75, "he
 PAD = {"xs": 18, "sm": 26, "md": 32, "lg": 44}
 
 
-def _break_mono(line, size, maxw):
-    """Wrap a shell command to the available width, breaking inside a long token.
+# Where a reader expects a long identifier to break, strongest first. A slash or an at
+# sign separates whole parts (owner from repository, mailbox from domain), so a break
+# goes before one of those whenever that is enough. Only a part still too wide breaks
+# after a hyphen (inside a repository name) or before a dot with more after it (inside
+# a domain), never before a closing full stop, which would strand it on its own line,
+# and never inside the "//" of a URL scheme.
+_STRONG = re.compile(r"(?<!/)(?=/[^/])|(?=@.)")
+_WEAK = re.compile(r"(?<=-)(?=.)|(?=\.\w)")
 
-    A clone URL is one token with no spaces, and on the narrow band it is wider than the
-    whole column. Shrinking the type to make it fit is what the size floor exists to
-    prevent, so it wraps instead."""
+
+def _pack(pieces, kind, weight, size, maxw):
+    """Greedily join consecutive pieces into lines no wider than maxw. A single piece
+    wider than maxw comes back as its own line, for the caller to break further."""
     out, cur = [], ""
-    for ch in line:
-        if width(cur + ch, "mono", 400, size) > maxw and cur:
+    for piece in pieces:
+        if cur and width(cur + piece, kind, weight, size) > maxw:
             out.append(cur)
-            cur = ch
+            cur = piece
         else:
-            cur += ch
+            cur += piece
     if cur:
         out.append(cur)
-    return out or [""]
+    return out
+
+
+def _balanced(pieces, kind, weight, size, maxw):
+    """_pack, made as even as the same number of lines allows: packed at the narrowest
+    width that needs no more lines than a greedy fill at maxw, so a break never leaves
+    a stub ("azure-devops-" / "demo" becomes "azure-" / "devops-demo")."""
+    out = _pack(pieces, kind, weight, size, maxw)
+    widest = max((width(p, kind, weight, size) for p in pieces if p), default=0)
+    if len(out) < 2 or widest > maxw:
+        return out
+    lo, hi = widest, maxw
+    while hi - lo > 0.5:
+        mid = (lo + hi) / 2.0
+        if len(_pack(pieces, kind, weight, size, mid)) <= len(out):
+            hi = mid
+        else:
+            lo = mid
+    return _pack(pieces, kind, weight, size, hi)
+
+
+def break_word(word, kind, weight, size, maxw):
+    """Split one word that is wider than the line into lines that fit.
+
+    A phone column is 244 units, and a repository name, an email address, an
+    owner/repo path or the clone URL in the callout's commands can be wider than that
+    on its own at the page's smallest size.
+    Shrinking it below the scale is what the size floor exists to prevent, so it breaks
+    where a reader expects instead: at a slash or before an at sign first, then after a
+    hyphen or before a dot, and only a piece with no such place left falls back to
+    characters."""
+    def fits(s):
+        return width(s, kind, weight, size) <= maxw
+    lines = []
+    for part in _balanced(_STRONG.split(word), kind, weight, size, maxw):
+        if fits(part):
+            lines.append(part)
+            continue
+        for piece in _balanced(_WEAK.split(part), kind, weight, size, maxw):
+            if fits(piece):
+                lines.append(piece)
+                continue
+            # No place a reader expects is left, so characters: as many lines as a
+            # greedy fill needs, but of even length, so the last is not a stub ("kit").
+            greedy = _pack(list(piece), kind, weight, size, maxw)
+            n = len(greedy)
+            k, r = divmod(len(piece), n)
+            even, i = [], 0
+            for j in range(n):
+                step = k + (1 if j < r else 0)
+                even.append(piece[i:i + step])
+                i += step
+            lines.extend(even if all(fits(e) for e in even) else greedy)
+    return lines or [""]
+
+
+def break_lines(body, kind, weight, size, maxw):
+    """Greedy word wrap with the engine's own measurement. A word too wide for a line by
+    itself is broken with break_word: its first piece finishes the current line when it
+    fits there, the rest take lines of their own, and the words after it continue on its
+    last piece."""
+    def w(s):
+        return width(s, kind, weight, size)
+    lines, line = [], ""
+    for wd in body.split():
+        if w(wd) > maxw:
+            parts = break_word(wd, kind, weight, size, maxw)
+            if line and w(line + " " + parts[0]) <= maxw:
+                parts[0] = line + " " + parts[0]
+            elif line:
+                lines.append(line)
+            lines.extend(parts[:-1])
+            line = parts[-1]
+            continue
+        trial = (line + " " + wd).strip()
+        if line and w(trial) > maxw:
+            lines.append(line)
+            line = wd
+        else:
+            line = trial
+    if line:
+        lines.append(line)
+    return lines
 
 
 # Field motifs that read as atmosphere at low opacity anywhere on a tall canvas.
@@ -166,17 +257,33 @@ class Flow:
             x += width(txt, k, weight, size)
         self.y = y + size * 0.32
 
+    def lines(self, s, size, colour, weight=400):
+        """A heading or a label that may not fit on one line. It breaks the way wrap()
+        does but each line is drawn with text(), so a heading that fits produces exactly
+        the single text() it always did, and one that does not keeps its size and
+        continues on the next line instead of running off the canvas.
+
+        A heading that needs more lines is balanced: set at the narrowest width that keeps
+        the same number of lines, so it does not strand its last word alone ("real?" on
+        a phone). That is only done when every word fits on a line by itself, so it
+        never breaks inside a word that the plain wrap kept whole."""
+        out = break_lines(s, self.font, weight, size, self.inner)
+        words = s.split()
+        if len(out) > 1 and all(width(w, self.font, weight, size) <= self.inner for w in words):
+            lo = max(width(w, self.font, weight, size) for w in words)
+            hi = self.inner
+            while hi - lo > 0.5:
+                mid = (lo + hi) / 2.0
+                if len(break_lines(s, self.font, weight, size, mid)) <= len(out):
+                    hi = mid
+                else:
+                    lo = mid
+            out = break_lines(s, self.font, weight, size, hi)
+        for ln in out:
+            self.text(ln, size, colour, weight)
+
     def wrap(self, body, size, colour, weight=400, lead=1.45):
-        lines, line = [], ""
-        for wd in body.split():
-            trial = (line + " " + wd).strip()
-            if line and width(trial, self.font, weight, size) > self.inner:
-                lines.append(line)
-                line = wd
-            else:
-                line = trial
-        if line:
-            lines.append(line)
+        lines = break_lines(body, self.font, weight, size, self.inner)
         step = size * lead
         x0 = self.x  # bound NOW: closures run after the enclosing box restores the margin
         for ln in lines:
@@ -296,7 +403,7 @@ class Flow:
             self.bg.append(lambda c: c.line(gx, ry, end, ry,
                                             self.p["acc"], 0.5, max(1.5, self.base / 13.0)))
         if style == "prompt":
-            cx = self.x + tw + self.base * 0.35
+            cx = self.x + end_of(shown, self.font, 700, size, ls) + self.base * 0.35
             self.bg.append(lambda c: M.cursor(c, self.p, cx, base_y + size * 0.12,
                                               max(4, size * 0.14), size * 0.9, self.p["acc"]))
         if orn:
@@ -323,7 +430,7 @@ class Flow:
         sx, si = self.x, self.inner
         self.x += inset
         self.inner -= inset + pad
-        self.text(title, self.s["lead"], self.p["acc"], 700)
+        self.lines(title, self.s["lead"], self.p["acc"], 700)
         self.space(self.base * 0.15)
         self.wrap(body, self.s["micro"], self.p["ink"])
         self.space(self.base * 0.4)
@@ -334,14 +441,27 @@ class Flow:
         avail = self.inner - cpad * 2
         bx, bw = self.x, self.inner  # the inset, bound now
         last_end = None
-        for ln in lines:
-            for piece in _break_mono(ln, mono, avail):
+        indent = width("  ", "mono", 400, mono)
+        cursor = self.font == "mono"
+        for k, ln in enumerate(lines):
+            # The last command carries the blinking cursor, so it leaves the cursor room
+            # inside the box.
+            room = avail - (mono * 0.9 if cursor and k == len(lines) - 1 else 0)
+            if width(ln, "mono", 400, mono) <= room:
+                pieces = [ln]  # exactly as written, spacing included
+            else:
+                # At the spaces first, so a command never splits inside a word on a
+                # phone, and the later lines indented, so they read as the same command
+                # and not as the next one to type.
+                pieces = break_lines(ln, "mono", 400, mono, room - indent) or [""]
+            for i, piece in enumerate(pieces):
                 y = self.y + mono
-                self.fg.append(lambda c, piece=piece, y=y:
-                               c.text(bx + cpad, y, piece, mono, self.p["ink"], "mono", 400))
-                last_end = (bx + cpad + width(piece, "mono", 400, mono), y)
+                px = bx + cpad + (indent if i else 0)
+                self.fg.append(lambda c, piece=piece, y=y, px=px:
+                               c.text(px, y, piece, mono, self.p["ink"], "mono", 400))
+                last_end = (px + end_of(piece, "mono", 400, mono), y)
                 self.y = y + mono * 0.55
-        if last_end and self.font == "mono":
+        if last_end and cursor:
             # The command box belongs to a terminal-voiced theme, so it gets the one
             # blinking cursor on the page: a single live point, not scattered effects.
             cx2, cy2 = last_end
@@ -365,10 +485,20 @@ class Flow:
         top = self.y
         bar = self.base * 1.5
         pad = self.base * 0.95
+        # The title is the window's name, after the three lights, while it fits there on
+        # one line. A title bar does not wrap, and below it the title would run off the
+        # canvas (it does on a phone), so then the bar keeps only its lights and the
+        # title opens the window instead, set the way note() sets it.
+        tx = self.x + self.base * (0.8 + 3 * 0.75) + self.base * 0.5
+        in_bar = (tx + width(title, "mono", 700, self.s["micro"])
+                  <= self.x + self.inner - self.base * 0.8)
         self.y += bar + pad * 0.6
         sx, si = self.x, self.inner
         self.x += pad
         self.inner -= pad * 2
+        if not in_bar:
+            self.lines(title, self.s["lead"], self.p["acc"], 700)
+            self.space(self.base * 0.15)
         self.wrap(body, self.s["micro"], self.p["ink"])
         self.space(self.base * 0.4)
         ctop = self.y
@@ -378,19 +508,27 @@ class Flow:
         avail = self.inner - cpad * 2 - width("$ ", "mono", 700, mono)
         bx, bw = self.x, self.inner  # the inset, bound now
         last_end = None
-        for ln in lines:
+        for k, ln in enumerate(lines):
             first = True
-            for piece in _break_mono(ln, mono, avail):
+            # The last command leaves room for the cursor, and a command that fits is
+            # drawn exactly as written, spacing included.
+            room = avail - (mono * 0.9 if k == len(lines) - 1 else 0)
+            pieces = ([ln] if width(ln, "mono", 400, mono) <= room
+                      else break_lines(ln, "mono", 400, mono, room) or [""])
+            for piece in pieces:
                 y = self.y + mono
                 px = self.x + cpad
                 if first:
                     self.fg.append(lambda c, y=y, px=px: c.text(px, y, "$", mono,
                                                                 self.p["acc"], "mono", 700))
-                    px += width("$ ", "mono", 700, mono)
                     first = False
+                # Every line of a command starts after the prompt, so a wrapped command's
+                # later lines hang under its first word, not under the $ that starts the
+                # next command.
+                px += width("$ ", "mono", 700, mono)
                 self.fg.append(lambda c, piece=piece, y=y, px=px:
                                c.text(px, y, piece, mono, self.p["ink"], "mono", 400))
-                last_end = (px + width(piece, "mono", 400, mono), y)
+                last_end = (px + end_of(piece, "mono", 400, mono), y)
                 self.y = y + mono * 0.55
         if last_end:
             cx2, cy2 = last_end
@@ -422,10 +560,10 @@ class Flow:
         for i, lamp in enumerate(("#ff5f57", "#febc2e", "#28c840")):
             self.bg.append(lambda c, i=i, lamp=lamp: c.circle(
                 self.x + self.base * (0.8 + i * 0.75), top + bar / 2, r, lamp, 0.9))
-        tx = self.x + self.base * (0.8 + 3 * 0.75) + self.base * 0.5
-        ty = top + bar / 2 + self.s["micro"] * 0.36
-        self.fg.append(lambda c: c.text(tx, ty, title, self.s["micro"],
-                                        self.p["muted"], "mono", 700))
+        if in_bar:
+            ty = top + bar / 2 + self.s["micro"] * 0.36
+            self.fg.append(lambda c: c.text(tx, ty, title, self.s["micro"],
+                                            self.p["muted"], "mono", 700))
         self.space(self.base * 0.5)
 
     def pill(self, label, x, y, filled):
@@ -495,23 +633,38 @@ class Flow:
             mark = "drwxr-xr-x "
         elif rows == "tasks":
             mark = "[x] "
-        if mark:
-            msize = self.s["micro"]
+        msize = self.s["micro"]
+        if mark and width(mark, "mono", 500, msize) > self.inner / 3.0:
+            # On a phone the ls mode bits take nearly half the line and would push every
+            # name onto two or three lines, so they sit above the name instead, and the
+            # name keeps the whole width. The mark is the same width on every card, so
+            # the whole page makes the same choice.
+            y = self.y + msize
+            cx0 = self.x  # inset, bound now
+            self.fg.append(lambda c, mark=mark, y=y, cx0=cx0: c.text(
+                cx0, y, mark.rstrip(), msize, self.p["muted"], "mono", 500))
+            self.y = y + msize * 0.32
+            self.lines(name, self.s["lead"], self.p["acc"], 700)
+        elif mark:
             y = self.y + self.s["lead"]
             cx0 = self.x  # inset, bound now
             self.fg.append(lambda c, mark=mark, y=y, cx0=cx0: c.text(
                 cx0, y - (self.s["lead"] - msize) * 0.35, mark.rstrip() + " ",
                 msize, self.p["muted"], "mono", 500))
             moff = width(mark, "mono", 500, msize)
-            self.fg.append(lambda c, name=name, y=y, moff=moff, cx0=cx0: c.text(
-                cx0 + moff, y, name, self.s["lead"], self.p["acc"], self.font, 700))
-            self.y = y + self.s["lead"] * 0.32
+            # A name too long for its line continues under itself, not under the mark,
+            # so it still reads as one name and the mark stays a marker.
+            for ln in break_lines(name, self.font, 700, self.s["lead"], self.inner - moff):
+                y = self.y + self.s["lead"]
+                self.fg.append(lambda c, ln=ln, y=y, moff=moff, cx0=cx0: c.text(
+                    cx0 + moff, y, ln, self.s["lead"], self.p["acc"], self.font, 700))
+                self.y = y + self.s["lead"] * 0.32
         else:
-            self.text(name, self.s["lead"], self.p["acc"], 700)
+            self.lines(name, self.s["lead"], self.p["acc"], 700)
         self.space(self.base * 0.08)
         self.wrap(desc, self.s["micro"], self.p["ink"])
         self.space(self.base * 0.12)
-        self.text(meta, self.s["micro"], self.p["muted"], 500)
+        self.lines(meta, self.s["micro"], self.p["muted"], 500)
         self.x, self.inner = sx, si
         self.y += pad
         self.box(top, self.y, 0.42)

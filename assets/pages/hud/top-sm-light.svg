@@ -1,20 +1,20 @@
-<svg width="460" height="671" viewBox="0 0 460 671" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<svg width="460" height="696" viewBox="0 0 460 696" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
 <!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
 <title id="t">Opening statement and the runnable check</title>
 <desc>I build infrastructure and bounded automation for other people's production systems. Terraform, Kubernetes, CI/CD, and lately agents that act on evidence they can prove instead of guessing. Most of that work is in private client and product repositories, so what is public here is a sample rather than the volume. The contribution graph counts it. The repository list cannot show it. If infrastructure feels exciting, something is probably wrong. The goal is systems that are quiet, predictable, and uninteresting in production.</desc>
 <defs><pattern id="p1" width="38.105" height="66" patternUnits="userSpaceOnUse"><polygon points="38.105,33 19.053,44 0,33 0,11 19.053,0 38.105,11" fill="none" stroke="#854300" stroke-opacity="0.12" stroke-width="1"/><polygon points="38.105,33 19.053,44 0,33 0,11 19.053,0 38.105,11" fill="none" stroke="#854300" stroke-opacity="0.12" stroke-width="1" transform="translate(19.053,33)"/></pattern></defs>
-<rect x="0" y="0" width="460" height="671" fill="#eefaf9"/>
+<rect x="0" y="0" width="460" height="696" fill="#eefaf9"/>
 <g opacity="0.09">
-<rect x="0" y="0" width="460" height="671" fill="url(#p1)"/>
+<rect x="0" y="0" width="460" height="696" fill="url(#p1)"/>
 </g>
-<rect x="42.6" y="431.88" width="377.8" height="124.5" rx="2.4" fill="#f7fdfc" fill-opacity="1"/>
-<rect x="26" y="303.2" width="408" height="334.08" rx="1.6" fill="#d8efec" fill-opacity="1"/>
-<rect x="26.75" y="303.95" width="406.5" height="332.58" rx="0.85" fill="none" stroke="#854300" stroke-opacity="0.45" stroke-width="1.4"/>
-<rect x="26" y="303.2" width="3" height="334.08" rx="0" fill="#854300" fill-opacity="0.9"/>
+<rect x="42.6" y="456.96" width="377.8" height="124.5" rx="2.4" fill="#f7fdfc" fill-opacity="1"/>
+<rect x="26" y="303.2" width="408" height="359.16" rx="1.6" fill="#d8efec" fill-opacity="1"/>
+<rect x="26.75" y="303.95" width="406.5" height="357.66" rx="0.85" fill="none" stroke="#854300" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="26" y="303.2" width="3" height="359.16" rx="0" fill="#854300" fill-opacity="0.9"/>
 <line x1="416.4" y1="303.2" x2="434" y2="303.2" stroke="#854300" stroke-opacity="0.9" stroke-width="2"/>
 <line x1="434" y1="303.2" x2="434" y2="320.8" stroke="#854300" stroke-opacity="0.9" stroke-width="2"/>
-<line x1="26" y1="619.68" x2="26" y2="637.28" stroke="#854300" stroke-opacity="0.9" stroke-width="2"/>
-<line x1="26" y1="637.28" x2="43.6" y2="637.28" stroke="#854300" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="26" y1="644.76" x2="26" y2="662.36" stroke="#854300" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="26" y1="662.36" x2="43.6" y2="662.36" stroke="#854300" stroke-opacity="0.9" stroke-width="2"/>
 <text x="26" y="25.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#04262e">I build infrastructure and bounded automation for</text>
 <text x="26" y="48.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#04262e">other people's production systems. Terraform,</text>
 <text x="26" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#04262e">Kubernetes, CI/CD, and lately agents that act on</text>
@@ -26,17 +26,18 @@
 <text x="26" y="235.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#04262e">If infrastructure feels exciting, something is probably</text>
 <text x="26" y="258.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#04262e">wrong. The goal is systems that are quiet, predictable,</text>
 <text x="26" y="281.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#04262e">and uninteresting in production.</text>
-<text x="42.6" y="335.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#854300">Want to check whether any of this is real?</text>
-<text x="42.6" y="358.28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">ripple-proof audits a full captured campaign offline in</text>
-<text x="42.6" y="378.58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">about a minute, with Python 3.11 and nothing else. No</text>
-<text x="42.6" y="398.88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">install, no account, no credential, no network call. It prints</text>
-<text x="42.6" y="419.18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">every point where it refused to act.</text>
-<text x="50.6" y="453.88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">git clone https://github.com/itxcrusher/ripp</text>
-<text x="50.6" y="475.58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">le-proof</text>
-<text x="50.6" y="497.28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">cd ripple-proof</text>
-<text x="50.6" y="518.98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">PYTHONPATH=src python -S -m lineage_agent.cl</text>
-<text x="50.6" y="540.68" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">i demo</text>
-<text x="42.6" y="576.78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#3f6f7a">Expect CAMPAIGN AUDIT: PASSED, 11 of 11 checks. The</text>
-<text x="42.6" y="597.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#3f6f7a">walkthrough keeps one run that fails its dbt build on</text>
-<text x="42.6" y="617.38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#3f6f7a">purpose rather than dropping it.</text>
+<text x="42.6" y="335.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#854300">Want to check whether</text>
+<text x="42.6" y="360.88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#854300">any of this is real?</text>
+<text x="42.6" y="383.36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">ripple-proof audits a full captured campaign offline in</text>
+<text x="42.6" y="403.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">about a minute, with Python 3.11 and nothing else. No</text>
+<text x="42.6" y="423.96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">install, no account, no credential, no network call. It prints</text>
+<text x="42.6" y="444.26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#04262e">every point where it refused to act.</text>
+<text x="50.6" y="478.96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">git clone https://github.com</text>
+<text x="68.467" y="500.66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">/itxcrusher/ripple-proof</text>
+<text x="50.6" y="522.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">cd ripple-proof</text>
+<text x="50.6" y="544.06" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">PYTHONPATH=src python -S -m</text>
+<text x="68.467" y="565.76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#04262e">lineage_agent.cli demo</text>
+<text x="42.6" y="601.86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#3f6f7a">Expect CAMPAIGN AUDIT: PASSED, 11 of 11 checks. The</text>
+<text x="42.6" y="622.16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#3f6f7a">walkthrough keeps one run that fails its dbt build on</text>
+<text x="42.6" y="642.46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#3f6f7a">purpose rather than dropping it.</text>
 </svg>

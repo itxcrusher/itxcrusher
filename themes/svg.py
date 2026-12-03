@@ -111,6 +111,27 @@ def width(text, kind="sans", weight=700, size=48, ls=0.0):
     return metrics.advance(text, kind, weight, size) * metrics.SAFETY         + max(0, len(text) - 1) * ls
 
 
+def end_of(text, kind="sans", weight=700, size=48, ls=0.0):
+    """How far text reaches, for placing a mark right after it (a blinking cursor).
+
+    width() is for fitting and carries SAFETY, so a mark placed at its end floats past
+    the text, by two characters at the end of a long mono line on a Mac. The mono row
+    of the metrics table is already the widest platform font's advance, so for mono the
+    plain advance is where the text ends on every reader's screen but Windows, where it
+    ends a little sooner, and a mark placed there never lands on the text. The other
+    stacks vary by platform, so they keep SAFETY: a mark after them errs toward a gap.
+
+    Bold mono keeps 0.02 em per character more. A mono font without a bold face (Android's
+    Droid Sans Mono is one) is bolded by the renderer, and some renderers widen every
+    character when they do: the review measured 0.016 em with Lucida Console in Chrome."""
+    if kind == "mono":
+        w = metrics.advance(text, kind, weight, size) + max(0, len(text) - 1) * ls
+        if weight >= 600:
+            w += 0.02 * size * len(text)
+        return w
+    return width(text, kind, weight, size, ls)
+
+
 def fit(text, kind, weight, max_w, max_size, min_size=MIN_FONT, ls=0.0):
     """Largest integer size in [min_size, max_size] whose measured width fits max_w.
     Returns (size, width, fits)."""
