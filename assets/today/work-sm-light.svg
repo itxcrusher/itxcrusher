@@ -1,7 +1,7 @@
 <svg width="460" height="1706" viewBox="0 0 460 1706" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
 <!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
 <title id="t">what is public and the stack</title>
-<desc>24 original public repositories. Most of the work is not here: over the last 12 months, 12,447 of 14,434 contributions were in private repositories (client delivery, product builds, and security research).</desc>
+<desc>24 original public repositories. Most of the work is not here: over the last 12 months, 12,566 of 14,554 contributions were in private repositories (client delivery, product builds, and security research).</desc>
 <style>@keyframes k1{from{transform:translate(0,0)}to{transform:translate(0px,-1706px)}}.a2{animation:k1 14s linear 0s infinite}</style>
 <defs><clipPath id="c3"><rect x="0" y="0" width="460" height="1706" rx="0"/></clipPath></defs>
 <rect x="0" y="0" width="460" height="1706" fill="#e7f4fb"/>
@@ -84,7 +84,7 @@
 <rect x="285.292" y="1559.35" width="53.349" height="26.5" rx="13.25" fill="none" stroke="#085681" stroke-opacity="0.5" stroke-width="1.2"/>
 <text x="26" y="58.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#085681">what is public</text>
 <text x="26" y="89.36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#386884">24 original public repositories. Most of the work is not here:</text>
-<text x="26" y="109.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#386884">over the last 12 months, 12,447 of 14,434 contributions were</text>
+<text x="26" y="109.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#386884">over the last 12 months, 12,566 of 14,554 contributions were</text>
 <text x="26" y="129.96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#386884">in private repositories (client delivery, product builds, and</text>
 <text x="26" y="150.26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#386884">security research).</text>
 <text x="42.6" y="196.36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#085681">ripple-proof</text>
