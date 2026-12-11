@@ -44,10 +44,11 @@ THEME_INDEX = "assets/index.json"
 
 ALLOWED_IMAGE_PREFIX = "https://raw.githubusercontent.com/itxcrusher/itxcrusher/output/"
 NAME = "Muhammad Hassaan Javed"
-# The GitHub display name is the codename, not the legal name. Both are valid
-# identities for this account; anything else means the field was changed by
-# accident or by someone else.
-ACCEPTED_ACCOUNT_NAMES = {"CRUSHER", "Muhammad Hassaan Javed"}
+# The GitHub display name is not the legal name. It was the codename until the owner
+# renamed the account "Hassaan" on 2026-12-08. Each of these is a known identity for
+# this account, and anything else means the field was changed by accident or by
+# someone else.
+ACCEPTED_ACCOUNT_NAMES = {"Hassaan", "CRUSHER", "Muhammad Hassaan Javed"}
 
 # R3: the page must still say who this is and what to do if every image dies.
 # Every string below lives in hand-authored prose (themes/page.py), never inside an
