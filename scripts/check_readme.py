@@ -20,7 +20,7 @@ because the theme engine could break it silently.
   R10  identity strings agree across README, the header art and the account
   R11  retired 2026-12-22: the page no longer has an API-generated block to date
   R12  the page wears exactly one theme, and it is a catalogued one, with its header,
-       tools band and sign-off all present
+       tools band and sign-off present and every card drawn for that theme
   R13  page weight: the images the README references stay under budget
   R14  light-variant accents carry weight, so the light page never reads as a
        washed-out copy of the dark one
@@ -57,15 +57,15 @@ REQUIRED_TEXT = [
     NAME,
     "@" + USER,
     "muhammadhassaanjaved99@gmail.com",
-    "infraforge.agency",
+    "InfraForge",
     "muhammadhassaanjaved.com",
-    "If infrastructure feels exciting",
-    "## What I work on",
-    "## Recognition",
-    "## Get in touch",
-    "ripple-proof",
-    "Honourable Mention",
+    "engineer and founder",
 ]
+# The cards are drawn by the daily run and published to the output branch, not
+# committed. Where that folder is present (the daily run, the push check), point
+# CHECK_CARDS_DIR at it and R5-R8, R12 and R13 cover the cards too.
+CARDS_DIR = os.environ.get("CHECK_CARDS_DIR", "")
+CARDS_URL = ALLOWED_IMAGE_PREFIX + "cards/"
 
 APPROVED_FONT_TOKENS = (
     "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Ubuntu", "Helvetica Neue",
@@ -93,8 +93,8 @@ MOTIF_MIN_FONT = 41
 def _authored_numbers():
     """Every number that appears in the hand-authored strings in themes/page.py."""
     from themes import page as P
-    blob = " ".join([P.NAME, P.HANDLE, P.EMAIL, P.CONTACT, P.TOOLS_ALT] + list(P.INTRO)
-                    + [body for _, body in P.AREAS] + list(P.RECOGNITION)
+    blob = " ".join([P.NAME, P.HANDLE, P.EMAIL, P.STATEMENT, P.FOOTER, P.TOOLS_ALT]
+                    + [x for item in P.LAYOUT for x in item[1:] if isinstance(x, str)]
                     + [k for k, _ in P.STACK] + [x for _, v in P.STACK for x in v]
                     + [t["signoff"] for t in __import__("themes.catalog", fromlist=["x"]).THEMES]
                     + [t["labels"][k] for t in __import__("themes.catalog", fromlist=["x"]).THEMES
@@ -160,10 +160,16 @@ def main():
     # for snake-dark.svg and snake-light.svg before the workflow had ever published them,
     # every rule passed while the live page showed a broken image. Verified over the
     # network: a 404 is a real failure, an unreachable network is not.
-    remote = sorted(set(u for u in all_srcs if u.startswith(ALLOWED_IMAGE_PREFIX)))
+    # The cards are not HEAD-checked one by one (that was over a hundred requests a run):
+    # the published cards/manifest.json says which looks exist, and the push check compares
+    # its fingerprint with the cards this commit draws. Only a 404 or 410 is a failure; a
+    # rate limit or a server error is the network being unavailable, not a dead image.
+    import urllib.error
+    import urllib.request
+    every = sorted(set(u for u in all_srcs if u.startswith(ALLOWED_IMAGE_PREFIX)))
+    cards = [u for u in every if u.startswith(CARDS_URL)]
+    remote = [u for u in every if not u.startswith(CARDS_URL)]
     if remote:
-        import urllib.error
-        import urllib.request
         dead, unreachable = [], False
         for u in remote:
             try:
@@ -171,7 +177,10 @@ def main():
                                              headers={"User-Agent": "itxcrusher-contract"})
                 urllib.request.urlopen(req, timeout=15)
             except urllib.error.HTTPError as e:
-                dead.append("%s (HTTP %s)" % (u.rsplit("/", 1)[-1], e.code))
+                if e.code in (404, 410):
+                    dead.append("%s (HTTP %s)" % (u.rsplit("/", 1)[-1], e.code))
+                else:
+                    unreachable = True
             except Exception:  # noqa: BLE001
                 unreachable = True
         if dead:
@@ -180,6 +189,32 @@ def main():
             ok("R1", "%d output-branch image(s) not verified (network unavailable)" % len(remote))
         else:
             ok("R1", "all %d output-branch image(s) resolve" % len(remote))
+    if cards:
+        import time
+        look = cards[0][len(CARDS_URL):].split("/", 1)[0]
+        try:
+            req = urllib.request.Request("%smanifest.json?t=%d" % (CARDS_URL, int(time.time())),
+                                         headers={"User-Agent": "itxcrusher-contract"})
+            published = json.load(urllib.request.urlopen(req, timeout=15)).get("looks", {})
+        except urllib.error.HTTPError as e:
+            published = None
+            if e.code in (404, 410):
+                fail("R1", "the page points at cards, but the output branch has no cards/manifest.json")
+        except Exception:  # noqa: BLE001
+            published = None
+        if published is None:
+            ok("R1", "published cards not verified (network unavailable or no manifest)")
+        elif look not in published:
+            fail("R1", "the output branch has no cards for %r" % look)
+        elif os.environ.get("CHECK_CARDS_COMPARE") and CARDS_DIR and os.path.isdir(os.path.join(CARDS_DIR, look)):
+            from themes.page_art import cards_digest
+            if cards_digest(os.path.join(CARDS_DIR, look)) != published[look]:
+                fail("R1", "the cards published for %r are not this commit's. Dispatch the profile "
+                     "workflow from this branch to publish them, then re-run this check" % look)
+            else:
+                ok("R1", "the published cards for %r match this commit's" % look)
+        else:
+            ok("R1", "the output branch has cards for %r" % look)
 
     # R2 third-party image budget is zero
     foreign = [u for u in all_srcs if u.startswith("http") and not u.startswith(ALLOWED_IMAGE_PREFIX)]
@@ -189,7 +224,12 @@ def main():
         ok("R2", "no third-party image hosts")
 
     # R3 text survives image death
+    # What a reader sees with images off: no images, no link targets, no tags. Checking the
+    # raw markdown would let a card's href satisfy a string no reader can see.
     stripped = IMG_RE.sub("", text)
+    stripped = re.sub(r"<!--.*?-->", "", stripped, flags=re.S)
+    stripped = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", stripped)
+    stripped = re.sub(r"<[^>]+>", "", stripped)
     gone = [s for s in REQUIRED_TEXT if s not in stripped]
     if gone:
         fail("R3", "required text missing with images off: " + "; ".join(gone))
@@ -227,8 +267,8 @@ def main():
         ok("R5", "README is plain ASCII")
 
     # R6 + R7 + R8 over every authored SVG (the whole theme library, not just today's)
-    svgs = sorted(os.path.join(dp, f) for dp, _, fs in os.walk("assets") for f in fs if f.endswith(".svg")) \
-        if os.path.isdir("assets") else []
+    svgs = sorted(os.path.join(dp, f) for root in ("assets", CARDS_DIR) if root and os.path.isdir(root)
+                  for dp, _, fs in os.walk(root) for f in fs if f.endswith(".svg"))
     svg_fail = 0
     smallest = 10 ** 6
     for svg_path in svgs:
@@ -392,6 +432,20 @@ def main():
                          "`python scripts/profile_theme.py build`): " + ", ".join(stale))
                 elif drawn:
                     ok("R12", "the %d tools band files match STACK" % len(drawn))
+                # Every card the page points at must be today's look's card, and, where
+                # the drawn folder is here, exist in it.
+                card_refs = sorted(set(u[len(CARDS_URL):] for u in all_srcs if u.startswith(CARDS_URL)))
+                wrong = [r for r in card_refs if not r.startswith(slug + "/")]
+                missing = [r for r in card_refs if CARDS_DIR and not os.path.isfile(os.path.join(CARDS_DIR, r))]
+                if not card_refs:
+                    fail("R12", "the page points at no cards")
+                elif wrong:
+                    fail("R12", "cards from another look: " + ", ".join(wrong[:4]))
+                elif missing:
+                    fail("R12", "cards the page points at were not drawn: " + ", ".join(missing[:4]))
+                else:
+                    ok("R12", "%d card files, all %r's%s" % (len(card_refs), slug,
+                       ", all drawn" if CARDS_DIR else " (drawn folder not present, existence left to R1)"))
         except (OSError, ValueError) as e:
             fail("R12", "cannot read %s: %s" % (THEME_INDEX, e))
 
@@ -404,7 +458,11 @@ def main():
     # and a reader's <picture> fetches one scheme of it, so it counts once, toward that
     # scheme's band total.
     per_band, per_scheme, fixed = {}, {}, 0
-    for p in local:
+    weighed = list(local)
+    if CARDS_DIR:
+        weighed += sorted(set(os.path.join(CARDS_DIR, u[len(CARDS_URL):])
+                              for u in all_srcs if u.startswith(CARDS_URL)))
+    for p in weighed:
         if not os.path.isfile(p):
             continue
         size = os.path.getsize(p)

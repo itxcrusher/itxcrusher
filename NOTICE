@@ -28,10 +28,10 @@ Everything that makes this a particular person's page:
 
   * the name "Muhammad Hassaan Javed", the handle "@itxcrusher", and the
     identity, contact details and professional history they refer to;
-  * the hand-authored prose in themes/page.py: the introduction, the areas of
-    work, the recognition, the tools list and the contact line;
-  * the artwork committed under assets/, which is that identity and that prose
-    drawn into SVG.
+  * the hand-authored words in themes/page.py: the statement line, the words on
+    every card, the tools list and the footer;
+  * the artwork committed under assets/ and the cards published to the output
+    branch, which are that identity and those words drawn into SVG.
 
 A fork replaces themes/page.py with its own words and keeps the engine. That is
 the intended way to use it. Shipping a page that presents this person's name or

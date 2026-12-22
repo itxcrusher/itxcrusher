@@ -5,8 +5,9 @@ name: profile
 # would have raced it, so the snake job moved in here behind one concurrency group.
 #
 # Every morning: pick today's theme (a deterministic draw, see themes/rotate.py),
-# regenerate the contribution snake in that theme's colours, lay the page out in the
-# theme, validate the rendering contract, commit.
+# regenerate the contribution snake in that theme's colours, draw every theme's cards,
+# publish both to the output branch, lay the page out in the theme, validate the
+# rendering contract, commit.
 #
 # The push:main trigger is deliberately absent: a README-writing workflow that also
 # runs on push to main would trigger itself.
@@ -98,7 +99,7 @@ jobs:
           name: snake
           path: dist
 
-      - name: push the snakes to the output branch
+      - name: push the snakes and the cards to the output branch
         run: |
           set -euo pipefail
           # Orphan force-push keeps the output branch at exactly one commit forever,
@@ -107,6 +108,9 @@ jobs:
           # snake.svg stays as a copy of the dark one so a README from before the theme
           # engine (or a branch that has not merged yet) never shows a dead image.
           cp dist/snake-dark.svg .snake/snake.svg
+          # Every look's cards, not only today's: a README that fails to publish keeps
+          # pointing at yesterday's look, and that look's cards must still be there.
+          python scripts/profile_theme.py cards --out .snake/cards
           cd .snake
           git init -q
           # Identity must be set INSIDE this fresh repo. Setting it in the checked-out
@@ -115,8 +119,8 @@ jobs:
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -q -b output
-          git add snake.svg snake-dark.svg snake-light.svg
-          git commit -q -m 'chore: regenerate contribution snake'
+          git add snake.svg snake-dark.svg snake-light.svg cards
+          git commit -q -m 'chore: regenerate contribution snake and cards'
           git push -q --force \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             output
@@ -124,8 +128,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: draw today's page
-        # Writes README.md only. Every drawn piece (header, tools band, sign-off) is built
-        # per theme and committed, and nothing on the page depends on live API data.
+        # Writes README.md only. The header, tools band and sign-off are built per theme
+        # and committed. The cards were drawn and published in the step above. Nothing on
+        # the page depends on live API data.
         run: |
           python scripts/profile_theme.py render \
             --theme "$THEME" --mode "$MODE" --out README.md
@@ -137,6 +142,7 @@ jobs:
         run: python scripts/check_readme.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECK_CARDS_DIR: .snake/cards
 
       - name: commit
         run: |

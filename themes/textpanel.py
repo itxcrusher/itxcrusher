@@ -13,9 +13,9 @@ band gets its own canvas width, its own type size, and its own line breaks, and 
 lands between roughly 13px and 32px everywhere instead of 10px on a phone or 60px on a
 monitor.
 
-The cost is real and is why this is used for statement prose, not for the whole page: text
-inside an image cannot be selected, copied, or searched. Every panel therefore ships with
-the same words as collapsed markdown underneath, and R3 proves that copy is there.
+The cost is real: text inside an image cannot be selected, copied, or searched. The page
+keeps one text line at its foot with the name, the handle and the ways to reach him, and
+R3 proves it is there.
 """
 from themes import motifs as M
 from themes.svg import Canvas, f, mix, width

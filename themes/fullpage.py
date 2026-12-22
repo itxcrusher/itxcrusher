@@ -1,4 +1,4 @@
-"""The whole page as themed artwork: a few long SVGs instead of a markdown document.
+"""The layout engine for the page's drawn pieces: bands, sections, cards, pills.
 
 Why this shape. GitHub's sanitizer strips `style` and `class`, so an SVG is the only
 surface on a README that can hold a colour. Probed against GitHub's own markdown
@@ -7,14 +7,9 @@ endpoint: inline `<svg>`, `<object>`, `<embed>`, `<td bgcolor>`, `<font color>` 
 clickable REGIONS inside one image are impossible. A whole image can be a link; a part
 of one cannot.
 
-That decides the architecture:
-
-  * the page body is drawn as long SVGs rather than assembled from many small pieces, so
-    the composition is continuous and the theme is unbroken;
-  * every destination is collected into a themed link strip underneath, because a link
-    cannot live inside the artwork;
-  * the same words follow as collapsed markdown, so nothing on the page exists only as
-    pixels. R3 enforces that.
+That decides the architecture: each thing on the page is its own drawn card, and the
+whole card is its link (themes/page_art.py). One text line at the foot of the page keeps
+the name, the handle and the ways to reach him readable when images fail. R3 checks it.
 
 Sizing follows what textpanel established: one image per viewport band. The README
 column was measured on the live profile from 846px down to 238px, a 3.5x range that no
@@ -333,7 +328,20 @@ class Flow:
                                         self.p["acc"], 0.8, max(2, self.base / 9.0)))
         self.space(self.base * 1.1)
 
-    def section(self, label):
+    def _section_label(self, label):
+        style = self.t["header"].get("style", "rule")
+        if self.t["header"].get("case") == "upper":
+            label = label.upper()
+        prefix = "> " if style == "prompt" else ("[ " if style == "bracket" else "")
+        suffix = " ]" if style == "bracket" else ""
+        return prefix + label + suffix
+
+    def section_size(self, label, frac=0.72):
+        """The rung a heading would take, so several headings can share the smallest."""
+        return self._fit(self._section_label(label), 700, self.s["head"], self.inner * frac,
+                         self.s["lead"])
+
+    def section(self, label, size=None, frac=0.72):
         """A section heading in the theme's own register.
 
         The catalog has always carried header.style and header.case; the retired heading
@@ -343,14 +351,10 @@ class Flow:
         themes get a striped rule, plate themes set the label on a filled block, glow
         themes glow (dark only; on light, density does the work, per R14's philosophy)."""
         style = self.t["header"].get("style", "rule")
-        if self.t["header"].get("case") == "upper":
-            label = label.upper()
-        prefix = "> " if style == "prompt" else ("[ " if style == "bracket" else "")
-        suffix = " ]" if style == "bracket" else ""
-        shown = prefix + label + suffix
+        shown = self._section_label(label)
         ls = self.base * 0.09 if self.t["header"].get("case") == "upper" else 0
         self.space(self.base * 1.6)
-        size = self._fit(shown, 700, self.s["head"], self.inner * 0.72, self.s["lead"])
+        size = size or self._fit(shown, 700, self.s["head"], self.inner * frac, self.s["lead"])
         base_y = self.y
         y = base_y + size
         tw = width(shown, self.font, 700, size) + ls * max(0, len(shown) - 1)
@@ -375,7 +379,11 @@ class Flow:
         orn = self.t["header"].get("ornament")
         gx = self.x + tw + self.base * 0.7
         end = self.x + self.inner - (self.base * 1.1 if orn else 0)
-        if style == "hazard":
+        if end - gx < self.base * 1.5:
+            # A heading that fills its line leaves no room for the rule after it, and a
+            # rule drawn from gx to an end left of it would run back over the label.
+            pass
+        elif style == "hazard":
             hb = max(4, self.base / 3.0)
             self.bg.append(lambda c: M.hazard(c, self.p, (gx, 0, end - gx, 0),
                                               ry - hb / 2, hb, stripe=self.base * 0.55))
@@ -672,10 +680,19 @@ class Flow:
         self.box(top, self.y, 0.42)
         self.space(self.base * 0.42)
 
-    def render(self, title, desc=None):
+    def render(self, title, desc=None, ambient=True):
+        """ambient=False leaves out the look's weather: a small card stays a few KB
+        instead of twenty, which is what lets a page of a dozen cards fit the budget."""
         h = int(round(self.y + self.pad))
         c = Canvas(h, title, seed="%s:%s:%s:page" % (self.t["slug"], self.variant, self.key),
                    w=self.w, min_font=min(self.s.values()), desc=desc)
+        if not ambient:
+            c.add('<rect x="0" y="0" width="%s" height="%s" fill="%s"/>' % (f(self.w), f(h), self.p["bg"]))
+            for op_ in self.bg:
+                op_(c)
+            for op_ in self.fg:
+                op_(c)
+            return c.render()
         # Flat, not a gradient. The page is three separate images stacked with no gap, and
         # a gradient restarts inside each one, so the joins showed as lighter horizontal
         # bands across the page. A single ground makes the seams disappear; the depth comes

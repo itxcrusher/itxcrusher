@@ -4,6 +4,7 @@
   build     draw each theme's art and tools band into assets/art/<slug>/ and assets/pages/<slug>/
   pick      decide today's theme (deterministic); writes GITHUB_OUTPUT when present
   render    write README.md for a theme
+  cards     draw every theme's statement strip, section headings and cards into a folder
   preview   write the self-contained gallery page (every theme, both colour modes)
   schedule  print the next N picks
   report    per-theme contrast numbers for both variants
@@ -102,6 +103,25 @@ def cmd_render(args):
     print("wrote %s for theme %s (%s)" % (args.out, slug, today))
 
 
+def cmd_cards(args):
+    """Every look's cards, into <out>/<slug>/. The daily run publishes this folder to the
+    output branch with the snake; the push check draws it to check every look."""
+    only = set(args.only.split(",")) if args.only else None
+    n = size = 0
+    for t in catalog.THEMES:
+        if only and t["slug"] not in only:
+            continue
+        for fn, svg in page_art.build_cards(t, page.STATEMENT, page.LAYOUT).items():
+            write(os.path.join(args.out, t["slug"], fn), svg)
+            n += 1
+            size += len(svg)
+    looks = sorted(d for d in os.listdir(args.out) if os.path.isdir(os.path.join(args.out, d)))
+    write(os.path.join(args.out, "manifest.json"), json.dumps(
+        {"looks": {d: page_art.cards_digest(os.path.join(args.out, d)) for d in looks}},
+        indent=1, sort_keys=True) + "\n")
+    print("drew %d card files into %s, %.1f KB" % (n, args.out, size / 1024))
+
+
 def cmd_preview(args):
     """Every theme's drawn pieces, both schemes, one local HTML file. Never commit the
     output; it is for looking at a change before it ships."""
@@ -146,6 +166,10 @@ def main():
     r.add_argument("--date", default=None)
     r.add_argument("--mode", default="daily")
     r.set_defaults(fn=cmd_render)
+    cd = sub.add_parser("cards")
+    cd.add_argument("--out", required=True)
+    cd.add_argument("--only", default="", help="comma-separated slugs")
+    cd.set_defaults(fn=cmd_cards)
     v = sub.add_parser("preview")
     v.add_argument("--out", default="preview.html")
     v.add_argument("--band", default="lg", choices=[k for k, _m, _w, _s in textpanel.BANDS])
