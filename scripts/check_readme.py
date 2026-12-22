@@ -189,19 +189,28 @@ def main():
             ok("R1", "%d output-branch image(s) not verified (network unavailable)" % len(remote))
         else:
             ok("R1", "all %d output-branch image(s) resolve" % len(remote))
-    if cards:
+    # The daily run publishes the cards seconds before it checks, and raw.githubusercontent
+    # can still answer 404 for a new file then, so only the push check asks the network.
+    if cards and not os.environ.get("CHECK_CARDS_COMPARE"):
+        ok("R1", "the page's cards were drawn and published by this run (R12 checks them)")
+    elif cards:
         import time
         look = cards[0][len(CARDS_URL):].split("/", 1)[0]
-        try:
-            req = urllib.request.Request("%smanifest.json?t=%d" % (CARDS_URL, int(time.time())),
-                                         headers={"User-Agent": "itxcrusher-contract"})
-            published = json.load(urllib.request.urlopen(req, timeout=15)).get("looks", {})
-        except urllib.error.HTTPError as e:
-            published = None
-            if e.code in (404, 410):
-                fail("R1", "the page points at cards, but the output branch has no cards/manifest.json")
-        except Exception:  # noqa: BLE001
-            published = None
+        published, missing_manifest = None, False
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request("%smanifest.json?t=%d" % (CARDS_URL, int(time.time())),
+                                             headers={"User-Agent": "itxcrusher-contract"})
+                published = json.load(urllib.request.urlopen(req, timeout=15)).get("looks", {})
+                missing_manifest = False
+                break
+            except urllib.error.HTTPError as e:
+                missing_manifest = e.code in (404, 410)
+            except Exception:  # noqa: BLE001
+                missing_manifest = False
+            time.sleep(20)
+        if missing_manifest:
+            fail("R1", "the page points at cards, but the output branch has no cards/manifest.json")
         if published is None:
             ok("R1", "published cards not verified (network unavailable or no manifest)")
         elif look not in published:
