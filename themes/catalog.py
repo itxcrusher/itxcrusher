@@ -126,7 +126,7 @@ THEMES = [
       signoff="NO SIGNAL",
       text=dict(rows="ls", chip="code", fence="bash", alert="TIP", sep=">")),
 
-    T("matrix", "Matrix", "tech", "Data rain. The name sits on a dark plate so it stays readable.",
+    T("matrix", "Matrix", "tech", "Data rain behind a dark name plate.",
       dark=dict(bg="#000000", bg2="#02130a", ink="#d8ffe0", muted="#3f8f5c", acc="#00ff66", acc2="#b6ffcf"),
       light=dict(bg="#f1f7f2", bg2="#d9e9dc", ink="#062814", muted="#3e6a4e", acc="#0a7a3e", acc2="#59b37f"),
       hero=dict(type="glow", font="mono", name_size=50, shade=False,
@@ -240,7 +240,7 @@ THEMES = [
       text=dict(rows="tasks", chip="kbd", fence="json", alert="TIP", sep="+")),
 
     # ---------------------------------------------------------------- NATURE
-    T("monsoon", "Monsoon", "nature", "Rain in three depths under a streetlamp. At noon, an overcast sky.",
+    T("monsoon", "Monsoon", "nature", "Rain in three depths under a streetlamp, an overcast sky in light mode.",
       dark=dict(bg="#05080f", bg2="#0c1424", ink="#e8eefc", muted="#7d8cb0", acc="#ffb347", acc2="#8ab4ff"),
       light=dict(bg="#dfe6ee", bg2="#c3cfdc", ink="#10203a", muted="#48587a", acc="#1f5fbf", acc2="#41628f"),
       hero=dict(type="plain", font="sans", reserve=120,
@@ -280,7 +280,7 @@ THEMES = [
       signoff="keep growing",
       text=dict(rows="quotes", chip="plain", fence="yaml", alert="TIP", sep="~")),
 
-    T("desert", "Desert", "nature", "Dunes at night under a crescent; midday glare in light mode.",
+    T("desert", "Desert", "nature", "Dunes at night under a crescent, midday glare in light mode.",
       dark=dict(bg="#0f0a1a", bg2="#2c1224", ink="#ffe9d6", muted="#a88a82", acc="#ff9a3c", acc2="#ffd9a0"),
       light=dict(bg="#fff3dc", bg2="#f6d59f", ink="#3a2208", muted="#8a6a3a", acc="#c96a12", acc2="#e8a63d"),
       hero=dict(type="plain", font="sans", reserve=120,
@@ -318,7 +318,7 @@ THEMES = [
       signoff="surface when ready",
       text=dict(rows="quotes", chip="plain", fence="json", alert="NOTE", sep="~")),
 
-    T("sunny", "Sunny", "nature", "Golden hour after dark; full noon in light mode with rays turning.",
+    T("sunny", "Sunny", "nature", "Golden hour in dark mode, full noon with turning rays in light mode.",
       dark=dict(bg="#1f0f05", bg2="#5a2c08", ink="#fff1dc", muted="#c9a070", acc="#ffb020", acc2="#ff6a2a"),
       light=dict(bg="#fff9e6", bg2="#ffe08a", ink="#3d2200", muted="#7a5a1a", acc="#c25a00", acc2="#f5b400"),
       hero=dict(type=dict(dark="plain", light="plate"), font="sans", reserve=200,
@@ -388,7 +388,7 @@ THEMES = [
       signoff="season's turning",
       text=dict(rows="quotes", chip="plain", fence="toml", alert="TIP", sep="~")),
 
-    T("ocean", "Ocean", "nature", "Three swells rolling under a moon; bright water by day.",
+    T("ocean", "Ocean", "nature", "Three swells rolling under a moon, bright water in light mode.",
       dark=dict(bg="#031424", bg2="#053250", ink="#e5f6ff", muted="#6fa3bd", acc="#2fb8ff", acc2="#9ff0ff"),
       light=dict(bg="#e8f6fb", bg2="#b6dbec", ink="#05304a", muted="#3d7590", acc="#0a78b8", acc2="#22b4c8"),
       hero=dict(type="plain", font="sans", reserve=120,

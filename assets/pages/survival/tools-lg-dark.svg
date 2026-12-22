@@ -1,0 +1,96 @@
+<svg width="900" height="320" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Tools</title>
+<desc>Tools. Cloud: AWS, Google Cloud, Azure, DigitalOcean. Infrastructure: Terraform, CloudFormation, Docker, Kubernetes, Helm, ArgoCD. CI/CD: GitHub Actions, GitLab CI, Jenkins. Observability: Prometheus, Grafana, ELK. AI: agents, MCP, LLM workflows, computer vision. Languages: Python, Go, TypeScript, Bash, HCL.</desc>
+<rect x="0" y="0" width="900" height="320" fill="#141210"/>
+<g opacity="0.14">
+<g><circle cx="362.176" cy="86.412" r="0.823" fill="#efe6d8" fill-opacity="0.095"/><circle cx="827.935" cy="158.338" r="0.979" fill="#efe6d8" fill-opacity="0.14"/><circle cx="244.756" cy="239.035" r="1.124" fill="#efe6d8" fill-opacity="0.138"/><circle cx="385.597" cy="254.522" r="0.519" fill="#efe6d8" fill-opacity="0.161"/><circle cx="671.787" cy="169.37" r="0.537" fill="#efe6d8" fill-opacity="0.128"/><circle cx="601.988" cy="79.632" r="1.12" fill="#efe6d8" fill-opacity="0.095"/><circle cx="828.456" cy="146.302" r="0.87" fill="#efe6d8" fill-opacity="0.155"/><circle cx="307.932" cy="54.51" r="1.039" fill="#efe6d8" fill-opacity="0.084"/><circle cx="590.644" cy="251.665" r="0.749" fill="#efe6d8" fill-opacity="0.132"/><circle cx="338.146" cy="117.082" r="1.047" fill="#efe6d8" fill-opacity="0.134"/><circle cx="378.723" cy="73.36" r="1.057" fill="#efe6d8" fill-opacity="0.138"/><circle cx="340.869" cy="239.564" r="0.924" fill="#efe6d8" fill-opacity="0.146"/><circle cx="90.028" cy="167.742" r="1.024" fill="#efe6d8" fill-opacity="0.136"/><circle cx="294.459" cy="142.42" r="1.033" fill="#efe6d8" fill-opacity="0.133"/><circle cx="25.915" cy="125.066" r="0.947" fill="#efe6d8" fill-opacity="0.095"/><circle cx="752.285" cy="236.109" r="0.852" fill="#efe6d8" fill-opacity="0.132"/><circle cx="359.055" cy="87.761" r="0.629" fill="#efe6d8" fill-opacity="0.153"/><circle cx="726.46" cy="256.937" r="0.951" fill="#efe6d8" fill-opacity="0.112"/><circle cx="443.655" cy="254.194" r="0.675" fill="#efe6d8" fill-opacity="0.098"/><circle cx="620.886" cy="152.249" r="0.607" fill="#efe6d8" fill-opacity="0.11"/><circle cx="551.679" cy="262.338" r="0.748" fill="#efe6d8" fill-opacity="0.074"/><circle cx="733.782" cy="171.815" r="0.918" fill="#efe6d8" fill-opacity="0.108"/><circle cx="386.544" cy="75.767" r="1.177" fill="#efe6d8" fill-opacity="0.096"/><circle cx="445.943" cy="114.803" r="1.363" fill="#efe6d8" fill-opacity="0.16"/><circle cx="677.92" cy="123.791" r="1.278" fill="#efe6d8" fill-opacity="0.105"/><circle cx="1.403" cy="206.093" r="1.122" fill="#efe6d8" fill-opacity="0.087"/><circle cx="592.783" cy="104.366" r="1.312" fill="#efe6d8" fill-opacity="0.119"/><circle cx="269.365" cy="191.982" r="0.832" fill="#efe6d8" fill-opacity="0.128"/><circle cx="144.825" cy="200.035" r="1.375" fill="#efe6d8" fill-opacity="0.089"/><circle cx="589.946" cy="272.985" r="1.274" fill="#efe6d8" fill-opacity="0.155"/><circle cx="728.744" cy="245.407" r="1.345" fill="#efe6d8" fill-opacity="0.134"/><circle cx="549.061" cy="154.945" r="0.948" fill="#efe6d8" fill-opacity="0.124"/><circle cx="560.876" cy="179.657" r="1.33" fill="#efe6d8" fill-opacity="0.174"/><circle cx="391.45" cy="90.478" r="1.26" fill="#efe6d8" fill-opacity="0.078"/><circle cx="754.86" cy="96.593" r="0.696" fill="#efe6d8" fill-opacity="0.139"/><circle cx="347.269" cy="164.024" r="0.511" fill="#efe6d8" fill-opacity="0.147"/><circle cx="215.54" cy="294.863" r="0.939" fill="#efe6d8" fill-opacity="0.114"/><circle cx="7.237" cy="131.979" r="0.609" fill="#efe6d8" fill-opacity="0.149"/><circle cx="474.876" cy="170.19" r="1.006" fill="#efe6d8" fill-opacity="0.155"/><circle cx="716.608" cy="186.084" r="0.922" fill="#efe6d8" fill-opacity="0.099"/><circle cx="54.717" cy="0.179" r="0.875" fill="#efe6d8" fill-opacity="0.133"/><circle cx="19.086" cy="229.2" r="1.251" fill="#efe6d8" fill-opacity="0.16"/><circle cx="752.679" cy="27.859" r="1.369" fill="#efe6d8" fill-opacity="0.117"/><circle cx="811.997" cy="175.955" r="0.767" fill="#efe6d8" fill-opacity="0.116"/><circle cx="531.12" cy="287.75" r="0.463" fill="#efe6d8" fill-opacity="0.157"/><circle cx="81.788" cy="20.745" r="0.77" fill="#efe6d8" fill-opacity="0.118"/><circle cx="33.369" cy="124.466" r="0.427" fill="#efe6d8" fill-opacity="0.135"/><circle cx="160.938" cy="154.328" r="1.195" fill="#efe6d8" fill-opacity="0.122"/><circle cx="324.689" cy="165.269" r="0.791" fill="#efe6d8" fill-opacity="0.154"/><circle cx="646.369" cy="240.203" r="0.525" fill="#efe6d8" fill-opacity="0.174"/><circle cx="761.616" cy="138.433" r="0.987" fill="#efe6d8" fill-opacity="0.108"/><circle cx="738.008" cy="71.712" r="1.141" fill="#efe6d8" fill-opacity="0.091"/><circle cx="523.987" cy="240.855" r="0.898" fill="#efe6d8" fill-opacity="0.074"/><circle cx="812.793" cy="233.867" r="0.81" fill="#efe6d8" fill-opacity="0.083"/><circle cx="587.882" cy="296.383" r="0.716" fill="#efe6d8" fill-opacity="0.163"/><circle cx="800.331" cy="8.753" r="1.047" fill="#efe6d8" fill-opacity="0.088"/><circle cx="758.071" cy="235.186" r="0.998" fill="#efe6d8" fill-opacity="0.083"/><circle cx="507.055" cy="65.088" r="0.67" fill="#efe6d8" fill-opacity="0.093"/><circle cx="75.126" cy="138.786" r="0.761" fill="#efe6d8" fill-opacity="0.107"/><circle cx="713.316" cy="243.978" r="1.14" fill="#efe6d8" fill-opacity="0.158"/></g>
+</g>
+<rect x="44" y="44" width="64.761" height="32" rx="0" fill="#d9772a" fill-opacity="1"/>
+<rect x="114.461" y="44" width="55.23" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="115.211" y="44.75" width="53.73" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="175.391" y="44" width="123.833" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="176.141" y="44.75" width="122.333" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="304.924" y="44" width="62.658" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="305.674" y="44.75" width="61.158" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="373.282" y="44" width="117.422" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="374.032" y="44.75" width="115.922" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="83.98" width="128.243" height="32" rx="0" fill="#d9772a" fill-opacity="1"/>
+<rect x="177.943" y="83.98" width="95.289" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="178.693" y="84.73" width="93.789" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="278.932" y="83.98" width="142.794" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="279.682" y="84.73" width="141.294" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="427.426" y="83.98" width="72.682" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="428.176" y="84.73" width="71.182" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="505.808" y="83.98" width="105.33" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="506.558" y="84.73" width="103.83" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="616.837" y="83.98" width="59.164" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="617.587" y="84.73" width="57.664" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="681.702" y="83.98" width="78.94" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="682.452" y="84.73" width="77.44" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="123.96" width="64.795" height="32" rx="0" fill="#d9772a" fill-opacity="1"/>
+<rect x="114.495" y="123.96" width="135.077" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="115.245" y="124.71" width="133.577" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="255.273" y="123.96" width="88.132" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="256.023" y="124.71" width="86.632" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="349.105" y="123.96" width="74.378" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="349.855" y="124.71" width="72.878" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="163.94" width="124.003" height="32" rx="0" fill="#d9772a" fill-opacity="1"/>
+<rect x="173.703" y="163.94" width="110.774" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="174.453" y="164.69" width="109.274" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="290.176" y="163.94" width="78.635" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="290.926" y="164.69" width="77.135" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="374.511" y="163.94" width="45.681" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="375.261" y="164.69" width="44.181" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="203.92" width="35.539" height="32" rx="0" fill="#d9772a" fill-opacity="1"/>
+<rect x="85.239" y="203.92" width="69.646" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="85.989" y="204.67" width="68.146" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="160.585" y="203.92" width="54.348" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="161.335" y="204.67" width="52.848" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="220.633" y="203.92" width="133.822" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="221.383" y="204.67" width="132.322" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="360.155" y="203.92" width="142.319" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="360.905" y="204.67" width="140.819" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="243.9" width="103.311" height="32" rx="0" fill="#d9772a" fill-opacity="1"/>
+<rect x="153.011" y="243.9" width="72.766" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="153.761" y="244.65" width="71.266" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="231.478" y="243.9" width="40.186" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="232.228" y="244.65" width="38.686" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="277.364" y="243.9" width="99.699" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="278.114" y="244.65" width="98.199" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="382.763" y="243.9" width="54.517" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="383.513" y="244.65" width="53.017" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="442.98" y="243.9" width="49.531" height="32" rx="0" fill="#241e18" fill-opacity="1"/>
+<rect x="443.73" y="244.65" width="48.031" height="30.5" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="53.12" y="65.76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#141210">Cloud</text>
+<text x="123.581" y="65.76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">AWS</text>
+<text x="184.511" y="65.76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Google Cloud</text>
+<text x="314.044" y="65.76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Azure</text>
+<text x="382.402" y="65.76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">DigitalOcean</text>
+<text x="53.12" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#141210">Infrastructure</text>
+<text x="187.063" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Terraform</text>
+<text x="288.052" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">CloudFormation</text>
+<text x="436.546" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Docker</text>
+<text x="514.928" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Kubernetes</text>
+<text x="625.957" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Helm</text>
+<text x="690.822" y="105.74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">ArgoCD</text>
+<text x="53.12" y="145.72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#141210">CI/CD</text>
+<text x="123.615" y="145.72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">GitHub Actions</text>
+<text x="264.393" y="145.72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">GitLab CI</text>
+<text x="358.225" y="145.72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Jenkins</text>
+<text x="53.12" y="185.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#141210">Observability</text>
+<text x="182.823" y="185.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Prometheus</text>
+<text x="299.296" y="185.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Grafana</text>
+<text x="383.631" y="185.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">ELK</text>
+<text x="53.12" y="225.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#141210">AI</text>
+<text x="94.359" y="225.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">agents</text>
+<text x="169.705" y="225.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">MCP</text>
+<text x="229.753" y="225.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">LLM workflows</text>
+<text x="369.275" y="225.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">computer vision</text>
+<text x="53.12" y="265.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#141210">Languages</text>
+<text x="162.131" y="265.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Python</text>
+<text x="240.598" y="265.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Go</text>
+<text x="286.484" y="265.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">TypeScript</text>
+<text x="391.883" y="265.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">Bash</text>
+<text x="452.1" y="265.66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#efe6d8">HCL</text>
+</svg>

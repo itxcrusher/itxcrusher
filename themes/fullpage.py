@@ -600,8 +600,10 @@ class Flow:
             for v in values:
                 vw = width(v, self.font, 500, s) + self.base * 0.48 * 2
                 if x + vw > self.x + self.inner:
+                    # A wrapped line is indented, so it reads as the same group and not
+                    # as a new one starting at the margin where the labels sit.
                     self.y += h + gap
-                    x = self.x
+                    x = self.x + self.base * 1.2
                 w2, _ = self.pill(v, x, self.y, False)
                 x += w2 + gap
             self.y += h + gap * 1.4

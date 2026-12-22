@@ -5,8 +5,8 @@ name: profile
 # would have raced it, so the snake job moved in here behind one concurrency group.
 #
 # Every morning: pick today's theme (a deterministic draw, see themes/rotate.py),
-# regenerate the contribution snake in that theme's colours, read the facts from the
-# GitHub API, lay the page out in the theme, validate the rendering contract, commit.
+# regenerate the contribution snake in that theme's colours, lay the page out in the
+# theme, validate the rendering contract, commit.
 #
 # The push:main trigger is deliberately absent: a README-writing workflow that also
 # runs on push to main would trigger itself.
@@ -123,19 +123,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: read the facts from the GitHub API
-        run: python scripts/profile_surface.py data --user itxcrusher --out data.json
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: draw today's page
-        # This writes README.md AND the eight data-dependent slices under assets/today/.
-        # Those carry live counts and dates, which is why they are redrawn on every run
-        # instead of committed per theme: a per-theme copy would be 46 pages of stale
-        # numbers the moment the rotation moved on.
+        # Writes README.md only. Every drawn piece (header, tools band, sign-off) is built
+        # per theme and committed, and nothing on the page depends on live API data.
         run: |
           python scripts/profile_theme.py render \
-            --theme "$THEME" --mode "$MODE" --data data.json --out README.md
+            --theme "$THEME" --mode "$MODE" --out README.md
         env:
           THEME: ${{ needs.pick.outputs.theme }}
           MODE: ${{ needs.pick.outputs.mode }}
@@ -148,9 +141,8 @@ jobs:
       - name: commit
         run: |
           set -euo pipefail
-          if git diff --quiet -- README.md assets/today \
-             && [ -z "$(git status --porcelain -- assets/today)" ]; then
-            echo "README.md and today's slices are unchanged; nothing to commit"
+          if git diff --quiet -- README.md; then
+            echo "README.md is unchanged; nothing to commit"
             exit 0
           fi
           # Author as the bot on purpose. A scheduled run reports actor=itxcrusher, and
@@ -158,7 +150,7 @@ jobs:
           # contribution graph this profile uses as evidence.
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md assets/today
+          git add README.md
           git commit -m "chore(profile): today's look is ${NAME} (${MODE})"
           git push
         env:

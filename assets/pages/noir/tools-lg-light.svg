@@ -1,0 +1,98 @@
+<svg width="900" height="320" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Tools</title>
+<desc>Tools. Cloud: AWS, Google Cloud, Azure, DigitalOcean. Infrastructure: Terraform, CloudFormation, Docker, Kubernetes, Helm, ArgoCD. CI/CD: GitHub Actions, GitLab CI, Jenkins. Observability: Prometheus, Grafana, ELK. AI: agents, MCP, LLM workflows, computer vision. Languages: Python, Go, TypeScript, Bash, HCL.</desc>
+<style>@keyframes k1{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}.a2{animation:k1 12s ease-in-out infinite}</style>
+<defs><clipPath id="c3"><rect x="0" y="0" width="900" height="320" rx="0"/></clipPath></defs>
+<rect x="0" y="0" width="900" height="320" fill="#f4f4f4"/>
+<g opacity="0.06">
+<g clip-path="url(#c3)" ><g class="a2"><g transform="rotate(-10 450 160)"><rect x="-100" y="-53.333" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="0" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="53.333" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="106.667" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="160" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="213.333" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="266.667" width="1100" height="24" fill="#101012" fill-opacity="0.08"/><rect x="-100" y="320" width="1100" height="24" fill="#101012" fill-opacity="0.08"/></g></g></g>
+</g>
+<rect x="44" y="44" width="69.849" height="32" rx="0" fill="#202024" fill-opacity="1"/>
+<rect x="119.549" y="44" width="57.791" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="120.299" y="44.75" width="56.291" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="183.04" y="44" width="126.665" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="183.79" y="44.75" width="125.165" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="315.405" y="44" width="67.56" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="316.155" y="44.75" width="66.06" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="388.665" y="44" width="124.036" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="389.415" y="44.75" width="122.536" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="83.98" width="145.304" height="32" rx="0" fill="#202024" fill-opacity="1"/>
+<rect x="195.004" y="83.98" width="105.075" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="195.754" y="84.73" width="103.575" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="305.78" y="83.98" width="153.123" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="306.53" y="84.73" width="151.623" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="464.602" y="83.98" width="77.04" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="465.352" y="84.73" width="75.54" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="547.343" y="83.98" width="112.775" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="548.093" y="84.73" width="111.275" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="665.818" y="83.98" width="62.98" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="666.568" y="84.73" width="61.48" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="734.498" y="83.98" width="81.416" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="735.248" y="84.73" width="79.916" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="123.96" width="72.207" height="32" rx="0" fill="#202024" fill-opacity="1"/>
+<rect x="121.907" y="123.96" width="143.422" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="122.657" y="124.71" width="141.922" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="271.028" y="123.96" width="95.34" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="271.778" y="124.71" width="93.84" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="372.069" y="123.96" width="81.874" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="372.819" y="124.71" width="80.374" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="163.94" width="136.553" height="32" rx="0" fill="#202024" fill-opacity="1"/>
+<rect x="186.253" y="163.94" width="117.371" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="187.003" y="164.69" width="115.871" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="309.324" y="163.94" width="85.469" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="310.074" y="164.69" width="83.969" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="400.494" y="163.94" width="52.058" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="401.244" y="164.69" width="50.558" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="203.92" width="38.66" height="32" rx="0" fill="#202024" fill-opacity="1"/>
+<rect x="88.36" y="203.92" width="71.477" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="89.11" y="204.67" width="69.977" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="165.537" y="203.92" width="55.501" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="166.287" y="204.67" width="54.001" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="226.738" y="203.92" width="147.221" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="227.488" y="204.67" width="145.721" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="379.659" y="203.92" width="152.411" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="380.409" y="204.67" width="150.911" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="44" y="243.9" width="111.384" height="32" rx="0" fill="#202024" fill-opacity="1"/>
+<rect x="161.084" y="243.9" width="76.43" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="161.834" y="244.65" width="74.93" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="243.214" y="243.9" width="40.559" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="243.964" y="244.65" width="39.059" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="289.473" y="243.9" width="106.907" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="290.223" y="244.65" width="105.407" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="402.08" y="243.9" width="57.842" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="402.83" y="244.65" width="56.342" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="465.622" y="243.9" width="53.669" height="32" rx="0" fill="#dcdcdc" fill-opacity="1"/>
+<rect x="466.372" y="244.65" width="52.169" height="30.5" rx="0" fill="none" stroke="#202024" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="53.12" y="65.76" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f4f4f4">Cloud</text>
+<text x="128.669" y="65.76" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">AWS</text>
+<text x="192.16" y="65.76" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Google Cloud</text>
+<text x="324.525" y="65.76" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Azure</text>
+<text x="397.785" y="65.76" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">DigitalOcean</text>
+<text x="53.12" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f4f4f4">Infrastructure</text>
+<text x="204.124" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Terraform</text>
+<text x="314.9" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">CloudFormation</text>
+<text x="473.722" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Docker</text>
+<text x="556.463" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Kubernetes</text>
+<text x="674.938" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Helm</text>
+<text x="743.618" y="105.74" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">ArgoCD</text>
+<text x="53.12" y="145.72" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f4f4f4">CI/CD</text>
+<text x="131.027" y="145.72" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">GitHub Actions</text>
+<text x="280.148" y="145.72" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">GitLab CI</text>
+<text x="381.189" y="145.72" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Jenkins</text>
+<text x="53.12" y="185.7" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f4f4f4">Observability</text>
+<text x="195.373" y="185.7" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Prometheus</text>
+<text x="318.444" y="185.7" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Grafana</text>
+<text x="409.614" y="185.7" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">ELK</text>
+<text x="53.12" y="225.68" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f4f4f4">AI</text>
+<text x="97.48" y="225.68" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">agents</text>
+<text x="174.657" y="225.68" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">MCP</text>
+<text x="235.858" y="225.68" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">LLM workflows</text>
+<text x="388.779" y="225.68" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">computer vision</text>
+<text x="53.12" y="265.66" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f4f4f4">Languages</text>
+<text x="170.204" y="265.66" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Python</text>
+<text x="252.334" y="265.66" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Go</text>
+<text x="298.593" y="265.66" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">TypeScript</text>
+<text x="411.2" y="265.66" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">Bash</text>
+<text x="474.742" y="265.66" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#101012">HCL</text>
+</svg>

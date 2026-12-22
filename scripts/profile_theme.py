@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The theme engine's command line. Python 3.11+ stdlib only at runtime.
 
-  build     draw the two static page slices for every theme into assets/pages/<slug>/
+  build     draw each theme's art and tools band into assets/art/<slug>/ and assets/pages/<slug>/
   pick      decide today's theme (deterministic); writes GITHUB_OUTPUT when present
-  render    write README.md for a theme from the data file profile_surface.py produced
+  render    write README.md for a theme
   preview   write the self-contained gallery page (every theme, both colour modes)
   schedule  print the next N picks
   report    per-theme contrast numbers for both variants
@@ -35,18 +35,15 @@ def write(path, text):
 
 
 def cmd_build(args):
-    """The two slices that do not depend on the API, for every theme.
+    """Every theme's drawn pieces: the hero and sign-off art, and the tools band.
 
-    The data-dependent slice is NOT built here. It carries live counts and dates, and a
-    committed copy per theme would be 46 pages of stale numbers the moment the rotation
-    moved on. It is written by `render` into assets/today/ instead, which is the only
-    directory the contract lets a number appear in.
+    None of them carries live data, so each is built once per theme and committed.
     """
     if args.clean:
         for d in (ART, PAGES, TODAY):
             if os.path.isdir(d):
                 shutil.rmtree(d)
-    content = page.art_content(page.fixture_data(), datetime.date.today().isoformat())
+    content = page.art_content()
     total = n = 0
     for t in catalog.THEMES:
         # The two motif pieces first. They are not part of the drawn flow: redrawing them
@@ -99,34 +96,20 @@ def cmd_render(args):
     if slug not in catalog.BY_SLUG:
         raise SystemExit("unknown theme %r" % slug)
     t = catalog.BY_SLUG[slug]
-    if args.data == "fixture":
-        data = page.fixture_data(args.date)
-    else:
-        data = json.load(open(args.data, encoding="utf-8"))
-    today = args.date or data.get("today") or datetime.date.today().isoformat()
-    # The data-dependent slice is drawn here, not at build time, because it carries live
-    # counts and dates. assets/today/ is rewritten on every run, which is precisely why
-    # it is the one place the contract allows a number inside an image: it cannot go
-    # stale between runs the way a committed per-theme copy would.
-    content = page.art_content(data, today)
-    if os.path.isdir(TODAY):
-        shutil.rmtree(TODAY)
-    for fn, svg in page_art.build_work(t, content, data, today).items():
-        write(os.path.join(TODAY, fn), svg)
-    md = page.render_readme(t, data, today, args.mode, len(catalog.ACTIVE))
+    today = args.date or datetime.date.today().isoformat()
+    md = page.render_readme(t, today, args.mode, len(catalog.ACTIVE))
     write(args.out, md)
-    print("wrote %s and %d slices for theme %s (%s)"
-          % (args.out, len(page_art.build_work(t, content, data, today)), slug, today))
+    print("wrote %s for theme %s (%s)" % (args.out, slug, today))
 
 
 def cmd_preview(args):
-    """Every theme's complete page, both schemes, one local HTML file. Fixture data, so
-    never commit the output; it is for looking at a change before it ships."""
+    """Every theme's drawn pieces, both schemes, one local HTML file. Never commit the
+    output; it is for looking at a change before it ships."""
     only = set(args.only.split(",")) if args.only else None
     html = preview.preview_html(catalog.THEMES, args.band, only)
     write(args.out, html)
     n = len(only) if only else len(catalog.THEMES)
-    print("wrote %s: %d theme(s), %s band, full page, both schemes" % (args.out, n, args.band))
+    print("wrote %s: %d theme(s), %s band, both schemes" % (args.out, n, args.band))
 
 
 def cmd_schedule(args):
@@ -159,7 +142,6 @@ def main():
     k.set_defaults(fn=cmd_pick)
     r = sub.add_parser("render")
     r.add_argument("--theme", required=True)
-    r.add_argument("--data", default="fixture", help="path to data.json from profile_surface.py, or 'fixture'")
     r.add_argument("--out", default="README.md")
     r.add_argument("--date", default=None)
     r.add_argument("--mode", default="daily")

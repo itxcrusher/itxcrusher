@@ -26,10 +26,10 @@ jobs:
           gh issue create --repo "$GITHUB_REPOSITORY" \
             --title "Quarterly profile review: $(date -u '+%Y-%m')" \
             --body "- [ ] Open the profile logged out, in light mode, on a phone. Look at it.
-          - [ ] Does the snake render? Is the Generated stamp under two weeks old?
+          - [ ] Does the snake render? Is the theme stamp at the top of README.md under two days old?
           - [ ] Click every link in the README.
-          - [ ] Run the demo from a fresh clone; it must still print CAMPAIGN AUDIT: PASSED.
-          - [ ] Does the Upstream line in themes/page.py still match each upstream PR's state? Does every stack line still have a public artifact?
-          - [ ] Do the showcased repo descriptions still match what those repos contain?"
+          - [ ] Is every line in What I work on and Recognition still true? Check each against the page it links to.
+          - [ ] Does every tool in the tools band still have a public repository here or a place in the professional record?
+          - [ ] Do the six pinned repos still match the six the profile should show?"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,96 @@
+<svg width="600" height="493" viewBox="0 0 600 493" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Tools</title>
+<desc>Tools. Cloud: AWS, Google Cloud, Azure, DigitalOcean. Infrastructure: Terraform, CloudFormation, Docker, Kubernetes, Helm, ArgoCD. CI/CD: GitHub Actions, GitLab CI, Jenkins. Observability: Prometheus, Grafana, ELK. AI: agents, MCP, LLM workflows, computer vision. Languages: Python, Go, TypeScript, Bash, HCL.</desc>
+<rect x="0" y="0" width="600" height="493" fill="#f4f4ff"/>
+<g opacity="0.09">
+<g><circle cx="157.963" cy="87.995" r="0.721" fill="#55558a" fill-opacity="0.23"/><circle cx="532.462" cy="470.514" r="0.402" fill="#55558a" fill-opacity="0.197"/><circle cx="356.429" cy="27.26" r="1.265" fill="#55558a" fill-opacity="0.296"/><circle cx="314.432" cy="5.78" r="1.237" fill="#55558a" fill-opacity="0.15"/><circle cx="65.55" cy="382.49" r="0.446" fill="#55558a" fill-opacity="0.299"/><circle cx="185.2" cy="311.257" r="1.903" fill="#55558a" fill-opacity="0.261"/><circle cx="128.459" cy="383.468" r="2.004" fill="#55558a" fill-opacity="0.157"/><circle cx="311.087" cy="455.341" r="0.772" fill="#55558a" fill-opacity="0.176"/><circle cx="334.944" cy="211.248" r="2.032" fill="#55558a" fill-opacity="0.121"/><circle cx="581.242" cy="263.818" r="1.818" fill="#55558a" fill-opacity="0.134"/><circle cx="178.805" cy="284.088" r="2.125" fill="#55558a" fill-opacity="0.143"/><circle cx="323.02" cy="72.96" r="1.123" fill="#55558a" fill-opacity="0.283"/><circle cx="21.259" cy="361.382" r="1.808" fill="#55558a" fill-opacity="0.147"/><circle cx="545.607" cy="81.154" r="0.925" fill="#55558a" fill-opacity="0.176"/><circle cx="143.9" cy="307.515" r="1.599" fill="#55558a" fill-opacity="0.274"/><circle cx="512.637" cy="72.507" r="0.983" fill="#55558a" fill-opacity="0.2"/><circle cx="22.486" cy="395.404" r="1.634" fill="#55558a" fill-opacity="0.244"/><circle cx="468.873" cy="188.588" r="1.53" fill="#55558a" fill-opacity="0.242"/><circle cx="466.592" cy="118.869" r="1.762" fill="#55558a" fill-opacity="0.162"/><circle cx="138.789" cy="472.767" r="1.799" fill="#55558a" fill-opacity="0.239"/><circle cx="537.347" cy="351.154" r="0.571" fill="#55558a" fill-opacity="0.16"/><circle cx="415.25" cy="66.035" r="0.733" fill="#55558a" fill-opacity="0.164"/><circle cx="543.284" cy="128.713" r="2.185" fill="#55558a" fill-opacity="0.192"/><circle cx="249.11" cy="351.692" r="1.706" fill="#55558a" fill-opacity="0.232"/><circle cx="213.811" cy="387.886" r="1.484" fill="#55558a" fill-opacity="0.139"/><circle cx="412.742" cy="38.294" r="1.286" fill="#55558a" fill-opacity="0.297"/><circle cx="440.584" cy="153.715" r="1.958" fill="#55558a" fill-opacity="0.185"/><circle cx="571.886" cy="475.336" r="1.464" fill="#55558a" fill-opacity="0.278"/><circle cx="508.401" cy="399.152" r="0.682" fill="#55558a" fill-opacity="0.269"/><circle cx="587.934" cy="310.79" r="1.833" fill="#55558a" fill-opacity="0.212"/><circle cx="346.91" cy="262.564" r="0.695" fill="#55558a" fill-opacity="0.299"/><circle cx="282.493" cy="470.667" r="1.217" fill="#55558a" fill-opacity="0.189"/><circle cx="543.501" cy="341.08" r="1.026" fill="#55558a" fill-opacity="0.163"/><circle cx="536.242" cy="91.014" r="1.789" fill="#55558a" fill-opacity="0.275"/><circle cx="559.941" cy="305.952" r="0.812" fill="#55558a" fill-opacity="0.268"/><circle cx="500.453" cy="54.794" r="1.089" fill="#55558a" fill-opacity="0.236"/><circle cx="312.518" cy="197.218" r="1.153" fill="#55558a" fill-opacity="0.24"/><circle cx="549.654" cy="382.534" r="1.456" fill="#55558a" fill-opacity="0.295"/><circle cx="102.374" cy="8.744" r="1.144" fill="#55558a" fill-opacity="0.207"/><circle cx="223.986" cy="261.749" r="0.799" fill="#55558a" fill-opacity="0.204"/><circle cx="25.167" cy="7.022" r="0.564" fill="#55558a" fill-opacity="0.293"/><circle cx="515.492" cy="39.258" r="0.519" fill="#55558a" fill-opacity="0.245"/><circle cx="57.777" cy="146.432" r="2.033" fill="#55558a" fill-opacity="0.172"/><circle cx="369.184" cy="41.07" r="0.937" fill="#55558a" fill-opacity="0.181"/><circle cx="95.118" cy="194.519" r="0.664" fill="#55558a" fill-opacity="0.144"/><circle cx="267.971" cy="93.917" r="2.039" fill="#55558a" fill-opacity="0.199"/><circle cx="410.896" cy="300.339" r="1.551" fill="#55558a" fill-opacity="0.233"/><circle cx="251.973" cy="13.21" r="1.806" fill="#55558a" fill-opacity="0.163"/><circle cx="593.209" cy="24.938" r="1.815" fill="#55558a" fill-opacity="0.147"/><circle cx="284.973" cy="47.339" r="0.724" fill="#55558a" fill-opacity="0.246"/><circle cx="465.219" cy="473.664" r="0.754" fill="#55558a" fill-opacity="0.14"/><circle cx="130.238" cy="210.585" r="1.881" fill="#55558a" fill-opacity="0.162"/><circle cx="202.824" cy="179.496" r="2.198" fill="#55558a" fill-opacity="0.181"/><circle cx="425.732" cy="441.842" r="2.044" fill="#55558a" fill-opacity="0.203"/><circle cx="441.166" cy="159.599" r="1.486" fill="#55558a" fill-opacity="0.124"/><circle cx="295.838" cy="390.745" r="1.603" fill="#55558a" fill-opacity="0.299"/><circle cx="151.923" cy="398.084" r="1.696" fill="#55558a" fill-opacity="0.223"/><circle cx="501.866" cy="490.957" r="0.563" fill="#55558a" fill-opacity="0.278"/><circle cx="346.511" cy="163.808" r="0.58" fill="#55558a" fill-opacity="0.279"/><circle cx="250.968" cy="444.555" r="0.41" fill="#55558a" fill-opacity="0.134"/><circle cx="381.372" cy="366.235" r="1.049" fill="#55558a" fill-opacity="0.269"/><circle cx="223.916" cy="289.592" r="0.795" fill="#55558a" fill-opacity="0.256"/><circle cx="187.431" cy="129.472" r="0.497" fill="#55558a" fill-opacity="0.216"/><circle cx="154.57" cy="210.751" r="0.618" fill="#55558a" fill-opacity="0.268"/><circle cx="210.731" cy="274.586" r="1.644" fill="#55558a" fill-opacity="0.161"/><circle cx="154.831" cy="417.903" r="1.065" fill="#55558a" fill-opacity="0.257"/><circle cx="572.092" cy="282.127" r="1.454" fill="#55558a" fill-opacity="0.188"/><circle cx="109.56" cy="437.627" r="1.444" fill="#55558a" fill-opacity="0.135"/><circle cx="145.581" cy="222.537" r="1.984" fill="#55558a" fill-opacity="0.185"/><circle cx="51.289" cy="335.174" r="1.885" fill="#55558a" fill-opacity="0.134"/></g>
+</g>
+<rect x="32" y="32" width="77.591" height="36" rx="2.73" fill="#764700" fill-opacity="1"/>
+<rect x="115.891" y="32" width="54.618" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="116.641" y="32.75" width="53.118" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="176.809" y="32" width="157.994" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="177.559" y="32.75" width="156.494" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="341.103" y="32" width="77.591" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="341.853" y="32.75" width="76.091" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="57.2" y="74.3" width="157.994" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="57.95" y="75.05" width="156.494" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="32" y="119.12" width="180.966" height="36" rx="2.73" fill="#764700" fill-opacity="1"/>
+<rect x="219.266" y="119.12" width="123.535" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="220.016" y="119.87" width="122.035" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="349.102" y="119.12" width="180.966" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="349.852" y="119.87" width="179.466" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="57.2" y="161.42" width="89.077" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="57.95" y="162.17" width="87.577" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="152.577" y="161.42" width="135.022" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="153.327" y="162.17" width="133.522" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="293.899" y="161.42" width="66.105" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="294.649" y="162.17" width="64.605" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="366.303" y="161.42" width="89.077" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="367.053" y="162.17" width="87.577" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="32" y="206.24" width="77.591" height="36" rx="2.73" fill="#764700" fill-opacity="1"/>
+<rect x="115.891" y="206.24" width="180.966" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="116.641" y="206.99" width="179.466" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="303.157" y="206.24" width="123.535" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="303.907" y="206.99" width="122.035" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="432.992" y="206.24" width="100.563" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="433.742" y="206.99" width="99.063" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="32" y="251.06" width="169.48" height="36" rx="2.73" fill="#764700" fill-opacity="1"/>
+<rect x="207.78" y="251.06" width="135.022" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="208.53" y="251.81" width="133.522" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="349.102" y="251.06" width="100.563" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="349.852" y="251.81" width="99.063" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="455.965" y="251.06" width="54.618" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="456.715" y="251.81" width="53.118" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="32" y="295.88" width="43.132" height="36" rx="2.73" fill="#764700" fill-opacity="1"/>
+<rect x="81.432" y="295.88" width="89.077" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="82.182" y="296.63" width="87.577" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="176.809" y="295.88" width="54.618" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="177.559" y="296.63" width="53.118" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="237.728" y="295.88" width="169.48" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="238.478" y="296.63" width="167.98" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="57.2" y="338.18" width="192.452" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="57.95" y="338.93" width="190.952" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="32" y="383" width="123.535" height="36" rx="2.73" fill="#764700" fill-opacity="1"/>
+<rect x="161.835" y="383" width="89.077" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="162.585" y="383.75" width="87.577" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="257.212" y="383" width="43.132" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="257.962" y="383.75" width="41.632" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="306.645" y="383" width="135.022" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="307.395" y="383.75" width="133.522" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="447.966" y="383" width="66.105" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="448.716" y="383.75" width="64.605" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<rect x="57.2" y="425.3" width="54.618" height="36" rx="2.73" fill="#dee1f7" fill-opacity="1"/>
+<rect x="57.95" y="426.05" width="53.118" height="34.5" rx="1.98" fill="none" stroke="#764700" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="42.08" y="56.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f4ff">Cloud</text>
+<text x="125.971" y="56.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">AWS</text>
+<text x="186.889" y="56.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Google Cloud</text>
+<text x="351.183" y="56.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Azure</text>
+<text x="67.28" y="98.78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">DigitalOcean</text>
+<text x="42.08" y="143.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f4ff">Infrastructure</text>
+<text x="229.346" y="143.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Terraform</text>
+<text x="359.182" y="143.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">CloudFormation</text>
+<text x="67.28" y="185.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Docker</text>
+<text x="162.657" y="185.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Kubernetes</text>
+<text x="303.979" y="185.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Helm</text>
+<text x="376.383" y="185.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">ArgoCD</text>
+<text x="42.08" y="230.72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f4ff">CI/CD</text>
+<text x="125.971" y="230.72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">GitHub Actions</text>
+<text x="313.237" y="230.72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">GitLab CI</text>
+<text x="443.072" y="230.72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Jenkins</text>
+<text x="42.08" y="275.54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f4ff">Observability</text>
+<text x="217.86" y="275.54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Prometheus</text>
+<text x="359.182" y="275.54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Grafana</text>
+<text x="466.045" y="275.54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">ELK</text>
+<text x="42.08" y="320.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f4ff">AI</text>
+<text x="91.512" y="320.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">agents</text>
+<text x="186.889" y="320.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">MCP</text>
+<text x="247.808" y="320.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">LLM workflows</text>
+<text x="67.28" y="362.66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">computer vision</text>
+<text x="42.08" y="407.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f4ff">Languages</text>
+<text x="171.915" y="407.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Python</text>
+<text x="267.292" y="407.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Go</text>
+<text x="316.725" y="407.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">TypeScript</text>
+<text x="458.046" y="407.48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">Bash</text>
+<text x="67.28" y="449.78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#14143a">HCL</text>
+</svg>

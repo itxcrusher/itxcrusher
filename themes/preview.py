@@ -1,21 +1,14 @@
 """Two ways to look at every theme before it ships.
 
   gallery_markdown(themes)   assets/pages/README.md, browsable on GitHub
-  preview_html(themes)       one local page: every theme's COMPLETE page, both schemes
+  preview_html(themes)       one local page: every theme's drawn pieces, both schemes
 
-The gallery shows the opening panel only, because it is public and the data-dependent
-slice would carry stale numbers for every theme but today's. The local preview has no
-such constraint: it renders the whole page on fixture data, for review before a change
-ships.
-
-This file used to be ten times longer. Most of it was a markdown-subset-to-HTML
-converter whose whole job was to imitate the way GitHub lays out a README, because the
-page was a README with artwork in it. The page is now artwork; there is nothing left to
-imitate.
+The gallery shows each look's header art. The local preview shows every drawn piece of
+every look (header, tools band, sign-off), for review before a change ships.
 """
 import base64
 
-from . import page_art
+from .page import picture
 from .catalog import FAMILIES
 from .textpanel import BANDS
 
@@ -23,17 +16,10 @@ from .textpanel import BANDS
 def gallery_markdown(themes, n_active):
     out = [
         "# The looks", "",
-        "This profile is drawn, not written. The page body is a small number of long SVGs "
-        "rather than markdown, because GitHub strips `style` and `class` from a README and "
-        "an SVG is the only surface left that can carry a colour. A different look is drawn "
-        "every morning: a date-seeded draw from the %d below, never the same as yesterday, "
-        "made by `.github/workflows/profile.yml` at 03:17 UTC. Every asset is a committed "
-        "SVG in this directory; nothing is fetched from a third party." % n_active, "",
-        "Each look changes the ground, the ink, the accent, the panel and card treatment, "
-        "the pill shape, the type family, the section labels, the sign-off and the "
-        "contribution snake colours. The words are the same every day.", "",
-        "Below is each look's opening panel. The middle panel carries live repository data "
-        "and only today's look has a current copy of it, so it is not shown here.", "",
+        "My profile wears a different look each day, picked from the %d below by "
+        "`.github/workflows/profile.yml` at 03:17 UTC, and never the same as yesterday. "
+        "A look sets the header art, the colours, the tools band, the sign-off and the "
+        "colours of the contribution snake. The words stay the same." % n_active, "",
     ]
     for fam, title in FAMILIES.items():
         rows = [t for t in themes if t["family"] == fam]
@@ -44,17 +30,12 @@ def gallery_markdown(themes, n_active):
         for t in rows:
             out.append("### %s" % t["name"])
             out.append("")
-            out.append(page_art.picture(t["slug"], "top",
-                                        "%s look: the opening panel, showing this theme's "
-                                        "ground, ink, accent and panel treatment" % t["name"]))
+            out.append(picture("assets/art/" + t["slug"], "hero",
+                               "%s look: the header, in this look's ground, ink and accent"
+                               % t["name"]).replace("./assets/", "../../assets/"))
             out.append("")
-            out.append("%s <sub>family: %s, type: %s%s</sub>" % (
-                t["tagline"], t["family"], t["header"].get("font", "sans"),
-                ", disabled" if t.get("disabled") else ""))
+            out.append(t["tagline"] + (" (disabled)" if t.get("disabled") else ""))
             out.append("")
-    out.append("To add one: append an entry to `themes/catalog.py`, run "
-               "`python scripts/profile_theme.py build`, look at the result here, commit.")
-    out.append("")
     md = "\n".join(out)
     assert all(ord(ch) < 128 for ch in md)
     return md
@@ -65,17 +46,14 @@ def _b64(svg):
 
 
 def preview_html(themes, band="lg", only=None):
-    """Every theme as the COMPLETE page it would ship as, both colour schemes, in one
-    dependency-free file: hero, opening slice, work slice on fixture data, sign-off
-    band and colophon, stacked exactly as the README stacks them.
+    """Every theme's drawn pieces, both colour schemes, in one dependency-free file:
+    the header, the tools band and the sign-off, in the order the README shows them.
 
     Rendered from the engine directly rather than read off disk, so it previews the
-    code as it is now, built or not. The work slice uses fixture data, which is why
-    this file is never committed: its numbers are sample numbers.
+    code as it is now, built or not.
     """
     from . import page as P, page_art as A, render as R
-    data = P.fixture_data()
-    content = P.art_content(data, data["today"])
+    content = P.art_content()
     picked = [t for t in themes if not only or t["slug"] in only]
     sections = []
     for t in picked:
@@ -83,18 +61,16 @@ def preview_html(themes, band="lg", only=None):
         for v in ("dark", "light"):
             imgs = [
                 R.hero(t, v),
-                A._top(t, v, band, content),
-                A._work(t, v, band, content, data, data["today"]),
+                A._tools(t, v, band, content),
                 R.signoff(t, v),
-                A._close(t, v, band, content),
             ]
             cols.append('<div class="v %s">%s</div>' % (
                 v, "".join('<img src="%s">' % _b64(x) for x in imgs)))
         sections.append(
-            '<section id="%s"><h2>%s <small>%s &middot; %s &middot; header %s &middot; rows %s</small></h2>'
+            '<section id="%s"><h2>%s <small>%s &middot; %s &middot; header %s</small></h2>'
             '<div class="pair">%s</div></section>'
             % (t["slug"], t["name"], t["family"], t["slug"], t["header"].get("style", "rule"),
-               t["text"].get("rows", "list"), "".join(cols)))
+               "".join(cols)))
     nav = " ".join('<a href="#%s">%s</a>' % (t["slug"], t["name"]) for t in picked)
     width = dict((k, w) for k, _m, w, _s in BANDS)[band]
     return (
@@ -114,8 +90,8 @@ def preview_html(themes, band="lg", only=None):
         ".v.dark{background:#0d1117}.v.light{background:#fff}"
         ".v img{display:block;width:100%%;max-width:%dpx}"
         "</style>"
-        "<h1>%d themes, %s band, dark and light, full page</h1>"
-        "<p class=lede>Rendered from the engine as it is right now, on fixture data. "
-        "Jump with the index; each section is the page exactly as the README stacks it.</p>"
+        "<h1>%d themes, %s band, dark and light</h1>"
+        "<p class=lede>Rendered from the engine as it is right now. "
+        "Jump with the index; each section shows one look's drawn pieces in page order.</p>"
         "<nav>%s</nav>%s"
         % (width, len(picked), band, nav, "".join(sections)))

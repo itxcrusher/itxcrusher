@@ -15,12 +15,12 @@ because the theme engine could break it silently.
   R7   SVGs are self-contained: no script, no imports, no external refs, no
        prefers-color-scheme (theme pairing is <picture>'s job), system fonts only,
        role="img" and a <title>
-  R8   a committed image may only render numbers that are hand-authored constants;
-       anything from the API belongs in assets/today/, which is rewritten every run
-  R9   single source of truth for the repository list
-  R10  identity strings agree across README, the opening panel and the account
-  R11  the generated block self-dates
-  R12  the page wears exactly one theme, and it is a catalogued one
+  R8   a committed image may only render numbers that are hand-authored constants
+  R9   retired 2026-12-22: the page no longer lists repositories (GitHub's pins do)
+  R10  identity strings agree across README, the header art and the account
+  R11  retired 2026-12-22: the page no longer has an API-generated block to date
+  R12  the page wears exactly one theme, and it is a catalogued one, with its header,
+       tools band and sign-off all present
   R13  page weight: the images the README references stay under budget
   R14  light-variant accents carry weight, so the light page never reads as a
        washed-out copy of the dark one
@@ -50,22 +50,21 @@ NAME = "Muhammad Hassaan Javed"
 # someone else.
 ACCEPTED_ACCOUNT_NAMES = {"Hassaan", "CRUSHER", "Muhammad Hassaan Javed"}
 
-# R3: the page must still say who this is and what to do if every image dies.
-# Every string below lives in hand-authored prose (themes/page.py), never inside an
-# SVG and never in the generated block, so a dead generator cannot take them with it.
+# R3: the page must still say who this is, what he does and how to reach him if every
+# image dies. Every string below lives in the page's markdown (themes/page.py), never
+# inside an SVG.
 REQUIRED_TEXT = [
     NAME,
     "@" + USER,
     "muhammadhassaanjaved99@gmail.com",
     "infraforge.agency",
     "muhammadhassaanjaved.com",
-    "CAMPAIGN AUDIT: PASSED",
     "If infrastructure feels exciting",
-    "operating stack",
-    "private client and product repositories",
-    # The whole page is drawn now, so these prove the plain-text copy beneath the
-    # artwork is still there and the page does not go silent when images do.
-    "Kubernetes", "Terraform", "GitHub Actions", "computer vision",
+    "## What I work on",
+    "## Recognition",
+    "## Get in touch",
+    "ripple-proof",
+    "Honourable Mention",
 ]
 
 APPROVED_FONT_TOKENS = (
@@ -94,10 +93,9 @@ MOTIF_MIN_FONT = 41
 def _authored_numbers():
     """Every number that appears in the hand-authored strings in themes/page.py."""
     from themes import page as P
-    blob = " ".join([P.NAME, P.HANDLE, P.EMAIL, P.CTA_TITLE, P.CTA_BODY, P.CTA_AFTER,
-                     P.STACK_INTRO, P.UPSTREAM] + list(P.INTRO) + list(P.CTA_CMD)
-                    + list(P.FOOTER) + [l for l, _ in P.LINKS]
-                    + [x for _, v in P.STACK for x in v]
+    blob = " ".join([P.NAME, P.HANDLE, P.EMAIL, P.CONTACT, P.TOOLS_ALT] + list(P.INTRO)
+                    + [body for _, body in P.AREAS] + list(P.RECOGNITION)
+                    + [k for k, _ in P.STACK] + [x for _, v in P.STACK for x in v]
                     + [t["signoff"] for t in __import__("themes.catalog", fromlist=["x"]).THEMES]
                     + [t["labels"][k] for t in __import__("themes.catalog", fromlist=["x"]).THEMES
                        for k in ("public", "stack", "snake")])
@@ -110,8 +108,6 @@ IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
 ATTR_RE = re.compile(r'(\w[\w-]*)\s*=\s*"([^"]*)"')
 SRCSET_RE = re.compile(r'<source\b[^>]*srcset\s*=\s*"([^"]+)"[^>]*>', re.I)
 THEME_STAMP_RE = re.compile(r"<!-- theme: ([a-z0-9-]+) \| mode: [a-z:0-9-]+ \| date: \d{4}-\d{2}-\d{2} -->")
-START = "<!-- PUBLIC_SURFACE:START -->"
-END = "<!-- PUBLIC_SURFACE:END -->"
 
 failures = []
 notes = []
@@ -127,13 +123,6 @@ def ok(rule, msg):
 
 def imgs(text):
     return [dict(ATTR_RE.findall(tag)) for tag in IMG_RE.findall(text)]
-
-
-def hand_authored(text):
-    i, j = text.find(START), text.find(END)
-    if i == -1 or j == -1:
-        return text
-    return text[:i] + text[j + len(END):]
 
 
 def local_path(src):
@@ -312,11 +301,10 @@ def main():
             fail("R7", svg_path + " is missing a <title> element")
             bad = True
         # R8. A live fact inside a committed image goes stale silently: the file is
-        # written once and the fact moves on. But "Python 3.11" and "11 of 11 checks" are
-        # hand-authored constants that cannot drift, so a flat ban on digits is the wrong
-        # rule. The rule is: a committed image may only render numbers that appear in the
-        # authored constants. Anything the API produced has nowhere to hide but
-        # assets/today/, which is rewritten on every run.
+        # written once and the fact moves on. A hand-authored constant cannot drift, so a
+        # flat ban on digits is the wrong rule. The rule is: a committed image may only
+        # render numbers that appear in the authored constants. assets/today/ is exempt,
+        # for a data panel rewritten on every run. The page has none at present.
         if not is_today:
             rendered = ("{http://www.w3.org/2000/svg}text", "{http://www.w3.org/2000/svg}tspan")
             for el in root.iter():
@@ -337,16 +325,6 @@ def main():
                  % (len(svgs) - nm, nt, nm))
         ok("R7", "every SVG is self-contained, system-font, labelled")
         ok("R8", "no SVG renders a number")
-
-    # R9 single source of truth: no hand-maintained repo list outside the markers
-    hand = hand_authored(text)
-    hand_repo_items = [ln for ln in hand.splitlines() if re.match(r"^\s*(- |\d+\. |- \[x\] )\**\[", ln)]
-    if hand_repo_items:
-        fail("R9", "hand-authored repo list item(s) outside the generated block: " + str(hand_repo_items[:2]))
-    else:
-        ok("R9", "no repo one-liners are hand-maintained")
-    if text.count(START) != 1 or text.count(END) != 1 or text.find(START) > text.find(END):
-        fail("R9", "PUBLIC_SURFACE markers are missing, duplicated, or out of order")
 
     # R10 identity strings: the legal name in the README and in every hero variant the
     # README references; the account name a known identity.
@@ -373,17 +351,6 @@ def main():
         ok("R10", "%r present in README and %d hero variant(s); account name %r is a known identity"
            % (NAME, len(hero_variants), acct.stdout.strip()))
 
-    # R11 generated block self-dates
-    i, j = text.find(START), text.find(END)
-    if i != -1 and j != -1:
-        block = text[i + len(START):j]
-        if block.strip() and not re.search(r"^_Generated \d{4}-\d{2}-\d{2} from the GitHub API\._$", block, re.M):
-            fail("R11", "the generated block has content but no Generated YYYY-MM-DD stamp")
-        elif block.strip():
-            ok("R11", "generated block carries a dated stamp")
-        else:
-            ok("R11", "generated block is empty (not yet rendered), stamp not required")
-
     # R12 exactly one theme, and a catalogued one
     m = THEME_STAMP_RE.search(text)
     if not m:
@@ -398,7 +365,7 @@ def main():
             if slug not in idx.get("all", []):
                 fail("R12", "theme %r is not in %s" % (slug, THEME_INDEX))
             else:
-                expected = {"top", "close", "hero", "signoff"}
+                expected = {"tools", "hero", "signoff"}
                 stems = set(re.findall(
                     r"assets/pages/%s/([a-z]+)-(?:xs|sm|md|lg)-(?:dark|light)\.svg" % slug, text))
                 stems |= set(re.findall(r"assets/art/%s/([a-z]+)-(?:dark|light)\.svg"
@@ -407,6 +374,24 @@ def main():
                     fail("R12", "theme %r is missing pieces: %s" % (slug, sorted(expected - stems)))
                 else:
                     ok("R12", "the page wears one catalogued theme, %r, with every piece present" % slug)
+                # The tools band is drawn at build time, the alt text at render time, both
+                # from STACK in themes/page.py. Editing STACK without rebuilding leaves the
+                # drawing and its alt text saying different things, so the band's <desc>
+                # must equal today's alt text.
+                from themes import page as P
+                drawn = sorted(set(re.findall(
+                    r"assets/pages/%s/tools-(?:xs|sm|md|lg)-(?:dark|light)\.svg" % slug, text)))
+                stale = []
+                for tp in drawn:
+                    if os.path.isfile(tp):
+                        d = ET.parse(tp).getroot().find("{http://www.w3.org/2000/svg}desc")
+                        if d is None or (d.text or "").strip() != P.TOOLS_ALT:
+                            stale.append(os.path.basename(tp))
+                if stale:
+                    fail("R12", "tools band out of date with STACK in themes/page.py (run "
+                         "`python scripts/profile_theme.py build`): " + ", ".join(stale))
+                elif drawn:
+                    ok("R12", "the %d tools band files match STACK" % len(drawn))
         except (OSError, ValueError) as e:
             fail("R12", "cannot read %s: %s" % (THEME_INDEX, e))
 
