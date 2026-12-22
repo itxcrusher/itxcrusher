@@ -1,8 +1,8 @@
-<!-- theme: western | mode: daily | date: 2026-12-21 -->
+<!-- theme: lava | mode: daily | date: 2026-12-22 -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/western/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/art/western/hero-light.svg">
-  <img src="./assets/art/western/hero-light.svg" width="100%" alt="Muhammad Hassaan Javed, GitHub handle @itxcrusher. Western look." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/lava/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/art/lava/hero-light.svg">
+  <img src="./assets/art/lava/hero-light.svg" width="100%" alt="Muhammad Hassaan Javed, GitHub handle @itxcrusher. Lava look." />
 </picture>
 
 I run [InfraForge](https://infraforge.agency), a cloud and DevOps agency. Clients bring infrastructure that is fragile, expensive or failing an audit, and I make it reliable and cheaper to run.
@@ -37,7 +37,7 @@ I hunt security bugs on HackerOne, Bugcrowd and Intigriti.
 
 - Honourable Mention, [Build with DataHub: The Agent Hackathon](https://datahub.devpost.com/project-gallery), September 2026, for ripple-proof
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/pages/western/tools-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/pages/western/tools-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/pages/western/tools-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/pages/western/tools-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/pages/western/tools-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/pages/western/tools-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/pages/western/tools-lg-dark.svg"><img src="./assets/pages/western/tools-lg-light.svg" width="100%" alt="Tools. Cloud: AWS, Google Cloud, Azure, DigitalOcean. Infrastructure: Terraform, CloudFormation, Docker, Kubernetes, Helm, ArgoCD. CI/CD: GitHub Actions, GitLab CI, Jenkins. Observability: Prometheus, Grafana, ELK. AI: agents, MCP, LLM workflows, computer vision. Languages: Python, Go, TypeScript, Bash, HCL." /></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="./assets/pages/lava/tools-xs-dark.svg"><source media="(max-width: 479px)" srcset="./assets/pages/lava/tools-xs-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="./assets/pages/lava/tools-sm-dark.svg"><source media="(max-width: 767px)" srcset="./assets/pages/lava/tools-sm-light.svg"><source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="./assets/pages/lava/tools-md-dark.svg"><source media="(max-width: 1199px)" srcset="./assets/pages/lava/tools-md-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/pages/lava/tools-lg-dark.svg"><img src="./assets/pages/lava/tools-lg-light.svg" width="100%" alt="Tools. Cloud: AWS, Google Cloud, Azure, DigitalOcean. Infrastructure: Terraform, CloudFormation, Docker, Kubernetes, Helm, ArgoCD. CI/CD: GitHub Actions, GitLab CI, Jenkins. Observability: Prometheus, Grafana, ELK. AI: agents, MCP, LLM workflows, computer vision. Languages: Python, Go, TypeScript, Bash, HCL." /></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/itxcrusher/itxcrusher/output/snake-dark.svg">
@@ -46,13 +46,13 @@ I hunt security bugs on HackerOne, Bugcrowd and Intigriti.
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/western/signoff-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/art/western/signoff-light.svg">
-  <img src="./assets/art/western/signoff-light.svg" width="100%" alt="Closing line at the end of the page: so long, partner" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/art/lava/signoff-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/art/lava/signoff-light.svg">
+  <img src="./assets/art/lava/signoff-light.svg" width="100%" alt="Closing line at the end of the page: stay cool" />
 </picture>
 
 ## Get in touch
 
 Want help with your cloud setup, or to talk about something I've built? Email me at [muhammadhassaanjaved99@gmail.com](mailto:muhammadhassaanjaved99@gmail.com) or visit [infraforge.agency](https://infraforge.agency).
 
-<sub>Muhammad Hassaan Javed (@itxcrusher). Today's look: <b>Western</b>, one of 47. <a href="assets/pages/README.md">See them all</a>.</sub>
+<sub>Muhammad Hassaan Javed (@itxcrusher). Today's look: <b>Lava</b>, one of 47. <a href="assets/pages/README.md">See them all</a>.</sub>
