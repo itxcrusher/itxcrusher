@@ -96,9 +96,6 @@ f = _f
 
 # ------------------------------------------------------------------------ measurement
 
-_cache = {}
-
-
 def width(text, kind="sans", weight=700, size=48, ls=0.0):
     """Measured advance width in SVG user units.
 
@@ -370,10 +367,3 @@ def wave_path(x0, x1, y, amp, period, phase=0.0, samples=48, close_to=None):
 def polar(cx, cy, r, deg):
     a = math.radians(deg)
     return cx + r * math.cos(a), cy + r * math.sin(a)
-
-
-def arc(cx, cy, r, a0, a1):
-    x0, y0 = polar(cx, cy, r, a0)
-    x1, y1 = polar(cx, cy, r, a1)
-    large = 1 if (a1 - a0) % 360 > 180 else 0
-    return "M%s,%s A%s,%s 0 %d 1 %s,%s" % (f(x0), f(y0), f(r), f(r), large, f(x1), f(y1))

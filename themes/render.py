@@ -1,20 +1,16 @@
-"""Compose a theme into its SVG assets: hero, section headers, sign-off strip.
+"""Compose a theme's two pieces of motif art: the hero and the sign-off strip.
 
 Sizes are fixed so the README layout never shifts when the theme rotates:
   hero      900 x 240
-  header    900 x 80
   sign-off  900 x 64
 """
 from . import motifs as M
-from .svg import (Canvas, end_of, fit, width, f, fo, so, mix, lighten, darken, contrast, MIN_FONT)
+from .svg import Canvas, end_of, fit, f, so, mix, contrast, MIN_FONT
 
-HERO_H, HEAD_H, SIGN_H = 240, 80, 64
+HERO_H, SIGN_H = 240, 64
 NAME = "Muhammad Hassaan Javed"
 HANDLE = "@itxcrusher"
-TAGLINE = "cloud + platform engineer"
 LEFT = 44
-
-SECTIONS = ("public", "stack")
 
 
 def palette(theme, variant):
@@ -67,10 +63,6 @@ def type_block(c, p, theme, box):
     layout = h.get("layout", "left")
     kind = h.get("font", "sans")
     ls = h.get("ls", 0)
-    # The name and the handle are enough; the hero no longer carries a job title.
-    # Kept as an opt-in flag rather than deleted so a theme can reintroduce a line
-    # of type under the handle if a composition ever needs the third weight.
-    show_tag = h.get("tagline", False)
     reserve = h.get("reserve", 0)          # width kept clear on the far side for a focal
     max_w = 900 - 2 * LEFT - reserve
     name, _ = _name_text(theme)
@@ -83,10 +75,9 @@ def type_block(c, p, theme, box):
     else:
         x, anchor = 900 - LEFT, "end"
 
-    ink, acc, acc2, muted = p["ink"], p["acc"], p["acc2"], p["muted"]
+    ink, acc, acc2 = p["ink"], p["acc"], p["acc2"]
     name_col = h.get("name_col", {}).get(p["variant"], ink) if isinstance(h.get("name_col"), dict) else ink
     handle_col = acc
-    tag_col = muted
 
     if style == "console":
         # a terminal session: prompt line, the answer, and a cursor
@@ -101,11 +92,7 @@ def type_block(c, p, theme, box):
         M.cursor(c, p, x + hw + 12, 138, 18, 38, acc)
         return
 
-    # vertical rhythm
-    if show_tag:
-        y_name, y_handle, y_tag = 116, 168, 212
-    else:
-        y_name, y_handle, y_tag = 126, 184, None
+    y_name, y_handle = 126, 184
 
     size, w, _ = fit(name, kind, 700, max_w, h.get("name_size", 58), ls=ls)
     attrs = ""
@@ -137,9 +124,6 @@ def type_block(c, p, theme, box):
         c.text(x, y_name, name, size, name_col, kind, 700, anchor, ls, 1.0, attrs)
 
     c.text(x, y_handle, HANDLE, h.get("handle_size", 42), handle_col, "mono", 700, anchor)
-    if show_tag:
-        c.text(x, y_tag, TAGLINE, MIN_FONT, tag_col, h.get("tag_font", "mono"), 400, anchor,
-               h.get("tag_ls", 0))
     if h.get("cursor"):
         hw = end_of(HANDLE, "mono", 700, h.get("handle_size", 42))
         cx = x + hw + 10 if anchor == "start" else x + hw / 2 + 10
@@ -190,118 +174,8 @@ def _device(c, p, box, dev):
         c.rect(0, 0, kw.get("w", 560), h, kw.get("colour", p["acc"]), kw.get("op", 1.0))
 
 
-# -------------------------------------------------------------------------- header
-
-def header(theme, variant, key):
-    p = palette(theme, variant)
-    label = theme["labels"][key]
-    hs = theme.get("header", {})
-    style = hs.get("style", "rule")
-    c = Canvas(HEAD_H, label, seed="%s:%s:%s" % (theme["slug"], variant, key))
-    box = (0, 0, 900, HEAD_H)
-    dark = variant == "dark"
-    ink, acc, acc2, muted, bg = p["ink"], p["acc"], p["acc2"], p["muted"], p["bg"]
-    idx = SECTIONS.index(key) + 1 if key in SECTIONS else 0
-    y = 54
-    kind = hs.get("font", "mono")
-    weight = hs.get("weight", 700)
-    ls = hs.get("ls", 0)
-    text = label
-    if hs.get("case") == "upper":
-        text = text.upper()
-    if hs.get("index") == "bracket":
-        text = "[ %d ]  %s" % (idx, text)
-    elif hs.get("index") == "hex":
-        text = "0x%d  %s" % (idx, text)
-    elif hs.get("index") == "hash":
-        text = "#%d  %s" % (idx, text)
-    elif hs.get("index") == "roman":
-        text = "%s. %s" % ("I" * idx, text)
-    elif hs.get("index") == "dot":
-        text = "%d. %s" % (idx, text)
-
-    if hs.get("bg", True):
-        # a faint ground so the strip reads as a designed element on either page colour
-        M.gradient_bg(c, p, box, top=bg, bottom=p["bg2"], horizontal=True)
-    if style == "hazard":
-        M.hazard(c, p, box, 0, 8, acc, ink if not dark else bg, 45, 10)
-        M.hazard(c, p, box, HEAD_H - 8, 8, acc, ink if not dark else bg, 45, 10)
-    if style == "band":
-        c.rect(0, 0, 900, HEAD_H, acc if dark else p["ink"], 1.0)
-        ink = bg if dark else p["bg"]
-
-    size, w, _ = fit(text, kind, weight, 640, 46, ls=ls)
-    x = LEFT
-
-    if style == "prompt":
-        c.text(x, y, text, size, ink, "mono", 700)
-        M.cursor(c, p, x + w + 10, y - 30, 14, 36, acc, 1.0)
-        # dotted leader
-        c.add('<line x1="%s" y1="%s" x2="%s" y2="%s" %s stroke-dasharray="2 8" stroke-linecap="round"/>' % (
-            f(x + w + 40), f(y - 12), f(870), f(y - 12), so(acc2, 0.6, 2)))
-    elif style == "bracket":
-        c.text(x, y, text, size, ink, kind, weight, ls=ls)
-        M.draw_line(c, p, x + w + 24, y - 12, 872, y - 12, acc, 2, 0.9, 0.1, 0.9)
-        M.ticks(c, p, box, acc2, 28, 14, 5, 0.55)
-        c.add('<rect x="%s" y="%s" width="10" height="10" %s/>' % (f(868), f(y - 17), fo(acc, 1)))
-    elif style == "trace":
-        c.text(x, y, text, size, ink, kind, weight, ls=ls)
-        x0 = x + w + 26
-        d = "M%s,%s h60 l24,-14 h%s" % (f(x0), f(y - 12), f(860 - x0 - 84))
-        L = 860 - x0 + 10
-        name, cls = c.uid("k"), c.uid("a")
-        c.keyframes(name, "to{stroke-dashoffset:0}")
-        c.anim_class(cls, "stroke-dasharray:%s;stroke-dashoffset:%s;animation:%s 1.2s ease-out .1s forwards" % (f(L), f(L), name))
-        gl = c.glow(2, acc, 0.6)
-        c.add('<path d="%s" fill="none" %s class="%s" stroke-linejoin="round" filter="%s"/>' % (d, so(acc, 0.9, 2), cls, gl))
-        c.add('<circle cx="%s" cy="%s" r="4.5" %s/><circle cx="%s" cy="%s" r="2" %s/>' % (
-            f(866), f(y - 26), fo(acc, 1), f(866), f(y - 26), fo(bg, 1)))
-    elif style == "chain":
-        pw = w + 30
-        c.rect(x - 14, y - 38, pw, 52, acc, 0.16 if dark else 0.14, 6)
-        c.add('<rect x="%s" y="%s" width="%s" height="52" rx="6" fill="none" %s/>' % (f(x - 14), f(y - 38), f(pw), so(acc, 0.9, 1.8)))
-        c.text(x, y, text, size, ink, kind, weight, ls=ls)
-        cx = x + pw + 4
-        cls = M._opacity_class(c, "0%,100%{opacity:.35}50%{opacity:1}", 3)
-        i = 0
-        while cx < 860:
-            c.add('<rect x="%s" y="%s" width="26" height="14" rx="7" fill="none" %s class="%s" style="animation-delay:-%ss"/>' % (
-                f(cx), f(y - 19), so(acc, 0.9, 2), cls, f(i * 0.3)))
-            cx += 22
-            i += 1
-    elif style == "glow":
-        gl = c.glow(6, acc, 0.9 if dark else 0.3)
-        c.text(x, y, text, size, ink if not dark else lighten(acc, 0.55), kind, weight, ls=ls, extra='filter="%s"' % gl)
-        g = c.lin_grad([(0, acc, 0.95), (1, acc2, 0)], 0, 0, 1, 0)
-        c.add('<rect x="%s" y="%s" width="%s" height="3" rx="1.5" fill="%s"/>' % (f(x + w + 24), f(y - 14), f(860 - x - w - 24), g))
-    elif style == "plate":
-        # brass / engraved nameplate
-        pw = w + 44
-        g = c.lin_grad([(0, lighten(acc, 0.25), 1), (1, darken(acc, 0.25), 1)], 0, 0, 0, 1)
-        c.add('<rect x="%s" y="%s" width="%s" height="54" rx="4" fill="%s" %s/>' % (f(x - 20), f(y - 39), f(pw), g, so(darken(acc, 0.5), 0.9, 1.5)))
-        for sx in (x - 10, x - 20 + pw - 10):
-            c.add('<circle cx="%s" cy="%s" r="3.5" %s/>' % (f(sx), f(y - 12), fo(darken(acc, 0.55), 1)))
-        c.text(x + 2, y, text, size, darken(acc, 0.75), kind, weight, ls=ls)
-        c.line(x + pw - 6, y - 12, 872, y - 12, acc, 0.8, 2)
-    elif style == "hazard" or style == "band":
-        c.text(x, y, text, size, ink, kind, weight, ls=ls)
-        M.chevrons(c, p, box, y - 12, 4, acc if style == "hazard" else (bg if dark else p["bg"]), 12)
-    elif style == "ribbon":
-        # a tapered banner strip behind the label
-        c.poly([(x - 20, y - 36), (x + w + 34, y - 36), (x + w + 22, y - 12), (x + w + 34, y + 12), (x - 20, y + 12)], acc, 1.0)
-        c.text(x, y, text, size, bg if contrast(bg, acc) > contrast(ink, acc) else ink, kind, weight, ls=ls)
-        c.line(x + w + 50, y - 12, 872, y - 12, acc, 0.5, 1.5)
-    else:  # rule
-        c.text(x, y, text, size, ink, kind, weight, ls=ls)
-        M.draw_line(c, p, x + w + 22, y - 12, 872, y - 12, acc, 1.6, 1.0, 0.1, 0.75)
-        orn = hs.get("ornament")
-        if orn:
-            _ornament(c, p, orn, 872 - 10, y - 12, acc)
-    return c.render()
-
-
 def _ornament(c, p, kind, cx, cy, col):
-    """Small motif-shaped punctuation at the end of a header rule."""
+    """Small motif-shaped punctuation beside a rule."""
     if kind == "drop":
         c.path("M%s,%s c-6,10 -8,14 -8,18 a8,8 0 0 0 16,0 c0,-4 -2,-8 -8,-18 Z" % (f(cx), f(cy - 12)), col, 0.95)
     elif kind == "flake":
@@ -347,9 +221,8 @@ def _ornament(c, p, kind, cx, cy, col):
 def _hem(c, p, h, depth=44):
     """Fade the last few units to the page ground.
 
-    The motif pieces are separate images stacked against the drawn page, and the drawn
-    page is a flat p["bg"]. Without this the hero's warm glow stopped dead at its own
-    bottom edge and the join read as a band across the page.
+    The statement strip below the hero starts on a flat p["bg"], and a glow that ran to
+    the hero's own bottom edge would show as a band where the two images meet.
     """
     g = c.lin_grad([(0, p["bg"], 0), (1, p["bg"], 1)], x1=0, y1=0, x2=0, y2=1)
     c.add('<rect x="0" y="%s" width="900" height="%s" fill="%s"/>'
@@ -364,10 +237,7 @@ def signoff(theme, variant):
     hs = theme.get("header", {})
     c = Canvas(SIGN_H, text, seed="%s:%s:signoff" % (theme["slug"], variant))
     box = (0, 0, 900, SIGN_H)
-    # Vertical, not horizontal. This band sits directly on top of the drawn contact
-    # slice, which is a flat p["bg"]. A left-to-right gradient leaves the bottom edge at
-    # bg2 on one side and bg on the other, and the join showed as a step across the page.
-    # Ending the gradient at bg means the two images meet on the same colour.
+    # Vertical, so the strip ends on the look's flat ground along its whole lower edge.
     M.gradient_bg(c, p, box, top=p["bg2"], bottom=p["bg"])
     kind = hs.get("font", "mono")
     size, w, _ = fit(text, kind, 700, 500, 42)
@@ -381,15 +251,7 @@ def signoff(theme, variant):
 
 
 def build_theme(theme):
-    """The two motif pieces, {filename: svg}.
-
-    The section headings used to be built here too. The drawn page sets its own section
-    bands now, in the same type and rhythm as the rest of the composition, so a separate
-    heading image would only be a second style competing with it.
-
-    The hero and the sign-off stayed, because flattening them into the page cost them
-    their motifs: the embers, the glow, the ornament beside the rule. Those two are the
-    page's only real ornament and they were worse for being redrawn plainly."""
+    """The hero and the sign-off in both schemes, {filename: svg}."""
     out = {}
     for v in ("dark", "light"):
         out["hero-%s.svg" % v] = hero(theme, v)

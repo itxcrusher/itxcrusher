@@ -12,7 +12,7 @@ inside an <img>-loaded SVG by any engine, so nothing here may flash hard or loop
 import math
 
 from .svg import (f, fo, so, mix, lighten, darken, pts, smooth_path, ridge, wave_path,
-                  polar, arc)
+                  polar)
 
 
 def _dark(p):
@@ -1116,28 +1116,6 @@ def cursor(c, p, x, y, w=20, h=44, colour=None, period=1.1):
     c.add('<rect x="%s" y="%s" width="%s" height="%s" %s class="%s"/>' % (f(x), f(y), f(w), f(h), fo(col, 0.95), cls))
 
 
-def draw_line(c, p, x1, y1, x2, y2, colour=None, sw=2, dur=1.1, delay=0.15, op=1.0):
-    """A rule that draws itself in once on load."""
-    col = colour or p["acc"]
-    L = math.hypot(x2 - x1, y2 - y1)
-    name, cls = c.uid("k"), c.uid("a")
-    c.keyframes(name, "to{stroke-dashoffset:0}")
-    c.anim_class(cls, "stroke-dasharray:%s;stroke-dashoffset:%s;animation:%s %ss cubic-bezier(.2,.7,.3,1) %ss forwards" % (
-        f(L), f(L), name, f(dur), f(delay)))
-    c.add('<line x1="%s" y1="%s" x2="%s" y2="%s" %s stroke-linecap="round" class="%s"/>' % (
-        f(x1), f(y1), f(x2), f(y2), so(col, op, sw), cls))
-
-
-def reveal_clip(c, x, y, w, h, dur=0.9, delay=0.2):
-    """Returns an attribute string: clip-path that widens once from 0 to w (typewriter-ish)."""
-    cid = c.uid("c")
-    name, cls = c.uid("k"), c.uid("a")
-    c.defs_add('<clipPath id="%s"><rect class="%s" x="%s" y="%s" width="0" height="%s"/></clipPath>' % (cid, cls, f(x), f(y), f(h)))
-    c.keyframes(name, "to{width:%spx}" % f(w))
-    c.anim_class(cls, "animation:%s %ss steps(24) %ss forwards" % (name, f(dur), f(delay)))
-    return 'clip-path="url(#%s)"' % cid
-
-
 def hexgrid(c, p, box, size=26, colour=None, op=0.18):
     x, y, w, h = box
     col = colour or p["acc"]
@@ -1156,19 +1134,6 @@ def oscilloscope(c, p, box, yy, colour=None, amp=18, period=90):
     inner = '<path d="%s" fill="none" %s filter="%s"/>' % (d, so(col, 0.95, 2), gl)
     loop_translate(c, inner, period, 0, 2.2, box)
 
-
-def wires(c, p, box, n=5, colour=None):
-    x, y, w, h = box
-    col = colour or p["acc2"]
-    r = c.rng
-    parts = []
-    for i in range(n):
-        x0, x1 = r.uniform(x, x + w * 0.4), r.uniform(x + w * 0.6, x + w)
-        y0, y1 = r.uniform(y, y + h * 0.3), r.uniform(y, y + h * 0.3)
-        sag = r.uniform(40, 120)
-        parts.append('<path d="M%s,%s Q%s,%s %s,%s" fill="none" %s/>' % (
-            f(x0), f(y0), f((x0 + x1) / 2), f(max(y0, y1) + sag), f(x1), f(y1), so(col, 0.7, 2)))
-    c.add("<g>" + "".join(parts) + "</g>")
 
 
 def window_chrome(c, p, box, colour=None, inset=8, rx=10):

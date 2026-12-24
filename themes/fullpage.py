@@ -81,13 +81,11 @@ def _balanced(pieces, kind, weight, size, maxw):
 def break_word(word, kind, weight, size, maxw):
     """Split one word that is wider than the line into lines that fit.
 
-    A phone column is 244 units, and a repository name, an email address, an
-    owner/repo path or the clone URL in the callout's commands can be wider than that
-    on its own at the page's smallest size.
-    Shrinking it below the scale is what the size floor exists to prevent, so it breaks
-    where a reader expects instead: at a slash or before an at sign first, then after a
-    hyphen or before a dot, and only a piece with no such place left falls back to
-    characters."""
+    A phone column is 244 units, and a repository name, an email address or an owner/repo
+    path can be wider than that on its own at the page's smallest size. Shrinking it below
+    the scale is what the size floor exists to prevent, so it breaks where a reader
+    expects instead: at a slash or before an at sign first, then after a hyphen or before
+    a dot, and only a piece with no such place left falls back to characters."""
     def fits(s):
         return width(s, kind, weight, size) <= maxw
     lines = []
@@ -168,10 +166,8 @@ def ambient_spec(theme):
 
 
 def family_geom(family, base):
-    """How a family shapes a box. The pills already differ by family; until now every
-    card and callout was the same rounded rectangle with the same rail, so 47 looks
-    shared one silhouette. radius, rail width, and whether tech corner ticks are drawn.
-    """
+    """How a family shapes a box: corner radius, rail width, and whether tech corner
+    ticks are drawn."""
     if family == "gritty":
         return 0, max(4, base / 4.0), False
     if family == "nature":
@@ -190,14 +186,11 @@ def allowed_sizes(base):
 
 
 class Flow:
-    def __init__(self, theme, variant, band, edge_pos=None):
+    def __init__(self, theme, variant, band):
         from themes.catalog import BODY
         from themes.render import palette
         self.t = theme
         self.body = BODY.get(theme["slug"], {})
-        # Which outer edge of the page this slice owns, for themes framed by an edge
-        # treatment: "top" on the first drawn slice, "bottom" on the last.
-        self.edge_pos = edge_pos
         # Through render.palette, not theme[variant] raw: it stamps the variant into the
         # dict (motifs test _dark(p) with it) and fills the muted/acc2 defaults.
         self.p = palette(theme, variant)
@@ -240,18 +233,6 @@ class Flow:
         self.y = y + size * 0.32
         return y
 
-    def run(self, segments, size):
-        """One line built from (text, colour, weight, kind) segments, measured end to
-        end. This is how a line gets two colours: SVG has no spans, only positions."""
-        y = self.y + size
-        x = self.x
-        for txt, colour, weight, kind in segments:
-            k = kind or self.font
-            self.fg.append(lambda c, txt=txt, x=x, y=y, colour=colour, weight=weight, k=k:
-                           c.text(x, y, txt, size, colour, k, weight))
-            x += width(txt, k, weight, size)
-        self.y = y + size * 0.32
-
     def lines(self, s, size, colour, weight=400):
         """A heading or a label that may not fit on one line. It breaks the way wrap()
         does but each line is drawn with text(), so a heading that fits produces exactly
@@ -259,9 +240,9 @@ class Flow:
         continues on the next line instead of running off the canvas.
 
         A heading that needs more lines is balanced: set at the narrowest width that keeps
-        the same number of lines, so it does not strand its last word alone ("real?" on
-        a phone). That is only done when every word fits on a line by itself, so it
-        never breaks inside a word that the plain wrap kept whole."""
+        the same number of lines, so it does not strand its last word alone on a phone.
+        That is only done when every word fits on a line by itself, so it never breaks
+        inside a word that the plain wrap kept whole."""
         out = break_lines(s, self.font, weight, size, self.inner)
         words = s.split()
         if len(out) > 1 and all(width(w, self.font, weight, size) <= self.inner for w in words):
@@ -288,12 +269,6 @@ class Flow:
             self.y = y + (step - size)
         return len(lines)
 
-    def paras(self, items, size, colour, weight=400):
-        for i, para in enumerate(items):
-            if i:
-                self.space(size * 0.75)
-            self.wrap(para, size, colour, weight)
-
     def box(self, top, bot, tint, rail=True):
         rx, rail_w, ticks = family_geom(self.t["family"], self.base)
         ground = mix(self.p["bg"], self.p["bg2"], tint)
@@ -316,18 +291,6 @@ class Flow:
 
     # -- blocks -------------------------------------------------------------------
 
-    def hero(self, name, handle):
-        self.space(self.pad * 1.2)
-        size = self._fit(name, 700, self.s["hero"], self.inner, self.s["sub"])
-        self.text(name, size, self.p["ink"], 700)
-        self.space(self.base * 0.1)
-        self.text(handle, self.s["head"], self.p["acc"], 700)
-        self.space(self.base * 0.35)
-        y = self.y
-        self.bg.append(lambda c: c.line(self.x, y, self.x + self.inner * 0.42, y,
-                                        self.p["acc"], 0.8, max(2, self.base / 9.0)))
-        self.space(self.base * 1.1)
-
     def _section_label(self, label):
         style = self.t["header"].get("style", "rule")
         if self.t["header"].get("case") == "upper":
@@ -344,12 +307,9 @@ class Flow:
     def section(self, label, size=None, frac=0.72):
         """A section heading in the theme's own register.
 
-        The catalog has always carried header.style and header.case; the retired heading
-        images honoured them and the first drawn page did not, which is a big part of why
-        47 looks felt like one design wearing different colours. prompt themes get a
-        shell prompt and a blinking cursor, bracket themes get HUD brackets, hazard
-        themes get a striped rule, plate themes set the label on a filled block, glow
-        themes glow (dark only; on light, density does the work, per R14's philosophy)."""
+        Prompt themes get a shell prompt and a blinking cursor, bracket themes get HUD
+        brackets, hazard themes get a striped rule, plate themes set the label on a filled
+        block, and glow themes glow in dark mode only."""
         style = self.t["header"].get("style", "rule")
         shown = self._section_label(label)
         ls = self.base * 0.09 if self.t["header"].get("case") == "upper" else 0
@@ -424,156 +384,6 @@ class Flow:
                 c.add("</g>")))
         self.space(self.base * 0.5)
 
-    def note(self, title, body, lines, after):
-        """The trust block: a callout the theme owns, instead of GitHub's fixed colour.
-        Terminal-voiced themes (catalog BODY note="terminal") draw it as a window: a
-        title bar with the three lights, the title as the window name, and the command
-        area as the screen."""
-        if self.body.get("note") == "terminal":
-            return self._note_terminal(title, body, lines, after)
-        top = self.y
-        pad = self.base * 0.85
-        inset = self._inset()
-        self.y += pad
-        sx, si = self.x, self.inner
-        self.x += inset
-        self.inner -= inset + pad
-        self.lines(title, self.s["lead"], self.p["acc"], 700)
-        self.space(self.base * 0.15)
-        self.wrap(body, self.s["micro"], self.p["ink"])
-        self.space(self.base * 0.4)
-        ctop = self.y
-        cpad = self.base * 0.5
-        self.y += cpad
-        mono = self.s["micro"]
-        avail = self.inner - cpad * 2
-        bx, bw = self.x, self.inner  # the inset, bound now
-        last_end = None
-        indent = width("  ", "mono", 400, mono)
-        cursor = self.font == "mono"
-        for k, ln in enumerate(lines):
-            # The last command carries the blinking cursor, so it leaves the cursor room
-            # inside the box.
-            room = avail - (mono * 0.9 if cursor and k == len(lines) - 1 else 0)
-            if width(ln, "mono", 400, mono) <= room:
-                pieces = [ln]  # exactly as written, spacing included
-            else:
-                # At the spaces first, so a command never splits inside a word on a
-                # phone, and the later lines indented, so they read as the same command
-                # and not as the next one to type.
-                pieces = break_lines(ln, "mono", 400, mono, room - indent) or [""]
-            for i, piece in enumerate(pieces):
-                y = self.y + mono
-                px = bx + cpad + (indent if i else 0)
-                self.fg.append(lambda c, piece=piece, y=y, px=px:
-                               c.text(px, y, piece, mono, self.p["ink"], "mono", 400))
-                last_end = (px + end_of(piece, "mono", 400, mono), y)
-                self.y = y + mono * 0.55
-        if last_end and cursor:
-            # The command box belongs to a terminal-voiced theme, so it gets the one
-            # blinking cursor on the page: a single live point, not scattered effects.
-            cx2, cy2 = last_end
-            self.fg.append(lambda c: M.cursor(c, self.p, cx2 + mono * 0.4,
-                                              cy2 - mono * 0.8, max(3, mono * 0.5),
-                                              mono, self.p["acc"]))
-        self.y += cpad
-        cbot = self.y
-        cground = mix(self.p["bg"], "#000000", 0.35) if self.variant == "dark" \
-            else mix(self.p["bg"], "#ffffff", 0.55)
-        self.bg.append(lambda c: c.rect(bx, ctop, bw, cbot - ctop, cground, 1,
-                                        self.base * 0.15))
-        self.space(self.base * 0.4)
-        self.wrap(after, self.s["micro"], self.p["muted"])
-        self.x, self.inner = sx, si
-        self.y += pad
-        self.box(top, self.y, 0.7)
-        self.space(self.base * 0.5)
-
-    def _note_terminal(self, title, body, lines, after):
-        top = self.y
-        bar = self.base * 1.5
-        pad = self.base * 0.95
-        # The title is the window's name, after the three lights, while it fits there on
-        # one line. A title bar does not wrap, and below it the title would run off the
-        # canvas (it does on a phone), so then the bar keeps only its lights and the
-        # title opens the window instead, set the way note() sets it.
-        tx = self.x + self.base * (0.8 + 3 * 0.75) + self.base * 0.5
-        in_bar = (tx + width(title, "mono", 700, self.s["micro"])
-                  <= self.x + self.inner - self.base * 0.8)
-        self.y += bar + pad * 0.6
-        sx, si = self.x, self.inner
-        self.x += pad
-        self.inner -= pad * 2
-        if not in_bar:
-            self.lines(title, self.s["lead"], self.p["acc"], 700)
-            self.space(self.base * 0.15)
-        self.wrap(body, self.s["micro"], self.p["ink"])
-        self.space(self.base * 0.4)
-        ctop = self.y
-        cpad = self.base * 0.5
-        self.y += cpad
-        mono = self.s["micro"]
-        avail = self.inner - cpad * 2 - width("$ ", "mono", 700, mono)
-        bx, bw = self.x, self.inner  # the inset, bound now
-        last_end = None
-        for k, ln in enumerate(lines):
-            first = True
-            # The last command leaves room for the cursor, and a command that fits is
-            # drawn exactly as written, spacing included.
-            room = avail - (mono * 0.9 if k == len(lines) - 1 else 0)
-            pieces = ([ln] if width(ln, "mono", 400, mono) <= room
-                      else break_lines(ln, "mono", 400, mono, room) or [""])
-            for piece in pieces:
-                y = self.y + mono
-                px = self.x + cpad
-                if first:
-                    self.fg.append(lambda c, y=y, px=px: c.text(px, y, "$", mono,
-                                                                self.p["acc"], "mono", 700))
-                    first = False
-                # Every line of a command starts after the prompt, so a wrapped command's
-                # later lines hang under its first word, not under the $ that starts the
-                # next command.
-                px += width("$ ", "mono", 700, mono)
-                self.fg.append(lambda c, piece=piece, y=y, px=px:
-                               c.text(px, y, piece, mono, self.p["ink"], "mono", 400))
-                last_end = (px + end_of(piece, "mono", 400, mono), y)
-                self.y = y + mono * 0.55
-        if last_end:
-            cx2, cy2 = last_end
-            self.fg.append(lambda c: M.cursor(c, self.p, cx2 + mono * 0.4,
-                                              cy2 - mono * 0.8, max(3, mono * 0.5),
-                                              mono, self.p["acc"]))
-        self.y += cpad
-        cbot = self.y
-        screen = mix(self.p["bg"], "#000000", 0.4) if self.variant == "dark"             else mix(self.p["bg"], "#ffffff", 0.6)
-        self.bg.append(lambda c: c.rect(bx, ctop, bw, cbot - ctop, screen, 1,
-                                        self.base * 0.12))
-        self.space(self.base * 0.4)
-        self.wrap(after, self.s["micro"], self.p["muted"])
-        self.x, self.inner = sx, si
-        self.y += pad
-        bot = self.y
-        rx, _rail, _t = family_geom(self.t["family"], self.base)
-        chrome = mix(self.p["bg"], self.p["bg2"], 0.9)
-        ground = mix(self.p["bg"], self.p["bg2"], 0.55)
-        self.bg.append(lambda c: c.rect(self.x, top, self.inner, bot - top, ground, 1, rx))
-        self.bg.append(lambda c: c.rect(self.x, top, self.inner, bar, chrome, 1, rx))
-        self.bg.append(lambda c: c.rect(self.x, top + bar * 0.75, self.inner, bar * 0.25,
-                                        chrome, 1))
-        self.bg.append(lambda c: c.add(
-            '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="none" %s/>'
-            % (f(self.x + 0.75), f(top + 0.75), f(self.inner - 1.5), f(bot - top - 1.5),
-               f(max(0, rx - 0.75)), so(self.p["acc"], 0.45, 1.4))))
-        r = max(2.5, self.base * 0.18)
-        for i, lamp in enumerate(("#ff5f57", "#febc2e", "#28c840")):
-            self.bg.append(lambda c, i=i, lamp=lamp: c.circle(
-                self.x + self.base * (0.8 + i * 0.75), top + bar / 2, r, lamp, 0.9))
-        if in_bar:
-            ty = top + bar / 2 + self.s["micro"] * 0.36
-            self.fg.append(lambda c: c.text(tx, ty, title, self.s["micro"],
-                                            self.p["muted"], "mono", 700))
-        self.space(self.base * 0.5)
-
     def pill(self, label, x, y, filled):
         s = self.s["micro"]
         padx = self.base * 0.48
@@ -622,87 +432,25 @@ class Flow:
         _rx, rail_w, _t = family_geom(self.t["family"], self.base)
         return self.base * 0.85 + rail_w
 
-    def card(self, name, desc, meta, index=0):
-        """One repository. The name line leads with the theme's row register, another
-        piece of catalogued personality (text.rows) that died in the rewrite: numbered
-        themes count their work like operations, ls themes prefix mode bits, tasks
-        themes tick a box, quotes themes speak in blockquotes (their rail is the quote
-        bar, so they carry no marker)."""
-        rows = self.t["text"].get("rows", "list")
-        top = self.y
-        pad = self.base * 0.7
-        inset = self._inset()
-        self.y += pad
-        sx, si = self.x, self.inner
-        self.x += inset
-        self.inner -= inset + pad * 1.1
-        mark = ""
-        if rows == "numbered":
-            mark = "%02d " % index
-        elif rows == "ls":
-            mark = "drwxr-xr-x "
-        elif rows == "tasks":
-            mark = "[x] "
-        msize = self.s["micro"]
-        if mark and width(mark, "mono", 500, msize) > self.inner / 3.0:
-            # On a phone the ls mode bits take nearly half the line and would push every
-            # name onto two or three lines, so they sit above the name instead, and the
-            # name keeps the whole width. The mark is the same width on every card, so
-            # the whole page makes the same choice.
-            y = self.y + msize
-            cx0 = self.x  # inset, bound now
-            self.fg.append(lambda c, mark=mark, y=y, cx0=cx0: c.text(
-                cx0, y, mark.rstrip(), msize, self.p["muted"], "mono", 500))
-            self.y = y + msize * 0.32
-            self.lines(name, self.s["lead"], self.p["acc"], 700)
-        elif mark:
-            y = self.y + self.s["lead"]
-            cx0 = self.x  # inset, bound now
-            self.fg.append(lambda c, mark=mark, y=y, cx0=cx0: c.text(
-                cx0, y - (self.s["lead"] - msize) * 0.35, mark.rstrip() + " ",
-                msize, self.p["muted"], "mono", 500))
-            moff = width(mark, "mono", 500, msize)
-            # A name too long for its line continues under itself, not under the mark,
-            # so it still reads as one name and the mark stays a marker.
-            for ln in break_lines(name, self.font, 700, self.s["lead"], self.inner - moff):
-                y = self.y + self.s["lead"]
-                self.fg.append(lambda c, ln=ln, y=y, moff=moff, cx0=cx0: c.text(
-                    cx0 + moff, y, ln, self.s["lead"], self.p["acc"], self.font, 700))
-                self.y = y + self.s["lead"] * 0.32
-        else:
-            self.lines(name, self.s["lead"], self.p["acc"], 700)
-        self.space(self.base * 0.08)
-        self.wrap(desc, self.s["micro"], self.p["ink"])
-        self.space(self.base * 0.12)
-        self.lines(meta, self.s["micro"], self.p["muted"], 500)
-        self.x, self.inner = sx, si
-        self.y += pad
-        self.box(top, self.y, 0.42)
-        self.space(self.base * 0.42)
-
     def render(self, title, desc=None, ambient=True):
         """ambient=False leaves out the look's weather: a small card stays a few KB
         instead of twenty, which is what lets a page of a dozen cards fit the budget."""
         h = int(round(self.y + self.pad))
         c = Canvas(h, title, seed="%s:%s:%s:page" % (self.t["slug"], self.variant, self.key),
                    w=self.w, min_font=min(self.s.values()), desc=desc)
-        if not ambient:
-            c.add('<rect x="0" y="0" width="%s" height="%s" fill="%s"/>' % (f(self.w), f(h), self.p["bg"]))
-            for op_ in self.bg:
-                op_(c)
-            for op_ in self.fg:
-                op_(c)
-            return c.render()
-        # Flat, not a gradient. The page is three separate images stacked with no gap, and
-        # a gradient restarts inside each one, so the joins showed as lighter horizontal
-        # bands across the page. A single ground makes the seams disappear; the depth comes
-        # from the panels and cards drawn on top of it.
+        # A flat ground, so nothing shows where one image ends and the next begins.
         c.add('<rect x="0" y="0" width="%s" height="%s" fill="%s"/>' % (f(self.w), f(h), self.p["bg"]))
-        # The theme's weather continues behind the page at low opacity: the same rain,
-        # stars or embers the hero opens with, quiet enough that the prose stays the
-        # loudest thing. This is what stops the body reading as a flat grey document
-        # pinned under a decorated banner. Edges stay exactly bg (the layer is faded,
-        # never the ground), so the seam-free stacking is untouched.
+        if ambient:
+            self._weather(c, h)
+        for op_ in self.bg:
+            op_(c)
+        for op_ in self.fg:
+            op_(c)
+        return c.render()
+
+    def _weather(self, c, h):
+        """The look's own rain, stars or embers, faint enough that the words stay the
+        loudest thing on the piece."""
         if "ambient" in self.body:
             name, kw = self.body["ambient"][0], dict(self.body["ambient"][1])
         else:
@@ -714,24 +462,3 @@ class Flow:
         except TypeError:
             getattr(M, name)(c, self.p, (0, 0, self.w, h))
         c.add("</g>")
-        for op_ in self.bg:
-            op_(c)
-        for op_ in self.fg:
-            op_(c)
-        edge = self.body.get("edge")
-        if edge and self.edge_pos:
-            eh = max(6, self.base * 0.5)
-            ey = 0 if self.edge_pos == "top" else h - eh
-            if edge == "hazard":
-                M.hazard(c, self.p, (0, 0, self.w, 0), ey, eh, stripe=self.base * 0.7)
-            elif edge == "rivets":
-                c.rect(0, ey, self.w, eh, mix(self.p["bg"], self.p["bg2"], 0.9), 1)
-                step = self.base * 2.2
-                x = step / 2
-                cy = ey + eh / 2
-                while x < self.w:
-                    c.circle(x, cy, max(1.5, self.base * 0.11), self.p["muted"], 0.8)
-                    x += step
-            elif edge == "letterbox":
-                c.rect(0, ey, self.w, eh * 1.6 if False else eh, "#000000", 1)
-        return c.render()
