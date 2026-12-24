@@ -189,7 +189,7 @@ def build_cards(theme, statement, layout):
 
 def picture(directory, stem, alt, base="./"):
     """Eight sources: four viewport bands times two colour schemes, narrowest first.
-    base is "./" for a committed piece, or the output branch URL for a published one."""
+    base is "./" for a committed piece, or the version's URL on the cards branch."""
     parts = ["<picture>"]
     for key, media, _w, _s in BANDS:
         dark = "(prefers-color-scheme: dark)" + ((" and " + media) if media else "")

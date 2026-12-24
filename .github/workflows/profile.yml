@@ -6,7 +6,9 @@ name: profile
 #
 # Two branches hold what the page shows and this one does not:
 #   cards    every theme's cards, one folder per version. Only ever added to.
-#   output   today's snake. One commit, replaced on every run.
+#   output   today's snake. One commit, replaced on every run from main.
+# A run from another branch adds that branch's cards and commits its README there. It
+# changes nothing the live page shows.
 # There is no push trigger: this workflow pushes to main itself.
 
 on:
@@ -106,6 +108,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: push the snakes to the output branch
+        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           # Orphan force-push keeps the output branch at exactly one commit, so a daily

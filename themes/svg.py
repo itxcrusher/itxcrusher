@@ -143,11 +143,10 @@ def fit(text, kind, weight, max_w, max_size, min_size=MIN_FONT, ls=0.0):
 
 class Canvas:
     def __init__(self, h, title, seed="", desc=None, w=W, min_font=MIN_FONT):
-        # Width and the type floor are parameters because badges are a different
-        # contract from the banner art. A banner is width="100%", so GitHub scales it
-        # with the README column (846px down to 238px measured) and its type has to
-        # survive that. A badge is height-pinned and narrower than the narrowest
-        # column, so it renders 1:1 everywhere and 14 units means 14 pixels.
+        # Width and the type floor are parameters because the header and sign-off are one
+        # drawing for every screen, scaled with the README column (846px down to 238px
+        # measured), so their type has to survive that. The cards and the tools band are
+        # drawn once per viewport band, each with its own width and smallest size.
         self.w, self.h = w, h
         self.min_font = min_font
         self.title = title

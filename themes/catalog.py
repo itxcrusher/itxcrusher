@@ -7,7 +7,7 @@ entry that is not marked disabled=True.
 Palette keys per variant: bg, bg2 (gradient end), ink (type), muted (secondary type),
 acc (primary accent), acc2 (secondary accent).
 """
-from .svg import mix, lighten, darken, contrast
+from .svg import mix, darken, contrast
 
 FAMILIES = {
     "tech": "Tech",

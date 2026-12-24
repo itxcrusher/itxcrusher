@@ -1,6 +1,6 @@
 # The looks
 
-My profile wears a different look each day, picked from the 47 below by `.github/workflows/profile.yml` at 03:17 UTC, and never the same as yesterday. A look sets the header art, the cards, the type, the colours of the contribution snake and the sign-off. The words on the cards stay the same.
+My profile wears a different look each day, picked from the 47 below by `.github/workflows/profile.yml`, and never the same as yesterday. A look sets the header art, the cards, the type, the colours of the contribution snake and the sign-off. The words on the cards stay the same.
 
 ## Tech
 

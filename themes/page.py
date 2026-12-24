@@ -42,7 +42,7 @@ LAYOUT = [
      "Confirms Shopify cash-on-delivery orders on WhatsApp before they ship.",
      "https://apps.shopify.com/codwatchdog"),
     ("card", "reviewurlqr", "Product", "reviewurlqr",
-     "Free tools for getting more Google reviews.", "https://reviewurlqr.com"),
+     "Free tools for asking customers for Google reviews.", "https://reviewurlqr.com"),
     ("card", "taggant", "Open source, early preview", "taggant",
      "Connects printed products and artwork to experiences that run in the browser.",
      GH + "taggant"),

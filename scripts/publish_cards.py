@@ -46,31 +46,47 @@ def _force_remove(func, path, _exc):
     func(path)
 
 
+def fetch_tip(work, version):
+    """Fetch the branch's folder names without any file contents. Returns (tip, whether
+    this version is in it); the tip is None while the branch does not exist."""
+    if not git(work, "ls-remote", "--heads", "origin", BRANCH).stdout.strip():
+        return None, False
+    git(work, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", BRANCH)
+    return (git(work, "rev-parse", "FETCH_HEAD").stdout.strip(),
+            bool(git(work, "ls-tree", "FETCH_HEAD", version).stdout.strip()))
+
+
 def publish(remote, version, draw):
     """Add <version>/ to the branch. Returns False when it is already there."""
     work = tempfile.mkdtemp(prefix="cards-")
     try:
         git(work, "init", "-q")
+        # Background housekeeping would still hold files when the folder is removed below.
+        git(work, "config", "gc.auto", "0")
+        git(work, "config", "maintenance.auto", "false")
         git(work, "remote", "add", "origin", remote)
-        heads = git(work, "ls-remote", "--heads", "origin", BRANCH).stdout
-        git(work, "symbolic-ref", "HEAD", "refs/heads/" + BRANCH)
-        if heads.strip():
-            # Names only, no file contents: enough to see which versions exist and to add
-            # one beside them.
-            git(work, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", BRANCH)
-            if git(work, "ls-tree", "FETCH_HEAD", version).stdout.strip():
-                return False
-            git(work, "update-ref", "refs/heads/" + BRANCH, "FETCH_HEAD")
-            git(work, "read-tree", "HEAD")
+        tip, there = fetch_tip(work, version)
+        if there:
+            return False
+        if tip:
+            git(work, "read-tree", tip)
         draw(work)
         git(work, "add", version)
         who = []
         if os.environ.get("GITHUB_ACTIONS"):
             who = ["-c", "user.name=github-actions[bot]",
                    "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
-        git(work, *who, "commit", "-q", "-m", "cards %s" % version)
+        # write-tree and commit-tree, because `git commit` would download the contents of
+        # every version already on the branch.
+        tree = git(work, "write-tree", "--missing-ok").stdout.strip()
+        commit = git(work, *who, "commit-tree", tree, *(["-p", tip] if tip else []),
+                     "-m", "cards %s" % version).stdout.strip()
         # No force. If the branch moved meanwhile the push is refused and nothing is lost.
-        git(work, "push", "-q", "origin", BRANCH)
+        push = git(work, "push", "-q", "origin", "%s:refs/heads/%s" % (commit, BRANCH), check=False)
+        if push.returncode != 0:
+            if fetch_tip(work, version)[1]:
+                return False  # another run published the same version first
+            raise SystemExit("git push failed: %s" % push.stderr.strip()[-600:])
         return True
     finally:
         if sys.version_info >= (3, 12):
@@ -80,18 +96,24 @@ def publish(remote, version, draw):
 
 
 def wait_until_served(url, tries=20, pause=10):
-    """raw.githubusercontent.com can answer 404 for a file pushed seconds ago, and a page
-    that points at it then shows a broken image. The query string keeps that 404 out of
-    the cache the page itself will be served from."""
-    for i in range(tries):
+    """raw.githubusercontent.com can answer 404 for a file pushed seconds ago, and keeps
+    that answer for about a minute. A page that points at the file then shows a broken
+    image. Only a 404 that lasts is a failure: a rate limit or a server error says nothing
+    about the file."""
+    missing = False
+    for _ in range(tries):
         try:
-            req = urllib.request.Request("%s?t=%d" % (url, time.time()),
-                                         headers={"User-Agent": "itxcrusher-cards"})
+            req = urllib.request.Request(url, headers={"User-Agent": "itxcrusher-cards"})
             urllib.request.urlopen(req, timeout=15).read()
             return
+        except urllib.error.HTTPError as e:
+            missing = e.code in (404, 410)
         except (urllib.error.URLError, OSError):
-            time.sleep(pause)
-    raise SystemExit("published, but %s is still not served after %d s" % (url, tries * pause))
+            missing = False
+        time.sleep(pause)
+    if missing:
+        raise SystemExit("published, but %s is still not served after %d s" % (url, tries * pause))
+    print("published, but GitHub could not be asked whether it serves them yet")
 
 
 def main():
@@ -103,7 +125,7 @@ def main():
     added = publish(args.remote, version,
                     lambda out: page_art.write_cards(out, page.STATEMENT, page.LAYOUT))
     print("cards %s: %s" % (version, "published" if added else "already published"))
-    if not args.no_wait:
+    if added and not args.no_wait:
         wait_until_served("%s%s/index.json" % (page.CARDS_BRANCH, version))
 
 

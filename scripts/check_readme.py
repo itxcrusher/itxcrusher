@@ -50,10 +50,8 @@ THEME_INDEX = "assets/index.json"
 
 OWN_BRANCHES = (OUTPUT_BRANCH, CARDS_BRANCH)
 NAME = "Muhammad Hassaan Javed"
-# The GitHub display name is not the legal name. It was the codename until the owner
-# renamed the account "Hassaan" on 2026-12-08. Each of these is a known identity for
-# this account, and anything else means the field was changed by accident or by
-# someone else.
+# The names the GitHub account may show. Anything else means the field was changed by
+# accident or by someone else.
 ACCEPTED_ACCOUNT_NAMES = {"Hassaan", "CRUSHER", "Muhammad Hassaan Javed"}
 
 # R3: the page must still say who this is, what he does and how to reach him if every
@@ -110,7 +108,7 @@ AUTHORED_NUMBERS = _authored_numbers()
 IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
 ATTR_RE = re.compile(r'(\w[\w-]*)\s*=\s*"([^"]*)"')
 SRCSET_RE = re.compile(r'<source\b[^>]*srcset\s*=\s*"([^"]+)"[^>]*>', re.I)
-THEME_STAMP_RE = re.compile(r"<!-- theme: ([a-z0-9-]+) \| mode: [a-z:0-9-]+ \| date: \d{4}-\d{2}-\d{2} -->")
+THEME_STAMP_RE = re.compile(r"<!-- theme: ([a-z0-9-]+) \| mode: ([a-z:0-9-]+) \| date: (\d{4}-\d{2}-\d{2}) -->")
 
 failures = []
 notes = []
@@ -134,17 +132,17 @@ def local_path(src):
     return src[2:] if src.startswith("./") else src
 
 
-def published_looks(version, tries=4, pause=15):
+def published_looks(version, tries=5, pause=20):
     """The looks published under this version of the cards: a list, [] when the version is
     not on the cards branch, None when GitHub could not be asked. Only a 404 or a 410 says
-    that it is not there. A rate limit or a server error says nothing."""
+    that it is not there. A rate limit or a server error says nothing. GitHub keeps a 404
+    for about a minute, so the tries last longer than that."""
     looks = None
     for attempt in range(tries):
         if attempt:
             time.sleep(pause)
         try:
-            # The query string goes past GitHub's cache, which can hold an old 404.
-            req = urllib.request.Request("%s%s/index.json?t=%d" % (CARDS_BRANCH, version, time.time()),
+            req = urllib.request.Request("%s%s/index.json" % (CARDS_BRANCH, version),
                                          headers={"User-Agent": "itxcrusher-contract"})
             return json.load(urllib.request.urlopen(req, timeout=15))["looks"]
         except urllib.error.HTTPError as e:
@@ -473,6 +471,15 @@ def main():
                 else:
                     ok("R12", "%d card files, all %r's%s" % (len(cards), slug, ", all drawn" if drawn_dir
                        else " (this commit's drawing of them not available to compare)"))
+                # A page that wears this commit's cards is this commit's page, word for word:
+                # a card lost in a merge or a link edited by hand shows up here.
+                if version == cards_version():
+                    from themes.catalog import ACTIVE, BY_SLUG
+                    if text != P.render_readme(BY_SLUG[slug], m.group(3), m.group(2), len(ACTIVE)):
+                        fail("R12", "README.md is not what the engine renders (run `python "
+                             "scripts/profile_theme.py render --theme %s`)" % slug)
+                    else:
+                        ok("R12", "README.md is exactly what the engine renders")
         except (OSError, ValueError) as e:
             fail("R12", "cannot read %s: %s" % (THEME_INDEX, e))
 
