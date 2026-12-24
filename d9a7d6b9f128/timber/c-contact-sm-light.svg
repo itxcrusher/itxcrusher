@@ -1,0 +1,14 @@
+<svg width="460" height="169" viewBox="0 0 460 169" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Email me</title>
+<desc>Email me. Need help with your cloud setup, or want to talk about something I've built?</desc>
+<rect x="0" y="0" width="460" height="169" fill="#f6ead6"/>
+<rect x="26" y="5.6" width="408" height="154.08" rx="0" fill="#ecd8b7" fill-opacity="1"/>
+<rect x="26.75" y="6.35" width="406.5" height="152.58" rx="0" fill="none" stroke="#773f18" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="26" y="5.6" width="4" height="154.08" rx="0" fill="#773f18" fill-opacity="0.9"/>
+<path d="M410.48 33.04L420.4 23.12M414.25 23.12H420.4V29.27" fill="none" stroke-linecap="butt" stroke="#773f18" stroke-opacity="1" stroke-width="1.778"/>
+<text x="43.6" y="33.2" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="600" fill="#6a4c2e">Get in touch</text>
+<text x="43.6" y="62.28" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" fill="#773f18">Email me</text>
+<text x="43.6" y="88.04" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#3a2410">Need help with your cloud setup, or want to</text>
+<text x="43.6" y="111.24" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#3a2410">talk about something I've built?</text>
+</svg>

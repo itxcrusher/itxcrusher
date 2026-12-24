@@ -1,0 +1,14 @@
+<svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">DataHub MCP server</title>
+<desc>DataHub MCP server. My change to its lineage tools was merged in October 2026.</desc>
+<rect x="0" y="0" width="600" height="180" fill="#060b06"/>
+<rect x="32" y="7.35" width="536" height="161.64" rx="5.04" fill="#0a1309" fill-opacity="1"/>
+<rect x="32.75" y="8.1" width="534.5" height="160.14" rx="4.29" fill="none" stroke="#a6ff2f" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="32" y="7.35" width="3.5" height="161.64" rx="0" fill="#a6ff2f" fill-opacity="0.9"/>
+<path d="M537.13 43.26L550.15 30.24M542.078 30.24H550.15V38.312" fill="none" stroke-linecap="round" stroke="#a6ff2f" stroke-opacity="1" stroke-width="2.333"/>
+<text x="53.35" y="43.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#a3c493">OPEN-SOURCE CONTRIBUTION</text>
+<text x="53.35" y="81.06" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#a6ff2f">DataHub MCP server</text>
+<text x="53.35" y="114.81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#eaffde">My change to its lineage tools was merged in</text>
+<text x="53.35" y="145.26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#eaffde">October 2026.</text>
+</svg>

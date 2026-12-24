@@ -1,0 +1,11 @@
+<svg width="280" height="54" viewBox="0 0 280 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Recognition</title>
+<desc>Recognition</desc>
+<rect x="0" y="0" width="280" height="54" fill="#060a12"/>
+<line x1="190.644" y1="26.38" x2="244.4" y2="26.38" stroke="#ffc94a" stroke-opacity="0.5" stroke-width="1.5"/>
+<g transform="translate(254,26.38) scale(0.364)">
+<path d="M-14,0 L-12.25,2.828 L-10.5,4 L-8.75,2.828 L-7,0 L-5.25,-2.828 L-3.5,-4 L-1.75,-2.828 L0,0 L1.75,2.828 L3.5,4 L5.25,2.828 L7,0 L8.75,-2.828 L10.5,-4 L12.25,-2.828 L14,0" fill="none" stroke="#ffc94a" stroke-opacity="0.95" stroke-width="2"/>
+</g>
+<text x="18" y="34.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#ffc94a">Recognition</text>
+</svg>

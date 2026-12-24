@@ -1,0 +1,21 @@
+<svg width="280" height="254" viewBox="0 0 280 254" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">taggant</title>
+<desc>taggant. Connects printed products and artwork to experiences that run in the browser.</desc>
+<rect x="0" y="0" width="280" height="254" fill="#07060f"/>
+<rect x="18" y="5.6" width="244" height="242.16" rx="1.6" fill="#0d081d" fill-opacity="1"/>
+<rect x="18.75" y="6.35" width="242.5" height="240.66" rx="0.85" fill="none" stroke="#ff2bd6" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="18" y="5.6" width="3" height="242.16" rx="0" fill="#ff2bd6" fill-opacity="0.9"/>
+<line x1="244.4" y1="5.6" x2="262" y2="5.6" stroke="#ff2bd6" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="262" y1="5.6" x2="262" y2="23.2" stroke="#ff2bd6" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="18" y1="230.16" x2="18" y2="247.76" stroke="#ff2bd6" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="18" y1="247.76" x2="35.6" y2="247.76" stroke="#ff2bd6" stroke-opacity="0.9" stroke-width="2"/>
+<path d="M238.48 33.04L248.4 23.12M242.25 23.12H248.4V29.27" fill="none" stroke-linecap="round" stroke="#ff2bd6" stroke-opacity="1" stroke-width="1.778"/>
+<text x="34.6" y="33.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#b2a9d6">OPEN SOURCE,</text>
+<text x="34.6" y="51.68" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#b2a9d6">EARLY PREVIEW</text>
+<text x="34.6" y="80.76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#ff2bd6">taggant</text>
+<text x="34.6" y="106.52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#f7f3ff">Connects printed</text>
+<text x="34.6" y="129.72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#f7f3ff">products and artwork</text>
+<text x="34.6" y="152.92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#f7f3ff">to experiences that</text>
+<text x="34.6" y="176.12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#f7f3ff">run in the browser.</text>
+</svg>

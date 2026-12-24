@@ -1,0 +1,16 @@
+<svg width="280" height="212" viewBox="0 0 280 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">DataHub MCP server</title>
+<desc>DataHub MCP server. My change to its lineage tools was merged in October 2026.</desc>
+<rect x="0" y="0" width="280" height="212" fill="#04040a"/>
+<rect x="18" y="5.6" width="244" height="200.48" rx="3.84" fill="#080712" fill-opacity="1"/>
+<rect x="18.75" y="6.35" width="242.5" height="198.98" rx="3.09" fill="none" stroke="#ffd28a" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="18" y="5.6" width="3" height="200.48" rx="0" fill="#ffd28a" fill-opacity="0.9"/>
+<path d="M238.48 33.04L248.4 23.12M242.25 23.12H248.4V29.27" fill="none" stroke-linecap="round" stroke="#ffd28a" stroke-opacity="1" stroke-width="1.778"/>
+<text x="34.6" y="33.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#a8a2c2">Open-source contribution</text>
+<text x="34.6" y="62.28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#ffd28a">DataHub</text>
+<text x="34.6" y="92.64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#ffd28a">MCP server</text>
+<text x="34.6" y="118.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3efff">My change to its lineage</text>
+<text x="34.6" y="141.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3efff">tools was merged in</text>
+<text x="34.6" y="164.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3efff">October 2026.</text>
+</svg>

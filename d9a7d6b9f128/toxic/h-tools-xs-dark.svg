@@ -1,0 +1,9 @@
+<svg width="280" height="54" viewBox="0 0 280 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Tools</title>
+<desc>Tools</desc>
+<defs><pattern id="p1" width="17.6" height="17.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="17.6" height="17.6" fill="#060b06"/><rect width="8.8" height="17.6" fill="#a6ff2f"/></pattern></defs>
+<rect x="0" y="0" width="280" height="54" fill="#060b06"/>
+<rect x="112.342" y="23.713" width="149.658" height="5.333" fill="url(#p1)"/>
+<text x="18" y="34.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#a6ff2f" letter-spacing="1.44">TOOLS</text>
+</svg>

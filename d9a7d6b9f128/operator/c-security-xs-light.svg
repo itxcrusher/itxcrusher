@@ -1,0 +1,19 @@
+<svg width="280" height="243" viewBox="0 0 280 243" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Bug bounty</title>
+<desc>Bug bounty. I hunt security bugs on HackerOne, Bugcrowd and Intigriti.</desc>
+<rect x="0" y="0" width="280" height="243" fill="#f3f6f2"/>
+<rect x="18" y="5.6" width="244" height="231.6" rx="1.6" fill="#ebf0e9" fill-opacity="1"/>
+<rect x="18.75" y="6.35" width="242.5" height="230.1" rx="0.85" fill="none" stroke="#085f2f" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="18" y="5.6" width="3" height="231.6" rx="0" fill="#085f2f" fill-opacity="0.9"/>
+<line x1="244.4" y1="5.6" x2="262" y2="5.6" stroke="#085f2f" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="262" y1="5.6" x2="262" y2="23.2" stroke="#085f2f" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="18" y1="219.6" x2="18" y2="237.2" stroke="#085f2f" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="18" y1="237.2" x2="35.6" y2="237.2" stroke="#085f2f" stroke-opacity="0.9" stroke-width="2"/>
+<text x="34.6" y="33.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#3f5345">Security</text>
+<text x="34.6" y="58.28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#085f2f">Bug bounty</text>
+<text x="34.6" y="82.76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#0f1a12">I hunt security bugs</text>
+<text x="34.6" y="105.96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#0f1a12">on HackerOne,</text>
+<text x="34.6" y="129.16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#0f1a12">Bugcrowd and</text>
+<text x="34.6" y="152.36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#0f1a12">Intigriti.</text>
+</svg>

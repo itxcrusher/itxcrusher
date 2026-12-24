@@ -1,0 +1,11 @@
+<svg width="900" height="77" viewBox="0 0 900 77" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">What I work on</title>
+<desc>What I work on</desc>
+<rect x="0" y="0" width="900" height="77" fill="#2a1206"/>
+<line x1="337.91" y1="35.08" x2="835.1" y2="35.08" stroke="#ff9d3a" stroke-opacity="0.5" stroke-width="1.5"/>
+<g transform="translate(846.5,35.08) scale(0.432)">
+<polygon points="0,-9 2.351,-3.236 8.56,-2.781 3.804,1.236 5.29,7.281 0,4 -5.29,7.281 -3.804,1.236 -8.56,-2.781 -2.351,-3.236" fill="#ff9d3a" fill-opacity="0.95"/>
+</g>
+<text x="44" y="46.3" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" fill="#ff9d3a">What I work on</text>
+</svg>

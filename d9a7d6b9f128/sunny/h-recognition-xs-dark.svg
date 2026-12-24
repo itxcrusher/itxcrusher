@@ -1,0 +1,19 @@
+<svg width="280" height="61" viewBox="0 0 280 61" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Recognition</title>
+<desc>Recognition</desc>
+<rect x="0" y="0" width="280" height="61" fill="#1f0f05"/>
+<line x1="197.842" y1="29.68" x2="244.4" y2="29.68" stroke="#ffb020" stroke-opacity="0.5" stroke-width="1.5"/>
+<g transform="translate(254,29.68) scale(0.364)">
+<circle cx="0" cy="0" r="6" fill="#ffb020" fill-opacity="1"/>
+<line x1="9" y1="0" x2="13" y2="0" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="6.364" y1="6.364" x2="9.192" y2="9.192" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="0" y1="9" x2="0" y2="13" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="-6.364" y1="6.364" x2="-9.192" y2="9.192" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="-9" y1="0" x2="-13" y2="0" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="-6.364" y1="-6.364" x2="-9.192" y2="-9.192" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="0" y1="-9" x2="0" y2="-13" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+<line x1="6.364" y1="-6.364" x2="9.192" y2="-9.192" stroke="#ffb020" stroke-opacity="0.95" stroke-width="2"/>
+</g>
+<text x="18" y="39.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#ffb020">Recognition</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="900" height="82" viewBox="0 0 900 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">If infrastructure feels exciting, something is probably wrong.</title>
+<desc>If infrastructure feels exciting, something is probably wrong.</desc>
+<style>@keyframes k1{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}.a2{animation:k1 12s ease-in-out infinite}</style>
+<defs><clipPath id="c3"><rect x="0" y="0" width="900" height="82" rx="0"/></clipPath></defs>
+<rect x="0" y="0" width="900" height="82" fill="#08080a"/>
+<g opacity="0.06">
+<g clip-path="url(#c3)" ><g class="a2"><g transform="rotate(-10 450 41)"><rect x="-100" y="-13.667" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="0" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="13.667" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="27.333" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="41" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="54.667" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="68.333" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/><rect x="-100" y="82" width="1100" height="6.15" fill="#ffffff" fill-opacity="0.09"/></g></g></g>
+</g>
+<text x="44" y="47.2" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" fill="#e6e6e6">If infrastructure feels exciting, something is probably wrong.</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="600" height="108" viewBox="0 0 600 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">If infrastructure feels exciting, something is probably wrong.</title>
+<desc>If infrastructure feels exciting, something is probably wrong.</desc>
+<style>@keyframes k3{from{transform:translate(0,0)}to{transform:translate(0px,168px)}}.a4{animation:k3 5.5s linear 0s infinite}</style>
+<defs><pattern id="p1" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#000000" fill-opacity="0.16"/></pattern><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dff9d" stop-opacity="0"/><stop offset="0.5" stop-color="#9dff9d" stop-opacity="0.16"/><stop offset="1" stop-color="#9dff9d" stop-opacity="0"/></linearGradient><clipPath id="c5"><rect x="0" y="0" width="600" height="108" rx="0"/></clipPath></defs>
+<rect x="0" y="0" width="600" height="108" fill="#061006"/>
+<g opacity="0.14">
+<rect x="0" y="0" width="600" height="108" fill="url(#p1)"/>
+<g clip-path="url(#c5)" ><g class="a4"><rect x="0" y="-60" width="600" height="60" fill="url(#g2)"/></g></g>
+</g>
+<text x="32" y="42.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="25" font-weight="700" fill="#35ff5a">If infrastructure feels exciting,</text>
+<text x="32" y="78.85" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="25" font-weight="700" fill="#35ff5a">something is probably wrong.</text>
+</svg>

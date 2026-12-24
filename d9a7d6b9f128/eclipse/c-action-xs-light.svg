@@ -1,0 +1,17 @@
+<svg width="280" height="212" viewBox="0 0 280 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">workflow-and-manifest-check</title>
+<desc>workflow-and-manifest-check. Checks GitHub workflows and Kubernetes manifests on every pull request.</desc>
+<rect x="0" y="0" width="280" height="212" fill="#f3f0fb"/>
+<rect x="18" y="5.6" width="244" height="200.48" rx="3.84" fill="#e9e5f7" fill-opacity="1"/>
+<rect x="18.75" y="6.35" width="242.5" height="198.98" rx="3.09" fill="none" stroke="#6e490b" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="18" y="5.6" width="3" height="200.48" rx="0" fill="#6e490b" fill-opacity="0.9"/>
+<path d="M238.48 33.04L248.4 23.12M242.25 23.12H248.4V29.27" fill="none" stroke-linecap="round" stroke="#6e490b" stroke-opacity="1" stroke-width="1.778"/>
+<text x="34.6" y="33.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#49406d">GitHub Action,</text>
+<text x="34.6" y="51.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#49406d">by InfraForge</text>
+<text x="34.6" y="80.76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#6e490b">workflow-and-</text>
+<text x="34.6" y="111.12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#6e490b">manifest-check</text>
+<text x="34.6" y="136.88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#170f33">Checks GitHub workflows</text>
+<text x="34.6" y="160.08" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#170f33">and Kubernetes manifests</text>
+<text x="34.6" y="183.28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#170f33">on every pull request.</text>
+</svg>

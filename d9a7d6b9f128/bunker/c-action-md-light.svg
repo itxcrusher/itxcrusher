@@ -1,0 +1,14 @@
+<svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">workflow-and-manifest-check</title>
+<desc>workflow-and-manifest-check. Checks GitHub workflows and Kubernetes manifests on every pull request.</desc>
+<rect x="0" y="0" width="600" height="180" fill="#e9ebee"/>
+<rect x="32" y="7.35" width="536" height="161.64" rx="0" fill="#dcdfe4" fill-opacity="1"/>
+<rect x="32.75" y="8.1" width="534.5" height="160.14" rx="0" fill="none" stroke="#961616" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="32" y="7.35" width="5.25" height="161.64" rx="0" fill="#961616" fill-opacity="0.9"/>
+<path d="M537.13 43.26L550.15 30.24M542.078 30.24H550.15V38.312" fill="none" stroke-linecap="butt" stroke="#961616" stroke-opacity="1" stroke-width="2.333"/>
+<text x="55.1" y="43.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#40464e">GITHUB ACTION, BY INFRAFORGE</text>
+<text x="55.1" y="81.06" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#961616">workflow-and-manifest-check</text>
+<text x="55.1" y="114.81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#15181c">Checks GitHub workflows and Kubernetes</text>
+<text x="55.1" y="145.26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#15181c">manifests on every pull request.</text>
+</svg>

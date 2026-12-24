@@ -1,0 +1,14 @@
+<svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">InfraForge</title>
+<desc>InfraForge. I fix cloud infrastructure that is fragile, expensive or failing an audit.</desc>
+<rect x="0" y="0" width="600" height="180" fill="#141210"/>
+<rect x="32" y="7.35" width="536" height="161.64" rx="0" fill="#1c1814" fill-opacity="1"/>
+<rect x="32.75" y="8.1" width="534.5" height="160.14" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="32" y="7.35" width="5.25" height="161.64" rx="0" fill="#d9772a" fill-opacity="0.9"/>
+<path d="M537.13 43.26L550.15 30.24M542.078 30.24H550.15V38.312" fill="none" stroke-linecap="butt" stroke="#d9772a" stroke-opacity="1" stroke-width="2.333"/>
+<text x="55.1" y="43.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#baab95">CLOUD AND DEVOPS AGENCY</text>
+<text x="55.1" y="81.06" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#d9772a">InfraForge</text>
+<text x="55.1" y="114.81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#efe6d8">I fix cloud infrastructure that is fragile, expensive</text>
+<text x="55.1" y="145.26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#efe6d8">or failing an audit.</text>
+</svg>

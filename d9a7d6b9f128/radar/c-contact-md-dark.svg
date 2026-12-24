@@ -1,0 +1,19 @@
+<svg width="600" height="250" viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Email me</title>
+<desc>Email me. Need help with your cloud setup, or want to talk about something I've built?</desc>
+<rect x="0" y="0" width="600" height="250" fill="#04140b"/>
+<rect x="32" y="7.35" width="536" height="231.69" rx="2.1" fill="#061b10" fill-opacity="1"/>
+<rect x="32.75" y="8.1" width="534.5" height="230.19" rx="1.35" fill="none" stroke="#4dff9e" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="32" y="7.35" width="3" height="231.69" rx="0" fill="#4dff9e" fill-opacity="0.9"/>
+<line x1="544.9" y1="7.35" x2="568" y2="7.35" stroke="#4dff9e" stroke-opacity="0.9" stroke-width="2.1"/>
+<line x1="568" y1="7.35" x2="568" y2="30.45" stroke="#4dff9e" stroke-opacity="0.9" stroke-width="2.1"/>
+<line x1="32" y1="215.94" x2="32" y2="239.04" stroke="#4dff9e" stroke-opacity="0.9" stroke-width="2.1"/>
+<line x1="32" y1="239.04" x2="55.1" y2="239.04" stroke="#4dff9e" stroke-opacity="0.9" stroke-width="2.1"/>
+<path d="M537.13 43.26L550.15 30.24M542.078 30.24H550.15V38.312" fill="none" stroke-linecap="round" stroke="#4dff9e" stroke-opacity="1" stroke-width="2.333"/>
+<text x="52.85" y="43.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#72ae8e">Get in touch</text>
+<text x="52.85" y="81.06" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#4dff9e">Email me</text>
+<text x="52.85" y="114.81" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="400" fill="#dcffe9">Need help with your cloud setup, or</text>
+<text x="52.85" y="145.26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="400" fill="#dcffe9">want to talk about something I've</text>
+<text x="52.85" y="175.71" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="400" fill="#dcffe9">built?</text>
+</svg>

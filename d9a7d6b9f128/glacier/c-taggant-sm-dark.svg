@@ -1,0 +1,14 @@
+<svg width="460" height="138" viewBox="0 0 460 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">taggant</title>
+<desc>taggant. Connects printed products and artwork to experiences that run in the browser.</desc>
+<rect x="0" y="0" width="460" height="138" fill="#041420"/>
+<rect x="26" y="5.6" width="408" height="123.72" rx="8.8" fill="#071f2f" fill-opacity="1"/>
+<rect x="26.75" y="6.35" width="406.5" height="122.22" rx="8.05" fill="none" stroke="#7fe3ff" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="26" y="5.6" width="3" height="123.72" rx="0" fill="#7fe3ff" fill-opacity="0.9"/>
+<path d="M410.48 33.04L420.4 23.12M414.25 23.12H420.4V29.27" fill="none" stroke-linecap="round" stroke="#7fe3ff" stroke-opacity="1" stroke-width="1.778"/>
+<text x="42.6" y="33.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#9ac2d3">Open source, early preview</text>
+<text x="42.6" y="62.28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#7fe3ff">taggant</text>
+<text x="42.6" y="88.04" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#eafaff">Connects printed products and artwork to</text>
+<text x="42.6" y="111.24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#eafaff">experiences that run in the browser.</text>
+</svg>

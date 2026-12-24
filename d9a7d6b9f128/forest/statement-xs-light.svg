@@ -1,0 +1,14 @@
+<svg width="280" height="102" viewBox="0 0 280 102" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">If infrastructure feels exciting, something is probably wrong.</title>
+<desc>If infrastructure feels exciting, something is probably wrong.</desc>
+<style>@keyframes k1{0%,100%{opacity:0}45%{opacity:1}}.a2{animation:k1 4.5s ease-in-out infinite}</style>
+<defs><filter id="gl3" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/><feFlood flood-color="#165f2e" flood-opacity="0.8" result="c"/><feComposite in="c" in2="blur" operator="in" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0" y="0" width="280" height="102" fill="#eef7ea"/>
+<g opacity="0.5">
+<g fill="#165f2e" filter="url(#gl3)"><circle cx="245.855" cy="51.539" r="2.048" class="a2" style="animation-delay:-2.831s;animation-duration:3.621s"/><circle cx="44.927" cy="63.976" r="1.802" class="a2" style="animation-delay:-4.543s;animation-duration:4.712s"/><circle cx="52.668" cy="75.69" r="2.484" class="a2" style="animation-delay:-5.768s;animation-duration:5.497s"/><circle cx="136.318" cy="53.244" r="2.459" class="a2" style="animation-delay:-4.614s;animation-duration:3.642s"/><circle cx="95.511" cy="28.442" r="2.231" class="a2" style="animation-delay:-1.902s;animation-duration:4.474s"/><circle cx="210.644" cy="65.332" r="2.532" class="a2" style="animation-delay:-4.457s;animation-duration:4.773s"/><circle cx="99.095" cy="42.918" r="2.291" class="a2" style="animation-delay:-4.475s;animation-duration:4.95s"/><circle cx="115.535" cy="66.637" r="2.564" class="a2" style="animation-delay:-4.179s;animation-duration:4.401s"/><circle cx="156.135" cy="49.42" r="2.215" class="a2" style="animation-delay:-3.829s;animation-duration:3.715s"/><circle cx="145.614" cy="79.579" r="1.617" class="a2" style="animation-delay:-3.92s;animation-duration:5.352s"/></g>
+</g>
+<text x="18" y="28.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#165f2e">If infrastructure feels</text>
+<text x="18" y="56.45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#165f2e">exciting, something is</text>
+<text x="18" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#165f2e">probably wrong.</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg width="280" height="243" viewBox="0 0 280 243" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">DataHub MCP server</title>
+<desc>DataHub MCP server. My change to its lineage tools was merged in October 2026.</desc>
+<rect x="0" y="0" width="280" height="243" fill="#eff7f1"/>
+<rect x="18" y="5.6" width="244" height="231.6" rx="1.6" fill="#e4f1e8" fill-opacity="1"/>
+<rect x="18.75" y="6.35" width="242.5" height="230.1" rx="0.85" fill="none" stroke="#0a5f35" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="18" y="5.6" width="3" height="231.6" rx="0" fill="#0a5f35" fill-opacity="0.9"/>
+<line x1="244.4" y1="5.6" x2="262" y2="5.6" stroke="#0a5f35" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="262" y1="5.6" x2="262" y2="23.2" stroke="#0a5f35" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="18" y1="219.6" x2="18" y2="237.2" stroke="#0a5f35" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="18" y1="237.2" x2="35.6" y2="237.2" stroke="#0a5f35" stroke-opacity="0.9" stroke-width="2"/>
+<path d="M238.48 33.04L248.4 23.12M242.25 23.12H248.4V29.27" fill="none" stroke-linecap="round" stroke="#0a5f35" stroke-opacity="1" stroke-width="1.778"/>
+<text x="34.6" y="33.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#2d5940">Open-source</text>
+<text x="34.6" y="51.68" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#2d5940">contribution</text>
+<text x="34.6" y="76.76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#0a5f35">DataHub</text>
+<text x="34.6" y="101.84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#0a5f35">MCP server</text>
+<text x="34.6" y="126.32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#072415">My change to its</text>
+<text x="34.6" y="149.52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#072415">lineage tools was</text>
+<text x="34.6" y="172.72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#072415">merged in October</text>
+<text x="34.6" y="195.92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#072415">2026.</text>
+</svg>

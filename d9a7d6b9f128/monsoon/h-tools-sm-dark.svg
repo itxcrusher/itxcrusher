@@ -1,0 +1,11 @@
+<svg width="460" height="63" viewBox="0 0 460 63" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Tools</title>
+<desc>Tools</desc>
+<rect x="0" y="0" width="460" height="63" fill="#05080f"/>
+<line x1="112.35" y1="29.68" x2="416.4" y2="29.68" stroke="#ffb347" stroke-opacity="0.5" stroke-width="1.5"/>
+<g transform="translate(426,29.68) scale(0.364)">
+<path d="M0,-12 c-6,10 -8,14 -8,18 a8,8 0 0 0 16,0 c0,-4 -2,-8 -8,-18 Z" fill="#ffb347" fill-opacity="0.95"/>
+</g>
+<text x="26" y="39.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#ffb347">Tools</text>
+</svg>

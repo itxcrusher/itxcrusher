@@ -1,0 +1,9 @@
+<svg width="900" height="77" viewBox="0 0 900 77" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Recognition</title>
+<desc>Recognition</desc>
+<defs><filter id="gl1" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.8" result="blur"/><feFlood flood-color="#35ff5a" flood-opacity="0.8" result="c"/><feComposite in="c" in2="blur" operator="in" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0" y="0" width="900" height="77" fill="#061006"/>
+<line x1="288.938" y1="35.08" x2="856" y2="35.08" stroke="#35ff5a" stroke-opacity="0.5" stroke-width="1.5"/>
+<text x="44" y="46.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="33" font-weight="700" fill="#35ff5a" filter="url(#gl1)">Recognition</text>
+</svg>

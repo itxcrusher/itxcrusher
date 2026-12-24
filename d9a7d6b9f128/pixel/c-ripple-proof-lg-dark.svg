@@ -1,0 +1,18 @@
+<svg width="900" height="169" viewBox="0 0 900 169" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">ripple-proof</title>
+<desc>ripple-proof. Turns a PostgreSQL column rename into checked dbt pull requests for review.</desc>
+<rect x="0" y="0" width="900" height="169" fill="#0d0d1a"/>
+<rect x="44" y="6.65" width="812" height="147" rx="1.9" fill="#121227" fill-opacity="1"/>
+<rect x="44.75" y="7.4" width="810.5" height="145.5" rx="1.15" fill="none" stroke="#ffd23f" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="44" y="6.65" width="3" height="147" rx="0" fill="#ffd23f" fill-opacity="0.9"/>
+<line x1="835.1" y1="6.65" x2="856" y2="6.65" stroke="#ffd23f" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="856" y1="6.65" x2="856" y2="27.55" stroke="#ffd23f" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="44" y1="132.75" x2="44" y2="153.65" stroke="#ffd23f" stroke-opacity="0.9" stroke-width="2"/>
+<line x1="44" y1="153.65" x2="64.9" y2="153.65" stroke="#ffd23f" stroke-opacity="0.9" stroke-width="2"/>
+<path d="M828.07 39.06L839.85 27.28M832.546 27.28H839.85V34.584" fill="none" stroke-linecap="round" stroke="#ffd23f" stroke-opacity="1" stroke-width="2.111"/>
+<text x="63.15" y="38.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#9e9ebe">AI AGENT</text>
+<text x="63.15" y="73.82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#ffd23f">ripple-proof</text>
+<text x="63.15" y="104.63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="400" fill="#f0f0ff">Turns a PostgreSQL column rename into checked dbt pull requests</text>
+<text x="63.15" y="132.18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="400" fill="#f0f0ff">for review.</text>
+</svg>

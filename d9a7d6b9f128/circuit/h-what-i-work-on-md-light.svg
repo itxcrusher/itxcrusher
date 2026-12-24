@@ -1,0 +1,10 @@
+<svg width="600" height="82" viewBox="0 0 600 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">What I work on</title>
+<desc>What I work on</desc>
+<rect x="0" y="0" width="600" height="82" fill="#f6f8f4"/>
+<line x1="377.246" y1="39.12" x2="491.698" y2="39.12" stroke="#123f8f" stroke-opacity="0.6" stroke-width="1.615"/>
+<circle cx="491.698" cy="39.12" r="3.818" fill="#123f8f"><animate attributeName="opacity" values=".4;1;.4" dur="3s" repeatCount="indefinite"/></circle>
+<line x1="491.698" y1="39.12" x2="568" y2="39.12" stroke="#123f8f" stroke-opacity="0.35" stroke-width="1.615"/>
+<text x="32" y="51.7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="37" font-weight="700" fill="#123f8f">What I work on</text>
+</svg>

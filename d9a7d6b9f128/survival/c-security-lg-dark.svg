@@ -1,0 +1,12 @@
+<svg width="900" height="142" viewBox="0 0 900 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">Bug bounty</title>
+<desc>Bug bounty. I hunt security bugs on HackerOne, Bugcrowd and Intigriti.</desc>
+<rect x="0" y="0" width="900" height="142" fill="#141210"/>
+<rect x="44" y="6.65" width="812" height="119.45" rx="0" fill="#1c1814" fill-opacity="1"/>
+<rect x="44.75" y="7.4" width="810.5" height="117.95" rx="0" fill="none" stroke="#d9772a" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="44" y="6.65" width="4.75" height="119.45" rx="0" fill="#d9772a" fill-opacity="0.9"/>
+<text x="64.9" y="38.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#baab95">SECURITY</text>
+<text x="64.9" y="73.82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#d9772a">Bug bounty</text>
+<text x="64.9" y="104.63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#efe6d8">I hunt security bugs on HackerOne, Bugcrowd and Intigriti.</text>
+</svg>

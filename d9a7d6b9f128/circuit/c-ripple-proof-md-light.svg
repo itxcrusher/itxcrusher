@@ -1,0 +1,18 @@
+<svg width="600" height="250" viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<!-- Drawn by the itxcrusher profile theme engine. Source, and the terms for reuse: https://github.com/itxcrusher/itxcrusher -->
+<title id="t">ripple-proof</title>
+<desc>ripple-proof. Turns a PostgreSQL column rename into checked dbt pull requests for review.</desc>
+<rect x="0" y="0" width="600" height="250" fill="#f6f8f4"/>
+<rect x="32" y="7.35" width="536" height="231.69" rx="2.1" fill="#eef2eb" fill-opacity="1"/>
+<rect x="32.75" y="8.1" width="534.5" height="230.19" rx="1.35" fill="none" stroke="#123f8f" stroke-opacity="0.45" stroke-width="1.4"/>
+<rect x="32" y="7.35" width="3" height="231.69" rx="0" fill="#123f8f" fill-opacity="0.9"/>
+<line x1="544.9" y1="7.35" x2="568" y2="7.35" stroke="#123f8f" stroke-opacity="0.9" stroke-width="2.1"/>
+<line x1="568" y1="7.35" x2="568" y2="30.45" stroke="#123f8f" stroke-opacity="0.9" stroke-width="2.1"/>
+<line x1="32" y1="215.94" x2="32" y2="239.04" stroke="#123f8f" stroke-opacity="0.9" stroke-width="2.1"/>
+<line x1="32" y1="239.04" x2="55.1" y2="239.04" stroke="#123f8f" stroke-opacity="0.9" stroke-width="2.1"/>
+<path d="M537.13 43.26L550.15 30.24M542.078 30.24H550.15V38.312" fill="none" stroke-linecap="round" stroke="#123f8f" stroke-opacity="1" stroke-width="2.333"/>
+<text x="52.85" y="43.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#3c5e50">AI agent</text>
+<text x="52.85" y="81.06" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#123f8f">ripple-proof</text>
+<text x="52.85" y="114.81" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="400" fill="#0b2a1f">Turns a PostgreSQL column rename into</text>
+<text x="52.85" y="145.26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="400" fill="#0b2a1f">checked dbt pull requests for review.</text>
+</svg>
