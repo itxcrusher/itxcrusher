@@ -17,7 +17,7 @@ import json
 import os
 
 from themes.fullpage import Flow
-from themes.svg import contrast, mix
+from themes.svg import contrast, f, mix, so
 from themes.textpanel import BANDS
 
 PAGES_DIR = "assets/pages"
@@ -58,9 +58,22 @@ def _section(theme, variant, band, label, size=None):
     return fl.render(label, desc=label, ambient=False)
 
 
-def _card(theme, variant, band, kicker, title, body, box_h=None, title_size=None):
+def _arrow(fl, x, y, size):
+    """An arrow to the upper right, the usual sign for a link that leaves the page. Drawn
+    as a path, because no approved font is sure to have the glyph."""
+    head = size * 0.62
+    col, sw = fl.p["acc"], max(1.6, fl.base / 9.0)
+    cap = "butt" if fl.t["family"] == "gritty" else "round"
+    fl.fg.append(lambda c: c.add(
+        '<path d="M%s %sL%s %sM%s %sH%sV%s" fill="none" stroke-linecap="%s" %s/>'
+        % (f(x), f(y + size), f(x + size), f(y), f(x + size - head), f(y), f(x + size),
+           f(y + head), cap, so(col, 1, sw))))
+
+
+def _card(theme, variant, band, kicker, title, body, linked, box_h=None, title_size=None):
     """One thing on the page. Returns (svg, the box's natural height); with box_h the
-    box is stretched to that height so every card in the column matches."""
+    box is stretched to that height so every card in the column matches. A card that is a
+    link carries an arrow in its top right corner, and one that is not does not."""
     fl = Flow(theme, variant, band)
     fl.space(fl.base * 0.35)
     top = fl.y
@@ -74,7 +87,13 @@ def _card(theme, variant, band, kicker, title, body, box_h=None, title_size=None
         kicker = kicker.upper()
     kick = mix(fl.p["muted"], fl.p["ink"], KICKER_TO_INK)
     assert contrast(kick, mix(fl.p["bg"], fl.p["bg2"], 0.42)) >= 4.5, (theme["slug"], variant)
+    if linked:
+        size = fl.base * 0.62
+        _arrow(fl, fl.x + fl.inner - size, fl.y + fl.s["micro"] * 0.28, size)
+        fl.inner -= size + fl.base * 0.5
     fl.lines(kicker, fl.s["micro"], kick, 600)
+    if linked:
+        fl.inner += size + fl.base * 0.5
     fl.space(fl.base * 0.1)
     fl.lines(title, title_size or fl.s["sub"], fl.p["acc"], 700)
     fl.space(fl.base * 0.15)
@@ -154,8 +173,8 @@ def build_cards(theme, statement, layout):
             # A card title is never larger than the headings above it. On a phone a wide
             # heading style can only fit a smaller rung, and the titles follow it down.
             title = min(probe.s["sub"], heading) if heading else None
-            tallest = max(_card(theme, variant, key, c[2], c[3], c[4], title_size=title)[1]
-                          for c in cards)
+            tallest = max(_card(theme, variant, key, c[2], c[3], c[4], bool(c[5]),
+                                title_size=title)[1] for c in cards)
             out["statement-%s-%s.svg" % (key, variant)] = _statement(theme, variant, key, statement)
             for item in layout:
                 if item[0] == "section":
@@ -163,8 +182,8 @@ def build_cards(theme, statement, layout):
                         _section(theme, variant, key, item[1], size=heading)
                 elif item[0] == "card":
                     out["c-%s-%s-%s.svg" % (item[1], key, variant)] = \
-                        _card(theme, variant, key, item[2], item[3], item[4], box_h=tallest,
-                              title_size=title)[0]
+                        _card(theme, variant, key, item[2], item[3], item[4], bool(item[5]),
+                              box_h=tallest, title_size=title)[0]
     return out
 
 
