@@ -5,14 +5,17 @@ image wrapped in one link: GitHub strips <map> and <area>, so a part of an image
 be a link, but a whole image can. So each thing on the page is its own card.
 
   tools     the stack as pills. Committed per look under assets/pages/<look>/.
-  cards     the statement strip, the drawn section headings and one card per thing.
-            Drawn for every look by `profile_theme.py cards` in the daily run and
-            published with the contribution snake to the output branch, which is one
-            orphan commit, so thousands of drawings never pile up in this repo.
+  cards     the statement strip, the drawn section headings and one card per thing, for
+            every look. Not committed here: scripts/publish_cards.py adds them to the
+            `cards` branch as <version>/<look>/, and a published version never changes.
 
 Every card in a look is the same height at a given viewport band and colour scheme: the
 tallest card's box sets it, so the page reads as one even column of cards.
 """
+import hashlib
+import json
+import os
+
 from themes.fullpage import Flow
 from themes.svg import contrast, mix
 from themes.textpanel import BANDS
@@ -24,6 +27,9 @@ HEADING_FRAC = 0.92
 # colour was tuned for. Moving it a quarter of the way to the ink clears 4.5:1 in every
 # look (the worst needed 15%), and build_cards asserts that it does.
 KICKER_TO_INK = 0.25
+# The two modules here that draw no part of a card, so changing one keeps the version.
+# A new module counts until it is added here.
+NO_CARDS = {"preview.py", "rotate.py"}
 
 
 def _tools(theme, variant, band, content):
@@ -83,19 +89,39 @@ def _card(theme, variant, band, kicker, title, body, box_h=None, title_size=None
     return fl.render(title, desc="%s. %s" % (title, body), ambient=False), natural
 
 
-def cards_digest(folder):
-    """One fingerprint for a look's drawn cards: sha256 over every file's name and bytes,
-    in name order. The daily run publishes it in cards/manifest.json, and the push check
-    compares it with the cards this commit draws, so a card that was renamed or reworded
-    but not yet published fails the check instead of showing old words on the live page."""
-    import hashlib
-    import os
+def cards_version():
+    """The name of the folder this checkout's cards are published under.
+
+    A hash of the engine's own sources, words included, so it changes whenever a card
+    could and is known without drawing one. Line endings are normalised, because a
+    Windows checkout and the workflow's must agree on the name."""
+    here = os.path.dirname(os.path.abspath(__file__))
     h = hashlib.sha256()
-    for name in sorted(os.listdir(folder)):
-        h.update(name.encode("utf-8") + b"\0")
-        with open(os.path.join(folder, name), "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()
+    for name in sorted(n for n in os.listdir(here) if n.endswith(".py") and n not in NO_CARDS):
+        with open(os.path.join(here, name), "rb") as fh:
+            h.update(name.encode("ascii") + b"\0" + fh.read().replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()[:12]
+
+
+def write_cards(out, statement, layout, only=None):
+    """Draw <out>/<version>/<look>/ for every look, or for the slugs in only, and
+    <version>/index.json with the looks in it. Returns (version, files, bytes)."""
+    from themes.catalog import THEMES
+    version, files, size, looks = cards_version(), 0, 0, []
+    for t in THEMES:
+        if only and t["slug"] not in only:
+            continue
+        looks.append(t["slug"])
+        folder = os.path.join(out, version, t["slug"])
+        os.makedirs(folder, exist_ok=True)
+        for name, svg in build_cards(t, statement, layout).items():
+            with open(os.path.join(folder, name), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(svg)
+            files += 1
+            size += len(svg)
+    with open(os.path.join(out, version, "index.json"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps({"looks": looks}, indent=1) + "\n")
+    return version, files, size
 
 
 def section_stem(label):

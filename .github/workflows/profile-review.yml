@@ -1,7 +1,7 @@
 name: profile-review
 
-# A profile rots quietly. This opens one issue a quarter with the checklist, because
-# nothing else will remind anyone that a description drifted or a link died.
+# Opens one issue a quarter with a checklist for the parts of the page no script can
+# check.
 
 on:
   schedule:
@@ -17,9 +17,6 @@ jobs:
     permissions:
       issues: write
     steps:
-      # No checkout. The body is inline because the full review procedure is
-      # control-plane material and lives in the private workspace, not in this public
-      # repository, so there is no file here to read.
       - name: open the quarterly review issue
         run: |
           set -euo pipefail

@@ -4,7 +4,7 @@
   preview_html(themes)       one local page: every theme's drawn pieces, both schemes
 
 The gallery shows each look's header art. The local preview shows every drawn piece of
-every look (header, tools band, sign-off), for review before a change ships.
+every look, cards included, for review before a change ships.
 """
 import base64
 
@@ -18,8 +18,8 @@ def gallery_markdown(themes, n_active):
         "# The looks", "",
         "My profile wears a different look each day, picked from the %d below by "
         "`.github/workflows/profile.yml` at 03:17 UTC, and never the same as yesterday. "
-        "A look sets the header art, the colours, the tools band, the sign-off and the "
-        "colours of the contribution snake. The words stay the same." % n_active, "",
+        "A look sets the header art, the cards, the type, the colours of the contribution "
+        "snake and the sign-off. The words on the cards stay the same." % n_active, "",
     ]
     for fam, title in FAMILIES.items():
         rows = [t for t in themes if t["family"] == fam]
@@ -46,8 +46,8 @@ def _b64(svg):
 
 
 def preview_html(themes, band="lg", only=None):
-    """Every theme's drawn pieces, both colour schemes, in one dependency-free file:
-    the header, the tools band and the sign-off, in the order the README shows them.
+    """Every theme's drawn pieces, both colour schemes, in one dependency-free file, in
+    the order the README shows them (the contribution snake is drawn elsewhere).
 
     Rendered from the engine directly rather than read off disk, so it previews the
     code as it is now, built or not.
@@ -57,13 +57,19 @@ def preview_html(themes, band="lg", only=None):
     picked = [t for t in themes if not only or t["slug"] in only]
     sections = []
     for t in picked:
+        cards = A.build_cards(t, P.STATEMENT, P.LAYOUT)
         cols = []
         for v in ("dark", "light"):
-            imgs = [
-                R.hero(t, v),
-                A._tools(t, v, band, content),
-                R.signoff(t, v),
-            ]
+            end = "-%s-%s.svg" % (band, v)
+            imgs = [R.hero(t, v), cards["statement" + end]]
+            for item in P.LAYOUT:
+                if item[0] == "section":
+                    imgs.append(cards[A.section_stem(item[1]) + end])
+                elif item[0] == "card":
+                    imgs.append(cards["c-" + item[1] + end])
+                elif item[0] == "tools":
+                    imgs.append(A._tools(t, v, band, content))
+            imgs.append(R.signoff(t, v))
             cols.append('<div class="v %s">%s</div>' % (
                 v, "".join('<img src="%s">' % _b64(x) for x in imgs)))
         sections.append(

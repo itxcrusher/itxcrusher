@@ -6,7 +6,7 @@ Every rule here exists because something on the live profile broke that way once
 because the theme engine could break it silently.
 
   R1   every relative image resolves to a tracked file
-  R2   third-party image hosts: zero (own output branch excepted)
+  R2   third-party image hosts: zero (this repository's output and cards branches excepted)
   R3   the required text survives image death
   R4   alt text carries content (a heading image may use its heading text)
   R5   README.md and every SVG are plain ASCII
@@ -21,7 +21,8 @@ because the theme engine could break it silently.
   R11  retired 2026-12-22: the page no longer has an API-generated block to date
   R12  the page wears exactly one theme, and it is a catalogued one, with its header,
        tools band and sign-off present and every card drawn for that theme
-  R13  page weight: the images the README references stay under budget
+  R13  page weight: what one reader downloads stays under budget, today and, where the
+       cards are drawn, in every look the page can wear
   R14  light-variant accents carry weight, so the light page never reads as a
        washed-out copy of the dark one
 
@@ -32,17 +33,22 @@ import os
 import re
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from themes.fullpage import allowed_sizes  # noqa: E402
+from themes.page import CARDS_BRANCH, OUTPUT_BRANCH  # noqa: E402
+from themes.page_art import cards_version  # noqa: E402
 from themes.textpanel import BAND_BY_KEY as PANEL_BANDS  # noqa: E402
 
 README = "README.md"
 USER = "itxcrusher"
 THEME_INDEX = "assets/index.json"
 
-ALLOWED_IMAGE_PREFIX = "https://raw.githubusercontent.com/itxcrusher/itxcrusher/output/"
+OWN_BRANCHES = (OUTPUT_BRANCH, CARDS_BRANCH)
 NAME = "Muhammad Hassaan Javed"
 # The GitHub display name is not the legal name. It was the codename until the owner
 # renamed the account "Hassaan" on 2026-12-08. Each of these is a known identity for
@@ -61,11 +67,10 @@ REQUIRED_TEXT = [
     "muhammadhassaanjaved.com",
     "engineer and founder",
 ]
-# The cards are drawn by the daily run and published to the output branch, not
-# committed. Where that folder is present (the daily run, the push check), point
-# CHECK_CARDS_DIR at it and R5-R8, R12 and R13 cover the cards too.
+# The cards are published to the cards branch by scripts/publish_cards.py, not committed
+# here. `profile_theme.py cards --out DIR` draws the same files. Point CHECK_CARDS_DIR at
+# DIR and R5-R8, R12 and R13 cover the cards too.
 CARDS_DIR = os.environ.get("CHECK_CARDS_DIR", "")
-CARDS_URL = ALLOWED_IMAGE_PREFIX + "cards/"
 
 APPROVED_FONT_TOKENS = (
     "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Ubuntu", "Helvetica Neue",
@@ -82,7 +87,6 @@ FORBIDDEN_SVG_TOKENS = ("<script", "@import", 'href="http', "url(http", 'url("ht
 PAGE_WEIGHT_BUDGET = 160 * 1024
 # The drawn page has no single canvas width or type floor: each viewport band declares
 # both, and every slice is checked against the same table the builder lays out from.
-TODAY_DIR = "assets/today/"
 ART_DIR = "assets/art/"
 # The hero and the sign-off are one image for every viewport, not a per-band set, so
 # their type has to survive the column shrinking to 238px: 41 units renders about
@@ -93,12 +97,11 @@ MOTIF_MIN_FONT = 41
 def _authored_numbers():
     """Every number that appears in the hand-authored strings in themes/page.py."""
     from themes import page as P
+    from themes.catalog import THEMES
     blob = " ".join([P.NAME, P.HANDLE, P.EMAIL, P.STATEMENT, P.FOOTER, P.TOOLS_ALT]
                     + [x for item in P.LAYOUT for x in item[1:] if isinstance(x, str)]
                     + [k for k, _ in P.STACK] + [x for _, v in P.STACK for x in v]
-                    + [t["signoff"] for t in __import__("themes.catalog", fromlist=["x"]).THEMES]
-                    + [t["labels"][k] for t in __import__("themes.catalog", fromlist=["x"]).THEMES
-                       for k in ("public", "stack", "snake")])
+                    + [t["signoff"] for t in THEMES])
     return set(tok.rstrip(".,") for tok in re.findall(r"\d[\d.,]*", blob))
 
 
@@ -131,6 +134,50 @@ def local_path(src):
     return src[2:] if src.startswith("./") else src
 
 
+def published_looks(version, tries=4, pause=15):
+    """The looks published under this version of the cards: a list, [] when the version is
+    not on the cards branch, None when GitHub could not be asked. Only a 404 or a 410 says
+    that it is not there. A rate limit or a server error says nothing."""
+    looks = None
+    for attempt in range(tries):
+        if attempt:
+            time.sleep(pause)
+        try:
+            # The query string goes past GitHub's cache, which can hold an old 404.
+            req = urllib.request.Request("%s%s/index.json?t=%d" % (CARDS_BRANCH, version, time.time()),
+                                         headers={"User-Agent": "itxcrusher-contract"})
+            return json.load(urllib.request.urlopen(req, timeout=15))["looks"]
+        except urllib.error.HTTPError as e:
+            looks = [] if e.code in (404, 410) else None
+        except Exception:  # noqa: BLE001
+            looks = None
+    return looks
+
+
+def heaviest_load(paths):
+    """The most one reader downloads, in bytes. The page is drawn once per viewport band
+    and colour scheme and a browser fetches one of each, so summing every file would fail
+    a page nobody downloads. The header and sign-off are drawn per scheme only, so they
+    count in every band of their scheme."""
+    per_band, per_scheme, fixed = {}, {}, 0
+    for p in paths:
+        if not os.path.isfile(p):
+            continue
+        size = os.path.getsize(p)
+        name = p.replace(os.sep, "/")
+        m = re.search(r"-(xs|sm|md|lg)-(dark|light)\.svg$", name)
+        s = re.search(r"-(dark|light)\.svg$", name)
+        if m:
+            per_band[m.groups()] = per_band.get(m.groups(), 0) + size
+        elif s:
+            per_scheme[s.group(1)] = per_scheme.get(s.group(1), 0) + size
+        else:
+            fixed += size
+    if per_band:
+        return fixed + max(v + per_scheme.get(scheme, 0) for (_band, scheme), v in per_band.items())
+    return fixed + max(per_scheme.values(), default=0)
+
+
 def main():
     if not os.path.isfile(README):
         print("FATAL: run this from the repository root", file=sys.stderr)
@@ -155,20 +202,11 @@ def main():
     else:
         ok("R1", "all %d relative image sources resolve to tracked files" % len(local))
 
-    # R1b the allowed absolute images resolve too.
-    # R1 only walks relative paths, so when the README started asking the output branch
-    # for snake-dark.svg and snake-light.svg before the workflow had ever published them,
-    # every rule passed while the live page showed a broken image. Verified over the
-    # network: a 404 is a real failure, an unreachable network is not.
-    # The cards are not HEAD-checked one by one (that was over a hundred requests a run):
-    # the published cards/manifest.json says which looks exist, and the push check compares
-    # its fingerprint with the cards this commit draws. Only a 404 or 410 is a failure; a
-    # rate limit or a server error is the network being unavailable, not a dead image.
-    import urllib.error
-    import urllib.request
-    every = sorted(set(u for u in all_srcs if u.startswith(ALLOWED_IMAGE_PREFIX)))
-    cards = [u for u in every if u.startswith(CARDS_URL)]
-    remote = [u for u in every if not u.startswith(CARDS_URL)]
+    # R1b the images on this repository's other branches resolve too. A missing one shows
+    # as a broken image on the live page while every relative path is fine. Only a 404 or
+    # a 410 is a failure: a rate limit or a server error is the network being unavailable,
+    # not a dead image.
+    remote = sorted(set(u for u in all_srcs if u.startswith(OUTPUT_BRANCH)))
     if remote:
         dead, unreachable = [], False
         for u in remote:
@@ -189,44 +227,31 @@ def main():
             ok("R1", "%d output-branch image(s) not verified (network unavailable)" % len(remote))
         else:
             ok("R1", "all %d output-branch image(s) resolve" % len(remote))
-    # The daily run publishes the cards seconds before it checks, and raw.githubusercontent
-    # can still answer 404 for a new file then, so only the push check asks the network.
-    if cards and not os.environ.get("CHECK_CARDS_COMPARE"):
-        ok("R1", "the page's cards were drawn and published by this run (R12 checks them)")
-    elif cards:
-        import time
-        look = cards[0][len(CARDS_URL):].split("/", 1)[0]
-        published, missing_manifest = None, False
-        for attempt in range(4):
-            try:
-                req = urllib.request.Request("%smanifest.json?t=%d" % (CARDS_URL, int(time.time())),
-                                             headers={"User-Agent": "itxcrusher-contract"})
-                published = json.load(urllib.request.urlopen(req, timeout=15)).get("looks", {})
-                missing_manifest = False
-                break
-            except urllib.error.HTTPError as e:
-                missing_manifest = e.code in (404, 410)
-            except Exception:  # noqa: BLE001
-                missing_manifest = False
-            time.sleep(20)
-        if missing_manifest:
-            fail("R1", "the page points at cards, but the output branch has no cards/manifest.json")
-        if published is None:
-            ok("R1", "published cards not verified (network unavailable or no manifest)")
-        elif look not in published:
-            fail("R1", "the output branch has no cards for %r" % look)
-        elif os.environ.get("CHECK_CARDS_COMPARE") and CARDS_DIR and os.path.isdir(os.path.join(CARDS_DIR, look)):
-            from themes.page_art import cards_digest
-            if cards_digest(os.path.join(CARDS_DIR, look)) != published[look]:
-                fail("R1", "the cards published for %r are not this commit's. Dispatch the profile "
-                     "workflow from this branch to publish them, then re-run this check" % look)
-            else:
-                ok("R1", "the published cards for %r match this commit's" % look)
+    # The cards, as (version, look, file). One request instead of a hundred: a version is
+    # published whole, in one commit, and never changed, so its index speaks for its files.
+    cards = sorted(set(tuple((u[len(CARDS_BRANCH):].split("/", 2) + ["", ""])[:3])
+                       for u in all_srcs if u.startswith(CARDS_BRANCH)))
+    worn = sorted(set(c[:2] for c in cards))
+    version = worn[0][0] if len(worn) == 1 else None
+    if not cards:
+        fail("R1", "the page points at no cards")
+    elif version is None:
+        fail("R1", "the page mixes cards from %s" % ", ".join("/".join(w) for w in worn))
+    else:
+        looks = published_looks(version)
+        if looks is None:
+            ok("R1", "cards %s not verified (network unavailable)" % version)
+        elif worn[0][1] not in looks:
+            fail("R1", "the page points at cards %s/%s, which are not on the cards branch. Run "
+                 "`python scripts/publish_cards.py`, which only adds, then re-run this check" % worn[0])
         else:
-            ok("R1", "the output branch has cards for %r" % look)
+            ok("R1", "cards %s are published, %d looks" % (version, len(looks)))
+    if version and version != cards_version():
+        ok("R1", "this commit draws newer cards (%s) than the page wears: the next profile run "
+           "publishes them and moves the page" % cards_version())
 
     # R2 third-party image budget is zero
-    foreign = [u for u in all_srcs if u.startswith("http") and not u.startswith(ALLOWED_IMAGE_PREFIX)]
+    foreign = [u for u in all_srcs if u.startswith("http") and not u.startswith(OWN_BRANCHES)]
     if foreign:
         fail("R2", "third-party image host: " + ", ".join(foreign))
     else:
@@ -293,7 +318,6 @@ def main():
             svg_fail += 1
             continue
         rel = svg_path.replace(os.sep, "/")
-        is_today = rel.startswith(TODAY_DIR)
         is_motif = rel.startswith(ART_DIR)
         vb = (root.get("viewBox") or "").split()
         sizes = [int(x) for x in re.findall(r'font-size="(\d+)"', raw)]
@@ -349,31 +373,26 @@ def main():
         if root.find("{http://www.w3.org/2000/svg}title") is None:
             fail("R7", svg_path + " is missing a <title> element")
             bad = True
-        # R8. A live fact inside a committed image goes stale silently: the file is
-        # written once and the fact moves on. A hand-authored constant cannot drift, so a
-        # flat ban on digits is the wrong rule. The rule is: a committed image may only
-        # render numbers that appear in the authored constants. assets/today/ is exempt,
-        # for a data panel rewritten on every run. The page has none at present.
-        if not is_today:
-            rendered = ("{http://www.w3.org/2000/svg}text", "{http://www.w3.org/2000/svg}tspan")
-            for el in root.iter():
-                if el.tag not in rendered or not el.text:
-                    continue
-                for tok in re.findall(r"\d[\d.,]*", el.text):
-                    if tok.rstrip(".,") not in AUTHORED_NUMBERS:
-                        fail("R8", svg_path + " renders %r, which is not a hand-authored "
-                             "constant: a live fact in a committed image goes stale"
-                             % tok)
-                        bad = True
+        # R8. A live fact inside a drawn image goes stale silently: the file is written
+        # once and the fact moves on. A hand-authored constant cannot drift, so a flat ban
+        # on digits is the wrong rule. The rule is: an image may only render numbers that
+        # appear in the authored constants.
+        rendered = ("{http://www.w3.org/2000/svg}text", "{http://www.w3.org/2000/svg}tspan")
+        for el in root.iter():
+            if el.tag not in rendered or not el.text:
+                continue
+            for tok in re.findall(r"\d[\d.,]*", el.text):
+                if tok.rstrip(".,") not in AUTHORED_NUMBERS:
+                    fail("R8", svg_path + " renders %r, which is not a hand-authored "
+                         "constant: a live fact in a drawn image goes stale" % tok)
+                    bad = True
         svg_fail += bad
     if svgs and not svg_fail:
-        nt = sum(1 for x in svgs if x.replace(os.sep, "/").startswith(TODAY_DIR))
         nm = sum(1 for x in svgs if x.replace(os.sep, "/").startswith(ART_DIR))
-        ok("R6", "%d drawn slices match their band's canvas and type scale (%d of them "
-                 "data-dependent), and %d motif images hold the 900 canvas"
-                 % (len(svgs) - nm, nt, nm))
+        ok("R6", "%d drawn slices match their band's canvas and type scale, and %d motif "
+                 "images hold the 900 canvas" % (len(svgs) - nm, nm))
         ok("R7", "every SVG is self-contained, system-font, labelled")
-        ok("R8", "no SVG renders a number")
+        ok("R8", "every number an SVG renders is a hand-authored constant")
 
     # R10 identity strings: the legal name in the README and in every hero variant the
     # README references; the account name a known identity.
@@ -401,6 +420,7 @@ def main():
            % (NAME, len(hero_variants), acct.stdout.strip()))
 
     # R12 exactly one theme, and a catalogued one
+    drawn_dir = os.path.join(CARDS_DIR, version) if CARDS_DIR and version == cards_version() else ""
     m = THEME_STAMP_RE.search(text)
     if not m:
         fail("R12", "no theme stamp (<!-- theme: slug | mode: ... | date: ... -->) at the top of the README")
@@ -441,61 +461,46 @@ def main():
                          "`python scripts/profile_theme.py build`): " + ", ".join(stale))
                 elif drawn:
                     ok("R12", "the %d tools band files match STACK" % len(drawn))
-                # Every card the page points at must be today's look's card, and, where
-                # the drawn folder is here, exist in it.
-                card_refs = sorted(set(u[len(CARDS_URL):] for u in all_srcs if u.startswith(CARDS_URL)))
-                wrong = [r for r in card_refs if not r.startswith(slug + "/")]
-                missing = [r for r in card_refs if CARDS_DIR and not os.path.isfile(os.path.join(CARDS_DIR, r))]
-                if not card_refs:
-                    fail("R12", "the page points at no cards")
-                elif wrong:
+                # Every card the page points at must be today's look's card, and must be one
+                # the engine draws, where this commit's cards are the ones the page wears.
+                wrong = ["/".join(c) for c in cards if c[1] != slug]
+                missing = ["/".join(c) for c in cards
+                           if drawn_dir and not os.path.isfile(os.path.join(CARDS_DIR, *c))]
+                if wrong:
                     fail("R12", "cards from another look: " + ", ".join(wrong[:4]))
                 elif missing:
                     fail("R12", "cards the page points at were not drawn: " + ", ".join(missing[:4]))
                 else:
-                    ok("R12", "%d card files, all %r's%s" % (len(card_refs), slug,
-                       ", all drawn" if CARDS_DIR else " (drawn folder not present, existence left to R1)"))
+                    ok("R12", "%d card files, all %r's%s" % (len(cards), slug, ", all drawn" if drawn_dir
+                       else " (this commit's drawing of them not available to compare)"))
         except (OSError, ValueError) as e:
             fail("R12", "cannot read %s: %s" % (THEME_INDEX, e))
 
-    # R13 page weight, measured as what ONE reader downloads.
-    # The page is drawn per viewport band, so the README references four canvases of
-    # every panel but a browser fetches exactly one of them, plus one colour scheme.
-    # Summing all of them would fail a page nobody actually downloads. The worst real
-    # case is whichever band and scheme sum largest (usually xs, the tallest).
-    # The hero and signoff art is drawn per scheme but not per band (`hero-dark.svg`),
-    # and a reader's <picture> fetches one scheme of it, so it counts once, toward that
-    # scheme's band total.
-    per_band, per_scheme, fixed = {}, {}, 0
-    weighed = list(local)
+    # R13 page weight, measured as what ONE reader downloads. Weighed for every look whose
+    # cards are drawn here, not only today's, so a look that is too heavy fails the push
+    # that made it so and not the morning it is drawn. The snake is made elsewhere and not
+    # counted.
     if CARDS_DIR:
-        weighed += sorted(set(os.path.join(CARDS_DIR, u[len(CARDS_URL):])
-                              for u in all_srcs if u.startswith(CARDS_URL)))
-    for p in weighed:
-        if not os.path.isfile(p):
-            continue
-        size = os.path.getsize(p)
-        name = p.replace(os.sep, "/")
-        m = re.search(r"-(xs|sm|md|lg)-(dark|light)\.svg$", name)
-        s = re.search(r"-(dark|light)\.svg$", name)
-        if m:
-            per_band[m.groups()] = per_band.get(m.groups(), 0) + size
-        elif s:
-            per_scheme[s.group(1)] = per_scheme.get(s.group(1), 0) + size
+        own = os.path.join(CARDS_DIR, cards_version())
+        weights = {}
+        for look in sorted(os.listdir(own)) if os.path.isdir(own) else []:
+            if os.path.isdir(os.path.join(own, look)):
+                weights[look] = heaviest_load(
+                    os.path.join(d, f) for d in (os.path.join(own, look), "assets/art/" + look,
+                                                 "assets/pages/" + look)
+                    if os.path.isdir(d) for f in os.listdir(d))
+        heavy = ["%s %d KB" % (k, v // 1024) for k, v in weights.items() if v > PAGE_WEIGHT_BUDGET]
+        if not weights:
+            fail("R13", "CHECK_CARDS_DIR is set but holds no cards of version " + cards_version())
+        elif heavy:
+            fail("R13", "over the %d KB budget: %s" % (PAGE_WEIGHT_BUDGET // 1024, ", ".join(heavy)))
         else:
-            fixed += size
-    if per_band:
-        worst = max(v + per_scheme.get(scheme, 0) for (_band, scheme), v in per_band.items())
+            top = max(weights, key=weights.get)
+            ok("R13", "the heaviest of %d look(s), %r, loads %d KB of a %d KB budget"
+               % (len(weights), top, weights[top] // 1024, PAGE_WEIGHT_BUDGET // 1024))
     else:
-        worst = max(per_scheme.values()) if per_scheme else 0
-    weight = fixed + worst
-    if weight > PAGE_WEIGHT_BUDGET:
-        fail("R13", "the heaviest single load is %d KB, budget is %d KB"
-             % (weight // 1024, PAGE_WEIGHT_BUDGET // 1024))
-    else:
-        ok("R13", "the heaviest single load is %d KB of a %d KB budget; the contribution "
-                  "snake is generated elsewhere and not counted here"
-           % (weight // 1024, PAGE_WEIGHT_BUDGET // 1024))
+        ok("R13", "without its cards the page loads %d KB of a %d KB budget (set CHECK_CARDS_DIR "
+           "to weigh them)" % (heaviest_load(local) // 1024, PAGE_WEIGHT_BUDGET // 1024))
 
     # R14 light accents carry weight.
     # Measured 2026-08-27 before this rule existed: accent contrast averaged 10.7:1 on

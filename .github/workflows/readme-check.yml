@@ -16,19 +16,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: draw every look's cards
-        # The cards live on the output branch, not here, so the check draws them from
-        # this commit's engine to hold every look to the contract.
+        # The cards live on the cards branch, not here, so the check draws them from this
+        # commit's engine to hold every look to the contract.
         run: python scripts/profile_theme.py cards --out build/cards
       - name: rendering contract
         run: python scripts/check_readme.py
         env:
           CHECK_CARDS_DIR: build/cards
-          # Fails when the cards on the output branch are not this commit's: a card
-          # renamed or reworded is published by dispatching the profile workflow from the
-          # branch before main moves, or the live page shows old or missing cards.
-          CHECK_CARDS_COMPARE: "1"
           # R10 compares the account name against the README and the hero SVG. It reads
           # the PUBLIC users endpoint, because `gh api user` returns "Resource not
           # accessible by integration" for an Actions token, which has no authed user.

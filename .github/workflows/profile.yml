@@ -1,16 +1,13 @@
 name: profile
 
-# One workflow, not two. The previous setup had Main.yml triggering on push to main
-# while nothing else wrote to main. Adding a second workflow that commits to main
-# would have raced it, so the snake job moved in here behind one concurrency group.
+# Every morning: pick today's theme (a deterministic draw, see themes/rotate.py), publish
+# the cards if the engine or the words changed, redraw the contribution snake in the
+# theme's colours, lay the page out in the theme, check it, commit it.
 #
-# Every morning: pick today's theme (a deterministic draw, see themes/rotate.py),
-# regenerate the contribution snake in that theme's colours, draw every theme's cards,
-# publish both to the output branch, lay the page out in the theme, validate the
-# rendering contract, commit.
-#
-# The push:main trigger is deliberately absent: a README-writing workflow that also
-# runs on push to main would trigger itself.
+# Two branches hold what the page shows and this one does not:
+#   cards    every theme's cards, one folder per version. Only ever added to.
+#   output   today's snake. One commit, replaced on every run.
+# There is no push trigger: this workflow pushes to main itself.
 
 on:
   schedule:
@@ -26,8 +23,8 @@ on:
 
 concurrency:
   group: profile-publish
-  # Never cancel: a cancel between the output force-push and the README commit would
-  # leave a half-published state. Nothing here is time-critical.
+  # Never cancel: a cancel between the snake push and the README commit would leave the
+  # snake in one theme's colours and the page in another's.
   cancel-in-progress: false
 
 permissions: {}
@@ -45,7 +42,7 @@ jobs:
       snake_dark: ${{ steps.pick.outputs.snake_dark }}
       snake_light: ${{ steps.pick.outputs.snake_light }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: decide today's theme
         id: pick
         # The dispatch input goes through the environment, never into the script line:
@@ -79,7 +76,7 @@ jobs:
           outputs: |
             dist/snake-dark.svg?palette=github-dark
             dist/snake-light.svg?palette=github-light
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: snake
           path: dist/*.svg
@@ -93,24 +90,30 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: snake
           path: dist
 
-      - name: push the snakes and the cards to the output branch
+      - name: publish the cards if this version of them is new
+        # Before the README, which names the version it shows. The script only adds a
+        # folder to the cards branch and waits until GitHub serves it.
+        run: |
+          CARDS_REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            python scripts/publish_cards.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: push the snakes to the output branch
         run: |
           set -euo pipefail
-          # Orphan force-push keeps the output branch at exactly one commit forever,
-          # so a daily binary never accumulates history in this repo.
+          # Orphan force-push keeps the output branch at exactly one commit, so a daily
+          # drawing never accumulates history in this repo.
           rm -rf .snake && mkdir .snake && cp dist/snake-dark.svg dist/snake-light.svg .snake/
           # snake.svg stays as a copy of the dark one so a README from before the theme
           # engine (or a branch that has not merged yet) never shows a dead image.
           cp dist/snake-dark.svg .snake/snake.svg
-          # Every look's cards, not only today's: a README that fails to publish keeps
-          # pointing at yesterday's look, and that look's cards must still be there.
-          python scripts/profile_theme.py cards --out .snake/cards
           cd .snake
           git init -q
           # Identity must be set INSIDE this fresh repo. Setting it in the checked-out
@@ -119,8 +122,8 @@ jobs:
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -q -b output
-          git add snake.svg snake-dark.svg snake-light.svg cards
-          git commit -q -m 'chore: regenerate contribution snake and cards'
+          git add snake.svg snake-dark.svg snake-light.svg
+          git commit -q -m 'chore: regenerate contribution snake'
           git push -q --force \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             output
@@ -128,12 +131,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: draw today's page
-        # Writes README.md only. The header, tools band and sign-off are built per theme
-        # and committed. The cards were drawn and published in the step above. Nothing on
-        # the page depends on live API data.
+        # Writes README.md. The header, tools band and sign-off are built per theme and
+        # committed. Today's cards are drawn into build/ for the check below.
         run: |
           python scripts/profile_theme.py render \
             --theme "$THEME" --mode "$MODE" --out README.md
+          python scripts/profile_theme.py cards --only "$THEME" --out build/cards
         env:
           THEME: ${{ needs.pick.outputs.theme }}
           MODE: ${{ needs.pick.outputs.mode }}
@@ -142,7 +145,7 @@ jobs:
         run: python scripts/check_readme.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CHECK_CARDS_DIR: .snake/cards
+          CHECK_CARDS_DIR: build/cards
 
       - name: commit
         run: |
@@ -151,9 +154,7 @@ jobs:
             echo "README.md is unchanged; nothing to commit"
             exit 0
           fi
-          # Author as the bot on purpose. A scheduled run reports actor=itxcrusher, and
-          # committing as him would manufacture ~365 green squares a year on the exact
-          # contribution graph this profile uses as evidence.
+          # The bot is the author, so an automatic commit never counts as a contribution.
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md
@@ -171,8 +172,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      # Nobody reads the Actions tab of a profile repo. One reused issue is the entire
-      # mechanism standing between a dead generator and a page that lies quietly.
+      # One open issue, reused, so a failure reaches a person without a new issue a day.
       - name: open or update the failure issue
         run: |
           set -euo pipefail

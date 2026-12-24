@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Publish the page's cards to the `cards` branch. Python 3.11+ stdlib and git.
+
+The branch holds one folder per version of the cards (themes/page_art.py,
+cards_version), with every look in it, and the README names the version it shows. A
+published folder is never changed or removed: this only adds a folder that is missing,
+with an ordinary push. So a run from any branch leaves the live page's cards alone, and
+the page moves to new cards in one step, when its README does.
+
+  python scripts/publish_cards.py                 add this checkout's version if missing
+  python scripts/publish_cards.py --remote PATH   publish somewhere else, to try it out
+
+CARDS_REMOTE in the environment replaces the default remote (the workflow passes one
+that carries its token). Run from the repository root.
+"""
+import argparse
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from themes import page, page_art  # noqa: E402
+
+BRANCH = "cards"
+REMOTE = "https://github.com/itxcrusher/itxcrusher.git"
+
+
+def git(cwd, *args, check=True):
+    r = subprocess.run(["git", "-C", cwd] + list(args), capture_output=True, text=True)
+    if check and r.returncode != 0:
+        # The arguments are left out: the remote URL can carry a token.
+        raise SystemExit("git %s failed: %s" % (args[0], r.stderr.strip()[-600:]))
+    return r
+
+
+def _force_remove(func, path, _exc):
+    os.chmod(path, stat.S_IWRITE)  # git marks its objects read-only, which stops Windows
+    func(path)
+
+
+def publish(remote, version, draw):
+    """Add <version>/ to the branch. Returns False when it is already there."""
+    work = tempfile.mkdtemp(prefix="cards-")
+    try:
+        git(work, "init", "-q")
+        git(work, "remote", "add", "origin", remote)
+        heads = git(work, "ls-remote", "--heads", "origin", BRANCH).stdout
+        git(work, "symbolic-ref", "HEAD", "refs/heads/" + BRANCH)
+        if heads.strip():
+            # Names only, no file contents: enough to see which versions exist and to add
+            # one beside them.
+            git(work, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", BRANCH)
+            if git(work, "ls-tree", "FETCH_HEAD", version).stdout.strip():
+                return False
+            git(work, "update-ref", "refs/heads/" + BRANCH, "FETCH_HEAD")
+            git(work, "read-tree", "HEAD")
+        draw(work)
+        git(work, "add", version)
+        who = []
+        if os.environ.get("GITHUB_ACTIONS"):
+            who = ["-c", "user.name=github-actions[bot]",
+                   "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
+        git(work, *who, "commit", "-q", "-m", "cards %s" % version)
+        # No force. If the branch moved meanwhile the push is refused and nothing is lost.
+        git(work, "push", "-q", "origin", BRANCH)
+        return True
+    finally:
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(work, onexc=_force_remove)
+        else:
+            shutil.rmtree(work, onerror=_force_remove)
+
+
+def wait_until_served(url, tries=20, pause=10):
+    """raw.githubusercontent.com can answer 404 for a file pushed seconds ago, and a page
+    that points at it then shows a broken image. The query string keeps that 404 out of
+    the cache the page itself will be served from."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request("%s?t=%d" % (url, time.time()),
+                                         headers={"User-Agent": "itxcrusher-cards"})
+            urllib.request.urlopen(req, timeout=15).read()
+            return
+        except (urllib.error.URLError, OSError):
+            time.sleep(pause)
+    raise SystemExit("published, but %s is still not served after %d s" % (url, tries * pause))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--remote", default=os.environ.get("CARDS_REMOTE") or REMOTE)
+    p.add_argument("--no-wait", action="store_true", help="do not wait for GitHub to serve them")
+    args = p.parse_args()
+    version = page_art.cards_version()
+    added = publish(args.remote, version,
+                    lambda out: page_art.write_cards(out, page.STATEMENT, page.LAYOUT))
+    print("cards %s: %s" % (version, "published" if added else "already published"))
+    if not args.no_wait:
+        wait_until_served("%s%s/index.json" % (page.CARDS_BRANCH, version))
+
+
+if __name__ == "__main__":
+    main()

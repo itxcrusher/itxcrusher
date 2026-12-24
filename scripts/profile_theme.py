@@ -4,7 +4,7 @@
   build     draw each theme's art and tools band into assets/art/<slug>/ and assets/pages/<slug>/
   pick      decide today's theme (deterministic); writes GITHUB_OUTPUT when present
   render    write README.md for a theme
-  cards     draw every theme's statement strip, section headings and cards into a folder
+  cards     draw the cards into <out>/<version>/<slug>/ (publish_cards.py publishes them)
   preview   write the self-contained gallery page (every theme, both colour modes)
   schedule  print the next N picks
   report    per-theme contrast numbers for both variants
@@ -25,7 +25,6 @@ from themes import catalog, page, page_art, preview, render, rotate, textpanel  
 
 ART = os.path.join(ROOT, "assets", "art")
 PAGES = os.path.join(ROOT, "assets", "pages")
-TODAY = os.path.join(ROOT, "assets", "today")
 
 
 def write(path, text):
@@ -36,20 +35,15 @@ def write(path, text):
 
 
 def cmd_build(args):
-    """Every theme's drawn pieces: the hero and sign-off art, and the tools band.
-
-    None of them carries live data, so each is built once per theme and committed.
-    """
+    """Every theme's committed pieces: the hero, the sign-off and the tools band. None of
+    them carries live data, so each is built once and committed."""
     if args.clean:
-        for d in (ART, PAGES, TODAY):
+        for d in (ART, PAGES):
             if os.path.isdir(d):
                 shutil.rmtree(d)
     content = page.art_content()
     total = n = 0
     for t in catalog.THEMES:
-        # The two motif pieces first. They are not part of the drawn flow: redrawing them
-        # in it cost them their embers, glow and ornament, which is the page's only real
-        # ornament, so they stayed as their own images.
         for fn, svg in render.build_theme(t).items():
             write(os.path.join(ART, t["slug"], fn), svg)
             total += len(svg)
@@ -104,22 +98,10 @@ def cmd_render(args):
 
 
 def cmd_cards(args):
-    """Every look's cards, into <out>/<slug>/. The daily run publishes this folder to the
-    output branch with the snake; the push check draws it to check every look."""
+    """The cards as scripts/publish_cards.py publishes them, for looking at or checking."""
     only = set(args.only.split(",")) if args.only else None
-    n = size = 0
-    for t in catalog.THEMES:
-        if only and t["slug"] not in only:
-            continue
-        for fn, svg in page_art.build_cards(t, page.STATEMENT, page.LAYOUT).items():
-            write(os.path.join(args.out, t["slug"], fn), svg)
-            n += 1
-            size += len(svg)
-    looks = sorted(d for d in os.listdir(args.out) if os.path.isdir(os.path.join(args.out, d)))
-    write(os.path.join(args.out, "manifest.json"), json.dumps(
-        {"looks": {d: page_art.cards_digest(os.path.join(args.out, d)) for d in looks}},
-        indent=1, sort_keys=True) + "\n")
-    print("drew %d card files into %s, %.1f KB" % (n, args.out, size / 1024))
+    version, n, size = page_art.write_cards(args.out, page.STATEMENT, page.LAYOUT, only)
+    print("drew %d card files into %s, version %s, %.1f KB" % (n, args.out, version, size / 1024))
 
 
 def cmd_preview(args):

@@ -14,7 +14,7 @@ The theme engine and its tooling:
 
   themes/            the catalog, the layout engine, the motif library, the
                      rendering primitives and the committed font metrics
-  scripts/           the renderer CLI and the rendering contract
+  scripts/           the renderer CLI, the card publisher and the rendering contract
   .github/workflows/ the daily pipeline
 
 Take it, fork it, build your own page on it. The MIT terms ask one thing in
@@ -30,7 +30,7 @@ Everything that makes this a particular person's page:
     identity, contact details and professional history they refer to;
   * the hand-authored words in themes/page.py: the statement line, the words on
     every card, the tools list and the footer;
-  * the artwork committed under assets/ and the cards published to the output
+  * the artwork committed under assets/ and the cards published to the cards
     branch, which are that identity and those words drawn into SVG.
 
 A fork replaces themes/page.py with its own words and keeps the engine. That is
